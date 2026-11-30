@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from rulelab import paper, strategy
+from rulelab import page, paper, strategy
 
 HERE = Path(__file__).resolve().parent
 # v1: his primary rules as stated. Left out: R02b/R04x/R06q/R08h (variants of the same idea, would
@@ -29,6 +29,7 @@ def main() -> None:
               f"> 规则：{'、'.join(sorted(ruleset))}\n\n" + paper.summary() + "\n")
         (sdir / "STATUS.md").write_text(md)
         print(f"{name}: opened={res['opened']} closed={res['closed']} open={res['open']} equity={res['equity']:.4f}")
+    page.render(d, ACCOUNTS, now, HERE / "state" / "signals.html")
 
 
 if __name__ == "__main__":

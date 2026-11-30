@@ -18,6 +18,7 @@
 | `run_paper.py` | 跑一轮纸面交易，更新 `state/` |
 | `tests/` | 单元测试，合成数据，不联网 |
 | `run_replay.py` | 把纸面账户放到历史上逐小时回放，`run_replay.py 180 v2` |
+| `rulelab/page.py` | 生成 `state/signals.html`：第二版两条规则此刻的读数 + 两个纸面账户。每小时随 `run_paper.py` 重算 |
 | `ops/` | 定时任务模板（本机已于 2026-11-30 安装，每小时一次） |
 
 ## 怎么跑
