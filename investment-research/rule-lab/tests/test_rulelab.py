@@ -1,0 +1,152 @@
+"""Unit tests on synthetic bars: no network. Run: ../.venv/bin/python -m unittest discover -s tests"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from rulelab import engine, paper, rules  # noqa: E402
+from rulelab.engine import Signal  # noqa: E402
+
+
+def bars(start, closes, freq="1h"):
+    idx = pd.date_range(start, periods=len(closes), freq=freq, tz="UTC")
+    c = pd.Series(closes, index=idx, dtype=float)
+    o = c.shift(1).fillna(c.iloc[0])
+    return pd.DataFrame({"open": o, "high": np.maximum(o, c), "low": np.minimum(o, c), "close": c, "volume": 1.0})
+
+
+class EngineTest(unittest.TestCase):
+    def test_trade_return_and_costs(self):
+        b = bars("2026-01-05", [100, 100, 110, 110, 110])
+        s = Signal("X", "BTCUSDT", +1, b.index[1], b.index[3])
+        t = engine.to_trades([s], {("BTCUSDT", "1h"): b}, set())
+        self.assertAlmostEqual(t["gross"][0], 0.10)
+        self.assertAlmostEqual(t["net"][0], 0.10 - 2 * (engine.FEE + engine.SLIP_CRYPTO))
+
+    def test_short_and_tradfi_cost(self):
+        b = bars("2026-01-05", [100, 100, 90, 90])
+        s = Signal("X", "MUUSDT", -1, b.index[1], b.index[3])
+        t = engine.to_trades([s], {("MUUSDT", "1h"): b}, {"MUUSDT"})
+        self.assertAlmostEqual(t["gross"][0], 0.10)
+        self.assertAlmostEqual(t["net"][0], 0.10 - 2 * (engine.FEE + engine.SLIP_TRADFI))
+
+    def test_unfinished_trade_is_excluded(self):
+        b = bars("2026-01-05", [100, 100, 100])
+        s = Signal("X", "BTCUSDT", +1, b.index[1], b.index[-1] + pd.Timedelta(hours=5))
+        self.assertEqual(len(engine.to_trades([s], {("BTCUSDT", "1h"): b}, set())), 0)
+
+    def test_pair_is_one_trade(self):
+        b1, b2 = bars("2026-01-05", [100, 100, 110, 110]), bars("2026-01-05", [50, 50, 50, 50])
+        legs = [Signal("P", "A", +1, b1.index[1], b1.index[3], group="g"),
+                Signal("P", "B", -1, b1.index[1], b1.index[3], group="g")]
+        t = engine.to_trades(legs, {("A", "1h"): b1, ("B", "1h"): b2}, set())
+        self.assertEqual(len(t), 1)
+        self.assertAlmostEqual(t["gross"][0], 0.05)
+
+    def test_no_overlap(self):
+        t0 = pd.Timestamp("2026-01-05", tz="UTC")
+        h = pd.Timedelta(hours=1)
+        sig = [Signal("X", "A", 1, t0, t0 + 5 * h), Signal("X", "A", 1, t0 + 2 * h, t0 + 7 * h),
+               Signal("X", "A", 1, t0 + 5 * h, t0 + 9 * h), Signal("X", "B", 1, t0 + h, t0 + 3 * h)]
+        self.assertEqual(len(engine.no_overlap(sig)), 3)
+
+    def test_excess_removes_drift(self):
+        b = bars("2026-01-05", [100 * 1.01 ** i for i in range(50)])  # +1% every bar, no skill needed
+        s = Signal("X", "BTCUSDT", +1, b.index[5], b.index[10])
+        t = engine.to_trades([s], {("BTCUSDT", "1h"): b}, set())
+        self.assertGreater(t["net"][0], 0.04)
+        self.assertLess(t["excess"][0], 0)  # costs only: the rule added nothing over holding
+
+    def test_verdict(self):
+        mk = lambda r: pd.DataFrame({"gross": r, "net": r, "excess": r, "entry": pd.date_range("2026-01-01", periods=len(r), tz="UTC")})
+        self.assertEqual(engine.verdict(engine.stats(mk([0.01] * 10))), "样本不足")
+        self.assertEqual(engine.verdict(engine.stats(mk([0.01] * 40))), "通过")
+        self.assertEqual(engine.verdict(engine.stats(mk([0.03] * 20 + [-0.01] * 20))), "不通过")
+        self.assertEqual(engine.verdict(engine.stats(mk([-0.01] * 40))), "不通过")
+
+
+class RulesTest(unittest.TestCase):
+    def test_sharp_drop_enters_next_bar_no_lookahead(self):
+        b = bars("2026-01-05", [100] * 5 + [95] + [96] * 30)
+        sig = rules.sharp_drop(b, "BTCUSDT")
+        self.assertEqual(len(sig), 1)
+        self.assertEqual(sig[0].entry, b.index[6])  # the bar after the drop
+        self.assertEqual(sig[0].exit, b.index[6] + pd.Timedelta(hours=24))
+        self.assertEqual(sig[0].side, 1)
+
+    def test_grind_excludes_sharp_days(self):
+        slow = bars("2026-01-05", [100 * 0.997 ** i for i in range(40)])
+        self.assertTrue(rules.grind_down(slow, "BTCUSDT"))
+        sharp = bars("2026-01-05", [100] * 10 + [93] * 30)
+        self.assertFalse(rules.grind_down(sharp, "BTCUSDT"))
+
+    def test_weekend_dislocation_fades_and_exits_monday(self):
+        # Fri 2026-07-10. Flat at 100 through the cash close, wick to 106 on Saturday.
+        idx = pd.date_range("2026-07-09", "2026-07-14", freq="1h", tz="UTC")
+        c = pd.Series(100.0, index=idx)
+        c[pd.Timestamp("2026-07-11 12:00", tz="UTC"):pd.Timestamp("2026-07-11 14:00", tz="UTC")] = 106.0
+        b = pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": 1.0})
+        sig = rules.weekend_dislocation(b, "MUUSDT")
+        self.assertEqual(len(sig), 1)
+        self.assertEqual(sig[0].side, -1)
+        self.assertEqual(sig[0].entry, pd.Timestamp("2026-07-11 13:00", tz="UTC"))
+        self.assertEqual(sig[0].exit, pd.Timestamp("2026-07-13 14:00", tz="UTC"))  # Mon 10:00 EDT
+
+    def test_weekend_dislocation_ignores_weekday_moves(self):
+        idx = pd.date_range("2026-07-06", "2026-07-10 18:00", freq="1h", tz="UTC")
+        c = pd.Series(100.0, index=idx)
+        c.iloc[30:] = 110.0
+        b = pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": 1.0})
+        self.assertEqual(rules.weekend_dislocation(b, "MUUSDT"), [])
+
+    def test_green_streak_fires_once_per_run(self):
+        b = bars("2026-01-05", list(range(100, 112)), freq="4h")
+        self.assertEqual(len(rules.green_streak(b, "BTCUSDT", k=6)), 1)
+
+    def test_breakout_needs_new_high(self):
+        b = bars("2026-01-01", [100] * 70 + [101] + [100] * 10, freq="1D")
+        sig = rules.breakout(b, "BTCUSDT", bull_only=False)
+        self.assertEqual(len(sig), 1)
+        self.assertEqual(sig[0].entry, b.index[71])
+
+    def test_premium_pair_has_two_opposite_legs(self):
+        n = 120
+        us = bars("2026-08-03", [100.0] * 100 + [108.0] * (n - 100))
+        kr = bars("2026-08-03", [100.0] * n)
+        sig = rules.kr_us_premium(us, kr)
+        self.assertEqual(len(sig) % 2, 0)
+        self.assertGreaterEqual(len(sig), 2)
+        self.assertEqual(sig[0].side, -1)  # short the rich leg
+        self.assertEqual(sig[1].side, +1)
+        self.assertEqual(sig[0].exit.hour, 1)
+        self.assertGreaterEqual(sig[0].exit - sig[0].entry, pd.Timedelta(hours=2))
+
+
+class PaperTest(unittest.TestCase):
+    def test_open_then_close_updates_equity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paper.STATE_DIR = Path(tmp)
+            paper.STATE, paper.JOURNAL = Path(tmp) / "paper.json", Path(tmp) / "journal.csv"
+            b = bars("2026-01-05", [100, 100, 100, 110, 110, 110])
+            d = {("BTCUSDT", "1h"): b}
+            s = Signal("X", "BTCUSDT", +1, b.index[2], b.index[4])
+            old = Signal("X", "BTCUSDT", +1, b.index[0], b.index[1])
+            r = paper.run_once([old, s], d, now=b.index[1])  # account starts here; nothing yet
+            self.assertEqual((r["opened"], r["closed"]), (0, 0))
+            r = paper.run_once([old, s], d, now=b.index[2])
+            self.assertEqual((r["opened"], r["open"]), (1, 1))
+            r = paper.run_once([old, s], d, now=b.index[2])  # idempotent
+            self.assertEqual(r["opened"], 0)
+            r = paper.run_once([old, s], d, now=b.index[5])
+            self.assertEqual((r["closed"], r["open"]), (1, 0))
+            exp = 100 + 10 * (0.10 - 2 * (engine.FEE + engine.SLIP_CRYPTO))
+            self.assertAlmostEqual(r["equity"], exp, places=6)
+
+
+if __name__ == "__main__":
+    unittest.main()

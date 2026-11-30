@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  每小时跑一次纸面账户。默认不安装。安装方法（自己执行）：
+    1. 把下面两处 __RULELAB__ 换成 rule-lab 目录的绝对路径，__PY__ 换成 python 解释器路径
+    2. cp 到 ~/Library/LaunchAgents/com.rulelab.paper.plist
+    3. launchctl load ~/Library/LaunchAgents/com.rulelab.paper.plist
+  卸载：launchctl unload 同一路径，再删文件。
+  这个任务只读公开行情、只写本目录的 state/，不下单。
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.rulelab.paper</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PY__</string>
+    <string>-W</string><string>ignore</string>
+    <string>__RULELAB__/run_paper.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>__RULELAB__</string>
+  <key>StartCalendarInterval</key><dict><key>Minute</key><integer>5</integer></dict>
+  <key>StandardOutPath</key><string>/tmp/rulelab-paper.log</string>
+  <key>StandardErrorPath</key><string>/tmp/rulelab-paper.log</string>
+</dict>
+</plist>
