@@ -21,6 +21,14 @@ STATE, JOURNAL = STATE_DIR / "paper.json", STATE_DIR / "journal.csv"
 START_EQUITY = 100.0  # USDT
 FRACTION = 0.10  # notional per trade as a share of equity (pair legs split it)
 MAX_GROSS = 1.0  # total open notional never exceeds equity: no leverage
+
+
+def use(state_dir: Path) -> None:
+    """Point the module at another account's state directory (one directory per account)."""
+    global STATE_DIR, STATE, JOURNAL
+    STATE_DIR, STATE, JOURNAL = state_dir, state_dir / "paper.json", state_dir / "journal.csv"
+
+
 JOURNAL_COLS = ["time", "action", "rule", "symbol", "side", "price", "notional", "pnl", "equity", "note"]
 
 

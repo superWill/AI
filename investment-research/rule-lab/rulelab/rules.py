@@ -32,9 +32,10 @@ def _ny(naive: pd.Timestamp) -> pd.Timestamp:
 
 
 # R01 ---------------------------------------------------------------------------------------
-def weekend_dislocation(bars: pd.DataFrame, symbol: str, thr: float = 0.04, rule: str = "R01") -> List[Signal]:
+def weekend_dislocation(bars: pd.DataFrame, symbol: str, thr: float = 0.04, rule: str = "R01",
+                        follow: bool = False) -> List[Signal]:
     """Stock perp drifts >= thr from Friday's cash close while the cash market is shut -> fade it,
-    close after Monday's cash open (10:00 ET)."""
+    close after Monday's cash open (10:00 ET). follow=True trades WITH the move instead (R09)."""
     out = []
     close = bars["close"]
     local = bars.index.tz_convert(NY)
@@ -51,7 +52,7 @@ def weekend_dislocation(bars: pd.DataFrame, symbol: str, thr: float = 0.04, rule
         if hit.empty:
             continue
         t = hit.index[0]
-        out.append(Signal(rule, symbol, -int(np.sign(hit.iloc[0])), t + H, exit_t,
+        out.append(Signal(rule, symbol, (1 if follow else -1) * int(np.sign(hit.iloc[0])), t + H, exit_t,
                           note=f"dev={hit.iloc[0]:+.1%} vs Fri close"))
     return out
 
@@ -129,9 +130,11 @@ def green_streak(bars: pd.DataFrame, symbol: str, k: int = 6, hold: int = 6, rul
 
 
 # R06 ---------------------------------------------------------------------------------------
-def asia_leads(kr: pd.DataFrame, target_sym: str, thr: float = 0.02, rule: str = "R06") -> List[Signal]:
+def asia_leads(kr: pd.DataFrame, target_sym: str, thr: float = 0.02, rule: str = "R06",
+               sides: tuple = (1, -1)) -> List[Signal]:
     """Korean cash session (00:00-07:00 UTC) in SK hynix moves >= thr -> same direction in a US
-    name from 07:00 UTC until that day's US cash close (16:00 ET)."""
+    name from 07:00 UTC until that day's US cash close (16:00 ET). sides=(-1,) keeps only the
+    "Korea fell -> short" half (R10)."""
     out = []
     o, c = kr["open"], kr["close"]
     for day in pd.date_range(kr.index[0].normalize(), kr.index[-1].normalize(), freq="D"):
@@ -141,7 +144,7 @@ def asia_leads(kr: pd.DataFrame, target_sym: str, thr: float = 0.02, rule: str =
         if t0 not in o.index or t1 not in c.index:
             continue
         ret = c.at[t1] / o.at[t0] - 1
-        if abs(ret) < thr:
+        if abs(ret) < thr or int(np.sign(ret)) not in sides:
             continue
         exit_t = _ny(day.tz_localize(None) + pd.Timedelta(hours=16))
         out.append(Signal(rule, target_sym, int(np.sign(ret)), day + pd.Timedelta(hours=7), exit_t,

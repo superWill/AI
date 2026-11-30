@@ -27,7 +27,16 @@ RULES = {
     "R07": "纳指 5 日跌 ≥4% 而比特币几乎没跌 → 做空比特币 5 天",
     "R08": "上周末涨幅第一的山寨币 → 本周末做多",
     "R08h": "同上，同时做空比特币对冲",
+    # --- 第二版：从第一版的结果里推出来的，全部是事后规则（见 RULES.md 第五节）---
+    "R09": "事后：R01 反过来——周末偏离 ≥4% → 顺着做，周一开盘后平",
+    "R10": "事后：R06 只留做空——韩股时段海力士跌 ≥2% → 做空美光到美股收盘",
+    "R06n": "复核：R06 原样搬到闪迪（没看过的标的）",
+    "R10n": "复核：R10 原样搬到闪迪",
+    "R04u": "复核：R04 原样搬到成交量前 40 的其它币",
 }
+
+# Rules written after seeing v1 results. Their backtest numbers are in-sample by construction.
+POSTHOC = {"R09", "R10"}
 
 
 def _qqq_close() -> pd.Series:
@@ -87,4 +96,13 @@ def all_signals(d: Data, qqq: pd.Series, alts: List[str]) -> List[Signal]:
     daily = {s: d[(s, "1d")] for s in alts + ["BTCUSDT"]}
     sig += rules.weekend_leader(daily, hedge=False, rule="R08")
     sig += rules.weekend_leader(daily, hedge=True, rule="R08h")
+    for s in rules.US_EQUITY:
+        sig += rules.weekend_dislocation(d[(s, "1h")], s, rule="R09", follow=True)
+    kr = d[(rules.KR, "1h")]
+    sig += rules.asia_leads(kr, "MUUSDT", rule="R10", sides=(-1,))
+    sig += rules.asia_leads(kr, "SNDKUSDT", rule="R06n")
+    sig += rules.asia_leads(kr, "SNDKUSDT", rule="R10n", sides=(-1,))
+    for s in alts:
+        if s not in rules.TREND:
+            sig += rules.breakout(d[(s, "1d")], s, bull_only=True, rule="R04u")
     return no_overlap(sig)

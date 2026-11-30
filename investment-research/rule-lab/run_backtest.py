@@ -41,7 +41,7 @@ def main() -> None:
 
     span = report.spans(trades)
     today = pd.Timestamp.now().strftime("%Y-%m-%d")
-    passed = [r for r in strategy.RULES if verdict(stats(trades[trades["rule"] == r])) == "通过"]
+    passed = [r for r in strategy.RULES if r not in strategy.POSTHOC and verdict(stats(trades[trades["rule"] == r])) == "通过"]
     md = f"""# 规则回测 {today}
 
 > 自动生成，命令 `run_backtest.py`。规则定义与出处见 [`../RULES.md`](../RULES.md)，方法与局限见 [`../README.md`](../README.md)。
@@ -77,12 +77,21 @@ def main() -> None:
 
 {by_side(trades, "R06")}
 
+## R04u 汇总口径
+
+R04u 覆盖 {trades[trades["rule"] == "R04u"]["symbol"].nunique()} 个币。币池按今天的成交量选，活下来的才在里面，结果偏乐观。
+
+## R06n 按方向（闪迪）
+
+{by_side(trades, "R06n")}
+
 ## R01 阈值敏感度（仅供参考，不参与判定）
 
 """ + "\n".join(sens) + """
 
 ## 读这张表要记住的
 
+- R09、R10 是看了第一版结果之后写的，回测数字必然好看，只有纸面账户里之后的表现算数。
 - 这些规则全部来自同一个人的帖子，阈值是我在看结果之前定的；换阈值重跑再挑好看的，就是过拟合。
 - 股票代币 2026 年才上线，R01、R03、R06 的历史只有几个月，且正好是他发帖的那段行情。
 - R08 的币池是按今天的成交量选的，已经死掉的币不在里面，结果偏乐观。

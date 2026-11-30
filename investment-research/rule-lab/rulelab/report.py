@@ -6,7 +6,7 @@ from typing import Dict
 import pandas as pd
 
 from .engine import stats, verdict
-from .strategy import RULES
+from .strategy import POSTHOC, RULES
 
 
 def _pct(x) -> str:
@@ -23,7 +23,7 @@ def table(trades: pd.DataFrame) -> str:
             continue
         rows.append(f"| {rid} | {desc} | {st['n']} | {st['win']:.0%} | {_pct(st['mean'])} | "
                     f"{_pct(st['median'])} | {_pct(st['excess'])} | {st['t']:.2f} | {_pct(st['first_half'])} | "
-                    f"{_pct(st['second_half'])} | {verdict(st)} |")
+                    f"{_pct(st['second_half'])} | {verdict(st)}{'（事后，不算数）' if rid in POSTHOC else ''} |")
     return "\n".join(rows)
 
 
