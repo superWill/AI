@@ -5,6 +5,7 @@ Only closed bars are returned.
 """
 from __future__ import annotations
 
+import sys
 import time
 from pathlib import Path
 
@@ -18,9 +19,18 @@ COLS = ["open", "high", "low", "close", "volume"]
 _session = requests.Session()
 
 
+RETRY_WAIT = (2, 5, 10, 20)  # seconds between attempts after a network error
+
+
 def _get(path: str, params: dict) -> list:
     for attempt in range(5):
-        r = _session.get(BASE + path, params=params, timeout=20)
+        try:
+            r = _session.get(BASE + path, params=params, timeout=20)
+        except requests.exceptions.RequestException:  # timeout, SSL EOF, connection reset
+            if attempt == 4:
+                raise
+            time.sleep(RETRY_WAIT[attempt])
+            continue
         if r.status_code == 200:
             return r.json()
         if r.status_code in (418, 429):  # rate limited: back off
@@ -67,7 +77,13 @@ def klines(symbol: str, interval: str = "1h", start: str = "2020-01-01", refresh
     if old is not None and len(old) and old.index[0] <= start_ts + pd.Timedelta(days=3):
         if not refresh:
             return old[old.index >= start_ts]
-        new = _fetch(symbol, interval, int(old.index[-1].timestamp() * 1000))
+        try:
+            new = _fetch(symbol, interval, int(old.index[-1].timestamp() * 1000))
+        except requests.exceptions.RequestException as e:
+            # Still down after the retries: carry on with the cache. Rules only see closed bars, so
+            # stale data delays fills (they are booked on a later run), it never invents them.
+            print(f"warn: {symbol} {interval} not refreshed, using cache ({type(e).__name__})", file=sys.stderr)
+            return old[old.index >= start_ts]
         df = pd.concat([old, new])
     else:
         df = _fetch(symbol, interval, int(start_ts.timestamp() * 1000))

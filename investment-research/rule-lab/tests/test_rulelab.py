@@ -127,6 +127,29 @@ class RulesTest(unittest.TestCase):
         self.assertGreaterEqual(sig[0].exit - sig[0].entry, pd.Timedelta(hours=2))
 
 
+class DataTest(unittest.TestCase):
+    def test_get_retries_network_errors(self):
+        from unittest import mock
+        import requests
+        from rulelab import data
+        ok = mock.Mock(status_code=200, json=lambda: [1])
+        with mock.patch.object(data._session, "get", side_effect=[requests.exceptions.SSLError("eof"),
+                                                                    requests.exceptions.ReadTimeout("slow"), ok]) as g, \
+                mock.patch.object(data.time, "sleep"):
+            self.assertEqual(data._get("/x", {}), [1])
+            self.assertEqual(g.call_count, 3)
+
+    def test_get_gives_up_after_five(self):
+        from unittest import mock
+        import requests
+        from rulelab import data
+        with mock.patch.object(data._session, "get", side_effect=requests.exceptions.ConnectionError("down")) as g, \
+                mock.patch.object(data.time, "sleep"):
+            with self.assertRaises(requests.exceptions.ConnectionError):
+                data._get("/x", {})
+            self.assertEqual(g.call_count, 5)
+
+
 class PaperTest(unittest.TestCase):
     def test_open_then_close_updates_equity(self):
         with tempfile.TemporaryDirectory() as tmp:
