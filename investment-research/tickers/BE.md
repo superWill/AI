@@ -5,7 +5,7 @@ sector: AI 数据中心现场供电 / 固体氧化物燃料电池（SOFC）
 layer: Layer 6 — AI 基础设施（电力）：并网排队与燃机交期卡点的「速度溢价」卖方
 position_type: thematic（候选，未持有）
 status: watching
-last_updated: 2026-09-25
+last_updated: 2026-12-02
 data_source: 实测行情 2026-09-15（scripts/fetch_quotes.py）+ SEC 10-K FY2025 / 10-Q Q1–Q2'26 / 8-K（可转债、Hunterbrook 回应、S&P 纳入）+ 电话会转录（Motley Fool / Investing.com）+ SemiAnalysis 2025-12-30 & 2026-09-10 + Hunterbrook 做空报告两篇 + GEV/Siemens/CAT 财报 + IRS Notice 2026-15 + EIA STEO；两个研究子 agent 2026-09-16 拉取（WebSearch 配额耗尽，NOT FOUND 项见文末）
 ---
 
@@ -134,6 +134,19 @@ data_source: 实测行情 2026-09-15（scripts/fetch_quotes.py）+ SEC 10-K FY20
 - **对本档**：Jupiter 是 Oracle 1.2 GW 已签量的核心，也是 H1'26 那家 73% 客户的主要交付地。档案退出条件①「Oracle 或 Brookfield 任一公告缩减/延后 GW 承诺」——**这次是「延后付款」不是「缩减承诺」，前兆而非触发**。但它验证了两条风险：a) 「速度溢价」的前提是 55–90 天出电，而**电出不来的原因不在 Bloom 产能，在燃气管道许可和空气许可**——Bloom 的「免空气区许可」优势是加州口径，新墨西哥要批；b) Hunterbrook 引 SemiAnalysis 说的「Jupiter 首电 2027→2029」从做空方单源变成了 Oracle 自己的通知。
 - **对 watchlist 信号⑥**：此前三形态都是钱（⑥-a 发股、⑥-b 卖方扛信用、⑥-c 买方预付）。**这是第一个「实体交付不了」的形态：不是融资断，是电/许可断，付款条款随之后移。** 归为 ⑥-d。`[INFERRED, HIGH]`
 - **跟踪**：11/23 新墨西哥空气许可裁决；Q3 财报（10 月底）Oracle 相关 RPO 与客户集中度是否变化；GEV 燃机是否因此获得 Jupiter 替代订单（若是，速度溢价论点直接受损）。
+
+## ⭐ 2026-12-02：两天 +39% —— SpaceX 许可申请里出现 4.3 GW Bloom 燃料电池；Q3 第四次上调指引；Jupiter 许可仍未批 `[主会话整理，二手为主，未派 earnings-reader / value-investor]`
+
+- **价格路径**（yfinance 日收盘，`[KNOWN, HIGH]`）：6/25 高点 $351.28 → 7/29 约 $157 → 9/30 $276.98 → 11/20 $142.39（当日 −15.3%）→ 11/30 $192.42（+18.0%）→ **12/01 $227.22（+18.1%，成交 4,100 万股，平日 1,200–1,600 万）**。距高点 −35%；50 日均线 $223、200 日均线 $225，现价正好回到两条线上。市值约 $67B。
+- **这两天的起因**：Bloomberg 报道 SpaceX 为 Starbase（得州）AI 数据中心提交的空气许可申请里列了约 4.3 GW Bloom 燃料电池，项目据称 $240 亿。**这是许可申请，不是合同**：没有签约公告、价格或交付时间，两家公司都没有置评 `[KNOWN-二手, MED]`。4.3 GW 大于 Oracle（最多 2.8 GW）加 AEP（1 GW）之和 `[COMPUTED]`。
+- **Q3'26（10/22 发布，公司新闻稿一手，未逐项对账）**：收入 $12.358 亿（+138%），GAAP 毛利率 33.8%，GAAP 摊薄 EPS $0.78、非 GAAP $0.94。**FY26 指引第四次上调到 $44–46 亿**（7 月是 $39–42 亿），非 GAAP 营业利润 $9.6–10.3 亿、EPS $3.10–3.40（后两项为二手）。**保修计提率、客户集中度、RPO、关联方收入这四个本档盯的读数：未查。**
+- **Jupiter 许可**：9/24 节写的「州限 11/23」没有出裁决。10 月 Oracle 与申请方提出把燃料电池出力上限写进许可（约 1,600 MW，是铭牌 2,462 MW 的 65%），称排放降 35%；听证据报改到 12/07，也有报道说尚无确定日期 `[KNOWN-二手, 来源互相不一致, LOW-MED]`。
+- **对退出条件①**（Oracle 或 Brookfield 缩减/延后 GW 承诺）：出力上限是许可层面的运行限制，是否等于减少采购量未查到。**仍是前兆，不记为触发**；但「延后」这一半在加重。
+- **论点变化**：速度溢价的需求侧又多了一个潜在大客户，方向上加强。**裂缝**：两个最大的项目（Jupiter、Starbase）都卡在或刚进入空气许可，而「55–90 天出电」的卖点不包含许可时间；这条论证解释不了为什么最大的两单都先遇到同一个瓶颈。
+- **对 watchlist 信号⑥**：如果 SpaceX 成单，Bloom 的最大客户将是一家自由现金流为负、2027 年 capex 缺口千亿美元量级的买方（见 [SPCX](SPCX.md) 10-21 节）。卖方的收入质量取决于买方的融资，归 ⑥-b 观察。`[INFERRED, MED]`
+- **本档原结论不变**：三条「不进入的硬条件」9 月全部成立，其中②③两条的最新读数未查，不能说已解除。到价复核线（基准情景）远在现价之下。未持有，不动。
+- **下一个读数**：12/07 前后 Jupiter 听证；SpaceX 或 Bloom 是否出 8-K；12 月底 2 GW 年产能是否如期；Q4 财报（约 2027-02 初）看 FY27 首次指引。
+- 来源：[Bloom Q3'26 新闻稿](https://investor.bloomenergy.com/press-releases/press-release-details/2026/Bloom-Energy-Reports-Record-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance/default.aspx) · [Yahoo：SpaceX 许可申请带动 +18%](https://finance.yahoo.com/markets/stocks/articles/spacex-permit-filing-sends-bloom-125721927.html) · [GuruFocus](https://www.gurufocus.com/news/9232741/why-bloom-energy-be-stock-is-soaring-today-spacex-fuel-cell-deal-report) · [Oracle：Jupiter 排放降 35%](https://www.oracle.com/news/announcement/project-jupiter-microgrid-cuts-permitted-emissions-by-35-percent-2026-10-15/) · [mgrid：听证改到 12/07](https://mgrid.org/2026/10/17/oracle-says-fuel-cell-redesign-cuts-project-jupiter-emissions-35-as-new-mexico-moves-permit-hearing-to-dec-7/)
 
 ## 风险
 
