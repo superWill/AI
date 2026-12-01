@@ -195,6 +195,32 @@ class WatchTest(unittest.TestCase):
             finally:
                 watch.CACHE, watch.WATCH_DIR = old
 
+    def test_sync_takes_only_strictly_newer_remote_and_survives_failure(self):
+        from unittest import mock
+        import subprocess as sp
+        with tempfile.TemporaryDirectory() as tmp:
+            old = watch.WATCH_DIR
+            watch.WATCH_DIR = Path(tmp)
+            try:
+                (Path(tmp) / "zzz.json").write_text('{"updated": "2026-12-02", "headline": "local"}')
+
+                def fake(remote):
+                    def run(cmd, **kw):
+                        return sp.CompletedProcess(cmd, 0, stdout=remote, stderr="")
+                    return run
+                with mock.patch.object(watch.subprocess, "run", fake('{"updated": "2026-12-02", "headline": "same day"}')):
+                    self.assertFalse(watch.sync_check("ZZZ"))
+                with mock.patch.object(watch.subprocess, "run", fake('{"updated": "2026-12-03", "headline": "newer"}')):
+                    self.assertTrue(watch.sync_check("ZZZ"))
+                self.assertEqual(watch.load_check("ZZZ")["headline"], "newer")
+                with mock.patch.object(watch.subprocess, "run", fake("not json")):
+                    self.assertFalse(watch.sync_check("ZZZ"))
+                with mock.patch.object(watch.subprocess, "run", side_effect=sp.TimeoutExpired("git", 1)):
+                    self.assertFalse(watch.sync_check("ZZZ"))
+                self.assertEqual(watch.load_check("ZZZ")["headline"], "newer")
+            finally:
+                watch.WATCH_DIR = old
+
 
 class PaperTest(unittest.TestCase):
     def test_open_then_close_updates_equity(self):

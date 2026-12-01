@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -20,6 +21,8 @@ WATCH_DIR = HERE / "state" / "watch"
 COLS = ["High", "Low", "Close", "Volume"]
 REFRESH_SECS = 2 * 3600  # daily bars: no point asking Yahoo every hour
 STALE_DAYS = 3
+DATA_BRANCH = "data/ant-watch"  # the cloud routine commits the check file here; nothing else lives on it
+REPO_PREFIX = "investment-research/rule-lab"
 
 
 def load_prices(ticker: str, refresh: bool = True) -> pd.DataFrame:
@@ -65,6 +68,25 @@ def load_check(ticker: str) -> dict:
         return {}
 
 
+def sync_check(ticker: str, timeout: int = 25) -> bool:
+    """Pull the check file the cloud routine pushes to DATA_BRANCH. Overwrites the local copy only when the
+    remote one is strictly newer. Never raises: a failed fetch leaves the local file as it is."""
+    rel = f"{REPO_PREFIX}/state/watch/{ticker.lower()}.json"
+    try:
+        subprocess.run(["git", "-C", str(HERE), "fetch", "-q", "origin", DATA_BRANCH], check=True, timeout=timeout, capture_output=True)
+        raw = subprocess.run(["git", "-C", str(HERE), "show", f"FETCH_HEAD:{rel}"], check=True, timeout=timeout,
+                             capture_output=True, text=True).stdout
+        remote = json.loads(raw)
+    except (subprocess.SubprocessError, OSError, ValueError) as ex:
+        print(f"watch {ticker}: sync from {DATA_BRANCH} failed ({type(ex).__name__})", file=sys.stderr)
+        return False
+    if not isinstance(remote, dict) or str(remote.get("updated", "")) <= str(load_check(ticker).get("updated", "")):
+        return False
+    WATCH_DIR.mkdir(parents=True, exist_ok=True)
+    (WATCH_DIR / f"{ticker.lower()}.json").write_text(json.dumps(remote, ensure_ascii=False, indent=2) + "\n")
+    return True
+
+
 def _pct(x: Optional[float]) -> str:
     return "—" if x is None else format(x, "+.1%")
 
@@ -85,6 +107,8 @@ def _spark(closes: list) -> str:
 
 def section(ticker: str, name: str, now: pd.Timestamp, refresh: bool = True) -> str:
     e = html.escape
+    if refresh:
+        sync_check(ticker)
     s, chk = summarize(load_prices(ticker, refresh)), load_check(ticker)
     today = now.tz_localize(None).normalize() if now.tzinfo else now.normalize()
     out = [f"<h2>{e(ticker)} · {e(name)} 盯盘</h2>"]
