@@ -9,7 +9,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rulelab import engine, paper, rules  # noqa: E402
+from rulelab import engine, paper, rules, watch  # noqa: E402
 from rulelab.engine import Signal  # noqa: E402
 
 
@@ -148,6 +148,52 @@ class DataTest(unittest.TestCase):
             with self.assertRaises(requests.exceptions.ConnectionError):
                 data._get("/x", {})
             self.assertEqual(g.call_count, 5)
+
+
+class WatchTest(unittest.TestCase):
+    def _px(self, closes, vols=None):
+        idx = pd.bdate_range("2026-11-19", periods=len(closes))
+        c = pd.Series(closes, index=idx, dtype=float)
+        return pd.DataFrame({"High": c * 1.02, "Low": c * 0.98, "Close": c, "Volume": vols or [100.0] * len(closes)})
+
+    def test_summarize_changes_and_range(self):
+        s = watch.summarize(self._px([100, 90, 80, 85, 90, 95, 110], vols=[100, 100, 100, 100, 100, 100, 300]))
+        self.assertAlmostEqual(s["d1"], 110 / 95 - 1)
+        self.assertAlmostEqual(s["d5"], 110 / 90 - 1)
+        self.assertAlmostEqual(s["hi"], 112.2)
+        self.assertAlmostEqual(s["lo"], 78.4)
+        self.assertAlmostEqual(s["vol_ratio"], 3.0)
+
+    def test_summarize_short_history(self):
+        self.assertIsNone(watch.summarize(pd.DataFrame(columns=watch.COLS)))
+        s = watch.summarize(self._px([50]))
+        self.assertIsNone(s["d1"])
+        self.assertIsNone(s["d5"])
+        self.assertIsNone(s["vol_ratio"])
+
+    def test_section_renders_without_files_and_flags_stale_and_price_condition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = watch.CACHE, watch.WATCH_DIR
+            watch.CACHE, watch.WATCH_DIR = Path(tmp) / "c", Path(tmp) / "w"
+            try:
+                now = pd.Timestamp("2026-12-10 03:00", tz="UTC")
+                page = watch.section("ZZZ", "Nobody", now, refresh=False)
+                self.assertIn("还没有检查记录", page)
+                self.assertIn("还没有行情数据", page)
+                watch.CACHE.mkdir()
+                watch.WATCH_DIR.mkdir()
+                self._px([100, 60]).to_csv(watch.CACHE / "watch_ZZZ.csv")
+                (watch.WATCH_DIR / "zzz.json").write_text(
+                    '{"updated": "2026-12-01", "headline": "<b>x</b>", "dates": [{"date": "2026-12-15", "what": "d"}],'
+                    ' "conditions": [{"what": "p", "px_below": 65}], "news": [{"text": "n", "url": "javascript:alert(1)"}]}')
+                page = watch.section("ZZZ", "Nobody", now, refresh=False)
+                self.assertIn("已 9 天没更新", page)
+                self.assertIn("还有 5 天", page)
+                self.assertIn("已到：现价 $60.00", page)
+                self.assertNotIn("<b>x</b>", page)
+                self.assertNotIn("javascript:", page)
+            finally:
+                watch.CACHE, watch.WATCH_DIR = old
 
 
 class PaperTest(unittest.TestCase):

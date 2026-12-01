@@ -9,7 +9,7 @@ from typing import Dict, List
 
 import pandas as pd
 
-from . import rules
+from . import rules, watch
 from .engine import MIN_TRADES
 
 D = pd.Timedelta(days=1)
@@ -24,6 +24,7 @@ main{max-width:880px;margin:0 auto;padding:24px 16px 48px}h1{font-size:22px;marg
 .state{font-size:20px;font-weight:600;margin:4px 0}.on{color:var(--on)}.off{color:var(--off)}.wait{color:var(--wait)}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mut);font-weight:500}td.n{font-variant-numeric:tabular-nums}
+td{white-space:normal}th,td.n{white-space:nowrap}a{color:inherit}.card svg{color:var(--mut)}
 """
 
 
@@ -69,8 +70,22 @@ def _account(sdir: Path) -> dict:
     return {"st": st, "closed": j[j["action"] == "close"], "journal": j}
 
 
-def render(data: Dict[tuple, pd.DataFrame], accounts: Dict[str, tuple], now: pd.Timestamp, out: Path) -> None:
+WATCHED = (("ANT", "Anthropic"),)
+
+
+def _watch(now: pd.Timestamp, refresh: bool) -> str:
+    parts = []
+    for ticker, name in WATCHED:
+        try:
+            parts.append(watch.section(ticker, name, now, refresh))
+        except Exception as ex:  # the rule signals below must still render
+            parts.append(f"<h2>{html.escape(ticker)} 盯盘</h2><div class=card><div class=mut>这一块出错了：{html.escape(type(ex).__name__)}</div></div>")
+    return "".join(parts)
+
+
+def render(data: Dict[tuple, pd.DataFrame], accounts: Dict[str, tuple], now: pd.Timestamp, out: Path, refresh: bool = True) -> None:
     e = html.escape
+    watched = _watch(now, refresh)
     r10, r04 = _r10(data[(rules.KR, "1h")], now), _r04(data, now)
     acc = {n: _account(sdir) for n, (sdir, _) in accounts.items()}
     v2c = acc["v2"]["closed"]
@@ -92,8 +107,10 @@ def render(data: Dict[tuple, pd.DataFrame], accounts: Dict[str, tuple], now: pd.
                   f"<td>{'多' if r.side > 0 else '空'}</td><td class=n>{'' if pd.isna(r.pnl) else format(r.pnl, '+.3f')}</td></tr>"
                   for r in j.sort_values("time", ascending=False).head(20).itertuples()) if len(j) else ""
     page = f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="600"><title>规则信号</title><style>{CSS}</style><main>
-<h1>规则信号</h1><div class=mut>更新于 {now:%Y-%m-%d %H:%M} UTC · 每小时自动重算 · 纸面实验，不下单</div>
+<meta http-equiv="refresh" content="600"><title>盯盘与规则信号</title><style>{CSS}</style><main>
+<h1>盯盘与规则信号</h1><div class=mut>更新于 {now:%Y-%m-%d %H:%M} UTC · 每小时自动重算 · 只读，不下单，不是买卖建议</div>
+{watched}
+<h1 style="margin-top:40px">规则信号</h1><div class=mut>纸面实验</div>
 <div class=warn>这两条规则还没有被证实。R10 在纸面账户里成交 <b>{n10} / {MIN_TRADES}</b> 笔，满 {MIN_TRADES} 笔之前，这页显示的是「规则说了什么」，不是「该做什么」。回测 t 值都在 2 上下，没算资金费率。</div>
 <h2>R10 · 韩股跌 → 做空美光</h2>
 <div class=card><div class="state {r10['cls']}">{e(r10['state'])}</div><div class=mut>{e(r10['detail'])}</div></div>

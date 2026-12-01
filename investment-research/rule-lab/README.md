@@ -19,6 +19,7 @@
 | `tests/` | 单元测试，合成数据，不联网 |
 | `run_replay.py` | 把纸面账户放到历史上逐小时回放，`run_replay.py 180 v2` |
 | `rulelab/page.py` | 生成 `state/signals.html`：第二版两条规则此刻的读数 + 两个纸面账户。每小时随 `run_paper.py` 重算 |
+| `rulelab/watch.py` | 页面顶部的盯盘区（目前只有 ANT）：日线价格来自雅虎（缓存 2 小时），关键日期、事先写下的条件和消息来自 `state/watch/ant.json`，由每日检查改写。检查记录超过 3 天没更新，页面会标出来 |
 | `ops/` | 定时任务模板（本机已于 2026-11-30 安装，每小时一次） |
 
 ## 怎么跑
