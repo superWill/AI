@@ -5,7 +5,7 @@ sector: Healthcare / Diagnostics + Data
 layer: N/A
 position_type: none            # 不持有
 status: passed                 # value-investor 判「不懂，过」
-last_updated: 2026-11-17
+last_updated: 2026-12-01
 data_source: 2026-11-17 value-investor 判决（Q3'26 8-K 业绩稿 EX-99.1 一手直读；电话会为 MarketBeat 二手转述；10-Q 全文未读；现价 yfinance 11/16 收盘）
 ---
 
@@ -54,3 +54,50 @@ data_source: 2026-11-17 value-investor 判决（Q3'26 8-K 业绩稿 EX-99.1 一�
 - [Q3 2026 8-K 业绩稿 EX-99.1](https://www.sec.gov/Archives/edgar/data/0001717115/000119312526442619/tem-ex99_1.htm)
 - [Q3 业绩会转述（MarketBeat，二手）](https://www.marketbeat.com/instant-alerts/transcript-what-tempus-ai-tem-said-on-its-q3-earnings-call-2026-11-02/)
 - 前向记录：`notes/2026-11-16-value-investor-agent-eval.md` 第四节
+
+## ⭐ 2026-12-01：Personalis 并购预计今日交割 —— 判决不变，补事实
+
+> 起因：用户看到一条「AI 医疗大并购、都在抢数据」的帖子后要求分析 TEM。按 `ticker-verdict` 流程：已有判决、不到一个季度、改判条件未触发 → **不重判**，只补 11-17 之后的事实。这一节由主会话整理，没有再派 `value-investor`。
+
+**并购条款** `[KNOWN, MED-HIGH；S-4 / 8-K 的搜索摘要，原文未逐页读]`
+
+- 每股 $16.25，总价约 $15 亿；Tempus 此前已持有约 12.5%。7 月 23 日宣布，11/30 股东会通过（赞成 7,931 万股、反对 787 万股），公司预计 12/01 交割。**交割完成的公告未查到。**
+- 换股比例 0.2445，对应 Tempus 股价约 $66.5（16.25 ÷ 0.2445，COMPUTED）。Tempus 股价低于 $48.42 时比例封顶 0.3356。
+- Tempus 可选择最多 50% 用现金支付。是否行使、最终发了多少股：未查到。全部换股时新发约 2,300–2,650 万股（COMPUTED，取决于 Tempus 自持部分是否注销），选现金则约一半加数亿美元现金。
+
+**买进来的是什么** `[KNOWN, MED；Personalis Q3'26 数字来自二手转述，几处互相不一致]`
+
+- Personalis Q3'26 收入 $2,560 万（去年同期 $1,450 万），其中临床检测收入只有 $440 万；临床检测量 13,157 次。
+- Q3 经营亏损 $3,550 万（去年同期 $2,330 万）。净亏损有 $3,170 万的说法，未对上一手。
+- 账上流动性约 $2.13 亿（单一二手来源）。
+- Tempus 管理层在 11/02 电话会上承认这项检测每做一次都亏钱，交割后由 Tempus 承担。
+
+**对照 Tempus 自己** `[KNOWN / COMPUTED]`
+
+- Tempus Q3'26 收入 $4.115 亿（+23%，去年同期增速约 85%），调整后 EBITDA $2,560 万，首次为正。2026 全年指引：收入 $16.0–16.05 亿，调整后 EBITDA 约 $6,500 万（未上调）。
+- Personalis 单季经营亏损 $3,550 万，高于 Tempus 单季调整后 EBITDA；年化约 $1.4 亿，是 Tempus 全年调整后 EBITDA 指引的两倍多。**并表后「调整后 EBITDA 转正」这一条大概率被吃掉**（INFERRED，MED；未计协同）。
+- 一篇二手分析称 Tempus 过去 12 个月自由现金流约 −$1.51 亿（未核）。
+
+**论点变化**
+
+- 11-17 判决的两条依据都没有改善：单位经济仍未披露；owner earnings 仍为负，并且买入了一项更亏的业务。
+- 增长越来越多是买来的：Ambry（2025 年初）、Paige、Personalis（memory `organic-growth-screen`）。Ambry 满一年后同口径只增长 3%。
+- 「把数据做厚」是外部解读。公司公告的理由是把复发监测（MRD）检测整合进肿瘤平台。
+- **裂缝**：复发监测是按病人反复收费的检测，Medicare 已覆盖三个适应症。如果它的单次检测能扭亏，这笔并购就是在低位买到了一条增长线。我没有数据判断它能否扭亏。
+
+**11-17「不知道」清单的进展**
+
+- Personalis 收购价：已查到（上面）。
+- 11/10–11/16 一周跌约 20% 的原因：二手报道归因于 AI 板块整体下跌、并购摊薄担忧和增速放缓，没有单一原因。11/18 收盘 $63.62，9/28 的一年高点收盘 $85.08。
+- 其余各项（10-Q 全文、各检测单价与报销结构、剩余合同价值、净收入留存率、大客户依赖）：仍未查。
+
+**改判条件**：不变，仍是 2027-03-01 前的 FY2026 10-K 两条。并表后第 (b) 条（经营现金流 − capex − 股权激励 ≥ 0）更难满足。下一个读数是 2027 年 2 月的 Q4 财报，届时首次并表 Personalis。
+
+**来源**
+
+- [Tempus S-4/A（SEC）](https://www.sec.gov/Archives/edgar/data/0001717115/000119312526426683/d864810ds4a.htm)
+- [Tempus Q3'26 8-K 业绩稿（SEC）](https://www.sec.gov/Archives/edgar/data/0001717115/000119312526442619/tem-ex99_1.htm)
+- [Investing.com：Personalis 股东批准合并](https://www.investing.com/news/sec-filings/personalis-shareholders-approve-merger-with-tempus-ai-93CH-5057052)
+- [GenomeWeb：Tempus 以 15 亿美元收购 Personalis](https://www.genomeweb.com/cancer/tempus-acquire-personalis-15b)
+- [Personalis Q3'26 业绩（Business Wire 转载）](https://www.financialcontent.com/article/bizwire-2026-11-4-personalis-reports-third-quarter-results)
+- [Trefis：Tempus 股价变化](https://www.trefis.com/stock/tem/articles/624969/what-changed-for-tempus-ai-stock-and-what-did-not/2026-11-13)
