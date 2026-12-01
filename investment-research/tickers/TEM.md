@@ -74,7 +74,7 @@ data_source: 2026-11-17 value-investor 判决（Q3'26 8-K 业绩稿 EX-99.1 一�
 
 **对照 Tempus 自己** `[KNOWN / COMPUTED]`
 
-- Tempus Q3'26 收入 $4.115 亿（+23%，去年同期增速约 85%），调整后 EBITDA $2,560 万，首次为正。2026 全年指引：收入 $16.0–16.05 亿，调整后 EBITDA 约 $6,500 万（未上调）。
+- Tempus Q3'26 收入 $4.115 亿（+23%，去年同期增速约 85%），调整后 EBITDA $2,560 万（去年同期 $148 万；媒体称「首次为正」不准确，去年同期已略为正）。GAAP 净亏损 $1,490 万，其中含 $4,280 万有价证券未实现收益和 $5,080 万股权激励及相关税费；剔除证券收益后净亏损约 $5,770 万（COMPUTED）。2026 全年指引：收入 $16.0–16.05 亿，调整后 EBITDA 约 $6,500 万（未上调）。
 - Personalis 单季经营亏损 $3,550 万，高于 Tempus 单季调整后 EBITDA；年化约 $1.4 亿，是 Tempus 全年调整后 EBITDA 指引的两倍多。**并表后「调整后 EBITDA 转正」这一条大概率被吃掉**（INFERRED，MED；未计协同）。
 - 一篇二手分析称 Tempus 过去 12 个月自由现金流约 −$1.51 亿（未核）。
 
@@ -100,4 +100,5 @@ data_source: 2026-11-17 value-investor 判决（Q3'26 8-K 业绩稿 EX-99.1 一�
 - [Investing.com：Personalis 股东批准合并](https://www.investing.com/news/sec-filings/personalis-shareholders-approve-merger-with-tempus-ai-93CH-5057052)
 - [GenomeWeb：Tempus 以 15 亿美元收购 Personalis](https://www.genomeweb.com/cancer/tempus-acquire-personalis-15b)
 - [Personalis Q3'26 业绩（Business Wire 转载）](https://www.financialcontent.com/article/bizwire-2026-11-4-personalis-reports-third-quarter-results)
+- 股价：yfinance 日收盘，8/25 $68.73 → 9/28 高点 $85.08 → 11/20 低点 $54.04 → 11/30 $59.87
 - [Trefis：Tempus 股价变化](https://www.trefis.com/stock/tem/articles/624969/what-changed-for-tempus-ai-stock-and-what-did-not/2026-11-13)
