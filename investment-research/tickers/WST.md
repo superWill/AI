@@ -34,7 +34,8 @@ data_source: value-investor 子 agent 2026-12-01（Q3'26 / Q2'26 / Q4'25 8-K 一
 | GLP-1 | 组件约占总收入 10%（Q1'26 电话会） | 二手，MED |
 | 合同制造流失 | 第二个连续血糖监测合同 2026 Q2 末结束，下半年收入少约 $4,000 万 | TipRanks，二手，MED |
 | CEO | Eric Green 2026-03 宣布退休；Michel Lagarde 2026-08-31 接任 | 8-K，一手 |
-| 价格（11/30） | $370.77，市值约 $258 亿，PE 41.6，远期 PE 约 37，52 周低点 $223.83 | stockanalysis，二手 |
+| 市值 | $25.8B | stockanalysis，二手 |
+| 价格（11/30） | $370.77，PE 41.6，远期 PE 约 37，52 周低点 $223.83 | stockanalysis，二手 |
 | FCF 收益率 | 约 1.8%（2025 年 FCF） | COMPUTED |
 
 ## 护城河检验
