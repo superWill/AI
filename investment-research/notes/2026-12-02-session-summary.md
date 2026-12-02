@@ -88,3 +88,14 @@ S&P 7,404.20（+0.81%）、纳指 +1.31%、费城半导体 +4.71%；SOXX 两天�
 
 - 各判决都是子 agent 出的，主会话落盘时做了压缩，**没有独立复核数字**。历史对照（单药依赖基率、Tesla 承诺兑现表、Cavium 对价等）多处凭记忆未核，各档里标了出来。
 - 涉及 ANT 的判断有利益冲突：做这些工作的是 Anthropic 的模型。
+
+## 九、补记：SemiAnalysis 11/13 下修（12-02 才进仓库）
+
+用户贴来另一会话对「算力还需要多少」的回答，其中一条关键事实此前不在仓库里，11-24 周复盘也没有记：
+
+- SemiAnalysis 于 2026-11-13 更新模型（距上一版仅 11 天）：2028 年全球 AI 加速器 capex $1.054 万亿 → **$7,580 亿（−28%）**；2030 年 $1.531 万亿 → **$9,230 亿（−40%）**；2030 年加速器电力需求 122.8 GW → **80.7 GW（−34%）**。2026–2030 累计逻辑晶圆面积 −17%（其中三分之二来自 NVDA）；**2028 年 HBM 位元 −30%**；NVDA 2030 年算力收入预测 −66%；Broadcom 2026–2030 累计 ASIC 收入只 −11%。`[KNOWN-二手，多家转述同一份付费模型，未读原件，MED]`
+- 读法：这是一家机构的模型，11 天内改了 28–40%，本身说明这类预测的误差带很宽；多家转述不等于多个独立来源。**它是预测，不是触发器**，不改变 0/4 的计数。
+- 与组合的关系：HBM 那一条直接对着正在减的内存腿（MU / SKHY），方向与现有减仓计划一致，不产生新动作。NVDA 与 ASIC 的分化是对「③ NVDA 二阶导」的旁证。
+- 主会话同日早些时候回答同一问题时只引了仲量联行、贝恩等供给侧口径（2030 年再建 100–150 GW，含非 AI），**漏了这次下修**。两组数字口径不同，不能直接比。
+- 周复盘待办：把这条写进 memory `ai-capex-cycle-topsignal-watchlist`，并核对 2026 年加速器 capex 的基数（没有它就算不出 2026 → 2028 的斜率）。
+- 来源：[456x Research](https://456xresearch.substack.com/p/semianalysis-slashes-ai-accelerator) · [xenospectrum](https://xenospectrum.com/en/semianalysis-ai-accelerator-spending-forecast/) · [富途转述](https://news.futunn.com/en/post/1004613098/semianalysis-has-significantly-revised-down-its-ai-computing-power-demand)
