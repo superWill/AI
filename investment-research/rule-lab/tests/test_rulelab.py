@@ -1,4 +1,5 @@
 """Unit tests on synthetic bars: no network. Run: ../.venv/bin/python -m unittest discover -s tests"""
+import json
 import sys
 import tempfile
 import unittest
@@ -239,8 +240,96 @@ class PaperTest(unittest.TestCase):
             self.assertEqual(r["opened"], 0)
             r = paper.run_once([old, s], d, now=b.index[5])
             self.assertEqual((r["closed"], r["open"]), (1, 0))
-            exp = 100 + 10 * (0.10 - 2 * (engine.FEE + engine.SLIP_CRYPTO))
-            self.assertAlmostEqual(r["equity"], exp, places=6)
+            c = engine.FEE + engine.SLIP_CRYPTO  # entry fee on 10 notional, exit fee on the 11 it became
+            self.assertAlmostEqual(r["equity"], 100 + 10 * 0.10 - 10 * c - 11 * c, places=6)
+            self.assertAlmostEqual(r["cash"], r["equity"], places=9)
+
+    # --- accounting version 2 (2026-12-02, after the Codex review) ---
+
+    @staticmethod
+    def _done(data, now):
+        """What the loader would return at `now`: finished bars only."""
+        return {k: df[df.index + pd.Timedelta(k[1]) <= now] for k, df in data.items()}
+
+    def _walk(self, start, n, seed, freq="1h"):
+        rng = np.random.default_rng(seed)
+        idx = pd.date_range(start, periods=n, freq=freq, tz="UTC")
+        c = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, n))), index=idx)
+        o = c.shift(1).fillna(100.0)
+        return pd.DataFrame({"open": o, "high": np.maximum(o, c), "low": np.minimum(o, c), "close": c, "volume": 1.0})
+
+    def _run(self, tmp, name, signals, data, times):
+        paper.use(Path(tmp) / name)
+        res = None
+        for now in times:
+            res = paper.run_once(signals, self._done(data, now), now=now)
+        j = pd.read_csv(paper.JOURNAL) if paper.JOURNAL.exists() else pd.DataFrame()
+        return res, j
+
+    def test_fee_at_entry_and_unrealized_loss_in_net_value(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            b = bars("2026-01-05", [100, 100, 100, 100, 80, 80, 80, 80, 80, 80])
+            d = {("BTCUSDT", "1h"): b}
+            s = Signal("X", "BTCUSDT", +1, b.index[2], b.index[9])
+            paper.use(Path(tmp) / "a")
+            paper.run_once([s], d, now=b.index[1])
+            r = paper.run_once([s], self._done(d, b.index[3]), now=b.index[3])  # filled at 100, still flat
+            self.assertEqual(r["open"], 1)
+            self.assertAlmostEqual(r["cash"], 99.99, places=9)
+            self.assertAlmostEqual(r["equity"], 99.99, places=9)
+            r = paper.run_once([s], self._done(d, b.index[6]), now=b.index[6])  # marked at 80
+            self.assertAlmostEqual(r["unrealized"], -2.0, places=9)
+            self.assertAlmostEqual(r["equity"], 97.99, places=9)
+
+    def test_new_position_is_sized_on_net_value(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            b = bars("2026-01-05", [100, 100, 100, 50, 50, 50, 50, 50, 50, 50, 50, 50])
+            d = {("BTCUSDT", "1h"): b}
+            first = Signal("X", "BTCUSDT", +1, b.index[2], b.index[11])
+            second = Signal("Y", "BTCUSDT", +1, b.index[6], b.index[11])
+            paper.use(Path(tmp) / "a")
+            paper.run_once([first, second], d, now=b.index[1])
+            paper.run_once([first, second], self._done(d, b.index[8]), now=b.index[8])
+            st = json.loads(paper.STATE.read_text())
+            nv = 100 - 10 * (engine.FEE + engine.SLIP_CRYPTO) - 5  # cash after the first fee, minus the 50% loss on 10
+            self.assertAlmostEqual(st["open"][second.key]["notional"], nv * paper.FRACTION, places=9)
+
+    def test_ledger_is_the_same_however_often_the_account_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            h = self._walk("2026-01-05", 24 * 30, 1)
+            day = h.resample("1D").agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+            d = {("BTCUSDT", "1h"): h, ("BTCUSDT", "1d"): day, ("MUUSDT", "1h"): self._walk("2026-01-05", 24 * 30, 2)}
+            sig = [Signal("SEQ", "BTCUSDT", +1, h.index[30 + 10 * i], h.index[35 + 10 * i]) for i in range(14)]
+            sig += [Signal("DAY", "BTCUSDT", +1, day.index[3], day.index[8], "1d"),
+                    Signal("DAY", "BTCUSDT", -1, day.index[9], day.index[14], "1d")]
+            # hourly entries that land in the day after a daily exit, before that exit's bar has finished
+            sig += [Signal("MU", "MUUSDT", -1, day.index[8] + pd.Timedelta(hours=k), day.index[8] + pd.Timedelta(hours=k + 9))
+                    for k in (3, 7, 26)]
+            sig += [Signal("MU", "MUUSDT", -1, h.index[40 + 37 * i], h.index[70 + 37 * i]) for i in range(8)]
+            self.assertEqual(len({x.key for x in sig}), len(sig))
+            t0, end = h.index[5], h.index[24 * 25]
+            hours = list(pd.date_range(t0, end, freq="1h"))
+            runs = {"hourly": hours, "every7h": [t0] + hours[7::7] + [end], "oneshot": [t0, end],
+                    "restart": [t0] + hours[1:200] + [hours[199]] + [end]}  # a repeated run, then a long gap
+            out = {name: self._run(tmp, name, sig, d, times) for name, times in runs.items()}
+            ref, jref = out["hourly"]
+            self.assertGreaterEqual(int((jref["action"] == "open").sum()), 20)
+            self.assertEqual(jref.duplicated(["action", "rule", "symbol", "time"]).sum(), 0)
+            for name, (res, j) in out.items():
+                pd.testing.assert_frame_equal(j, jref, obj=name)
+                self.assertAlmostEqual(res["cash"], ref["cash"], places=9, msg=name)
+                self.assertAlmostEqual(res["equity"], ref["equity"], places=9, msg=name)
+                self.assertEqual(res["open"], ref["open"], msg=name)
+
+    def test_version_1_state_is_carried_over(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paper.use(Path(tmp))
+            paper.STATE.write_text(json.dumps({"equity": 100.0, "started": "2026-01-05T00:00:00+00:00",
+                                               "last_run": None, "open": {}, "seen": []}))
+            b = bars("2026-01-05", [100] * 6)
+            r = paper.run_once([], {("BTCUSDT", "1h"): b}, now=b.index[3])
+            st = json.loads(paper.STATE.read_text())
+            self.assertEqual((st["version"], st["cash"], r["equity"]), (2, 100.0, 100.0))
 
 
 if __name__ == "__main__":
