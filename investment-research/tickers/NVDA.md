@@ -179,6 +179,19 @@ Q3 环比 −0.2pt，一手归因 Rubin 初期爬坡（Rubin 首季约 $200 亿�
 
 **没核到的**：电话会原话；额外一周的收入贡献；FY28 毛利率口径；BIS 规则原文；财报后 CDS；两家应收大户是谁；MSFT capex 下调；Fortune 写的 FY28 上调「$200 亿以上」与本节算的约 $600 亿口径不一致。
 
+## 2026-12-03：司法部传票与黄仁勋国会作证（事件记录，论点未重判）
+
+> 全部来自 12/02 的新闻报道（二手，多家互相转引），未见 8-K 或公司正式披露。置信度封顶 MED。
+
+- **传票**：司法部就 AI 芯片走私到中国的调查向英伟达发出传票，围绕新加坡公司 Megaspeed 及 Alice Huang。报道称英伟达是**证人**身份，司法部长 Todd Blanche 称公司本身不是调查对象。公司只回应「配合政府要求」。一家媒体称传票还涉及 Super Micro 的货物流向，**仅单一来源**。
+- **作证**：黄仁勋 12/01 在众议院外交委员会和中国问题特别委员会闭门作证约 12 小时；议员称 Alice Huang 曾在中国无人监督地接触他存有未公开业务信息的设备。黄否认提供敏感信息。少数党首席议员 Meeks 称黄承认有部分芯片流入中国——这是议员转述，不是黄本人的公开表述。12/03 再次到国会。
+- **价格**：12/02 收 $151.72（−3.2%），SOXX −2.6%。市值 $3.66T，快照远期市盈率 9.1。
+- **对论点**：落在 11/18 已写下的两条新增风险（治理、出口规则）里，不是新类别。**没有改变任何已写死的判据。** 11/18 估的中国及第三国收入上限约 $110 亿/季仍是悲观档 (a) 的量级参照。
+- **下一个硬读数不变**：12/04 的 10-Q（未按期或 NT 10-Q → 治理判红，交 position-discipline）。新增要在 10-Q 里找的一项：法律程序附注有没有披露这张传票及其性质。
+- **不动 = 默认分支**：继续带着区间内的仓位承担事件风险到 12/04。跌 3% 不是规则触发；禁区不变（不对 NVDA 卖 put）。
+
+来源：[Yahoo Finance](https://finance.yahoo.com/technology/article/nvidia-subpoenaed-by-doj-in-chip-investigation-180510640.html) · [ABC30](https://abc30.com/story/nvidia-subpoenaed-justice-department-part-investigation-alleged-china-ai-chip-smuggling-sources/20110613/) · [Fox Business](https://www.foxbusiness.com/politics/doj-serves-nvidia-subpoenas-related-alleged-chinese-spys-data-center-company) · [Benzinga](https://www.benzinga.com/markets/equities/26/12/63803392/stock-market-today-nvidia-subpoenas-health-care-rally-amgen)
+
 ## 护城河类型
 
 **软件生态 + 算力 + 仿真 三重垄断**：
@@ -285,6 +298,7 @@ Q3 环比 −0.2pt，一手归因 Rubin 初期爬坡（Rubin 首季约 $200 亿�
 | 2026-07-27 | **不动**，转重点观察 | 当日 −5% | 9.2% | vendor financing / CDS 创新高 = 新风险类别；但触发器 0/4，未到减仓条件 |
 | 2026-09-05 | **不动**，读 Q2 FY27 | — | 9.2% | 财报 beat（营收 +106%）+ FY28 指引 +70%；但 DSO 45→60、OCF/净利 40% = vendor financing 表内证据；触发器仍 0/4，未到减仓条件 |
 | 2026-10-18 | **不动**，核 CRWV 敞口 | $214.13 | 9.2% | CRWV 直接敞口 $2.9B 股权 + ≤$6.3B 算力兜底 + 收入 4–6%，不致命；10-Q 披露 SB Energy/OpenAI 担保上限 $105B = ⑥-c 正式化；盯 11 月 ACIE 增速 |
+| 2026-12-03 | **不动**，记司法部传票与国会作证 | $151.72 | 见 `portfolios/` | 二手报道：公司为证人身份；落在 11/18 已列的治理与出口风险内；等 12/04 的 10-Q |
 
 > **禁区提醒**：NVDA 属于「正在减仓的内存/SOXX 腿」，**不得对其卖 put**（见 memory `ibkr-options-playbook` / [`put-selling-plan`](../portfolios/2026-07-23-put-selling-plan.md)）。
 
