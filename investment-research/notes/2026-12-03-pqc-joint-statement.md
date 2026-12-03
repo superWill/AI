@@ -96,7 +96,83 @@ Prince 是利益相关方：Cloudflare 卖的就是这次迁移，股价因此�
 | 约 2027-02 | NET Q4 财报和 10-K 里是否出现后量子相关的收入或合同口径 | 出现 → 裂缝收窄；仍是零 → 这轮上涨是主题行情 |
 | 不定 | CIRG 所说的「攻击会被改进」是否发生；NIST 是否调整参数或提前推非格算法 | 发生 → 第三节第 1 条从推断变成事实 |
 
+## 六、深查（12-03 晚）：这是两件事，不是一件
+
+> 本节推翻了第二节时间线的写法：前文把 Anthropic 论文、国安局通告、八家声明写成一条因果链。读了原文后，这条链不成立。
+> 没读到的：国安局通告 PDF 和新闻稿原文（抓取 403；浏览器读取被中断）。通告内容来自 Valsorda、VentureBeat、The Record、Hacker News 读过原文的人的转述。
+
+### 事件 A：Anthropic 的格论文（公开、可核对）
+
+| 项目 | 内容 | 来源 |
+|---|---|---|
+| 披露 | 11/16 先交给 CIRG 部分成员；11/30 晚公开 | CIRG 评估原文 |
+| 内容 | 四篇论文，主论文 283 页：针对模格问题（Module-LWE 等）的拟多项式时间**量子**算法 | GitHub 仓库 README 原文 |
+| 实用性 | README 原话：结果是渐近的，对 ML-KEM、ML-DSA 的参数不实用。CIRG：即使 2^1000 次量子操作也远不够攻击最小参数 | 一手 |
+| 经典攻击 | CIRG 原文：Anthropic 报告对主流格密码的经典攻击**没有**改进 | 一手 |
+| RSA、椭圆曲线 | CIRG 评估和 README 都没有提到 | 一手 |
+| 核实状态 | 132 条主定理有 Lean 4 形式化；CIRG 的文件叫「初步评估」，没有说已核实正确 | 一手 |
+
+Scott Aaronson（博客原文）：密码分析的重大进展，不是迫近的危险，四条理由是要量子计算机、常数巨大、对秩指数依赖、这些系统不是单独使用的。他同时写：一年内有 AI 实验室找到可立即利用的密码攻击「按先验极有可能」；「分解在 P 内」是他听过但无法证实的传言，可能是传话走样，他自己给五五开。
+
+### 事件 B：另一批未公开的披露（政府通告和八家声明针对的是这个）
+
+- **国安局、CISA、国家网络总监办公室联合声明（12/02，CISA 页面原文）**：美国「SI 公司」（复数）披露了影响部分在用密码安全的发现；与这些公司磋商后评估为不构成「即时且广泛」的威胁；未点名公司、发现、算法；无截止日期。
+- **国安局通告 PP-26-4956（12/02，7 页，二手）**：六项动作，无新截止日期。要求清点的算法包括 DSA、P-384/P-521 以外的椭圆曲线、EdDSA、已弃用的 DH 群、基于配对的密码；根证书核对用 RSA-3072 或 P-384，旧系统可保留 RSA-2048；接受混合密钥交换（此前国安局反对混合）；目标算法 ML-KEM-1024、ML-DSA-87。
+- **Matthew Prince 的全部说法（12/02–12/03，X，多家媒体引文一致，其中「假设 RSA 或椭圆曲线」一条我直接读到了原帖）**：
+  1. 「我们被通报了一些事。是大事。还不能给全部细节。」「后量子也许更该叫后 AI。」
+  2. 被问「所以你们真把 RSA-2048 破解了？」答：「还有比那更糟的事情。」**此帖后被他删除。**
+  3. 替换帖：最好的建议是照国安局指引迁移；「我们没有完蛋，研究者是负责任的，在任何潜在技术被公布之前我们还有时间」「但这不再是演习」。
+  4. 被问哪些受影响：「假设所有用 RSA 或椭圆曲线密码的东西。」
+  5. 被问 CIRG 是不是弄错了：**「完全是两件事。我们今天被通报的内容，和昨天公布的是隔离的。时机……很不巧。」**
+  6. 对「狼来了」的批评：「我太同意了」「两个公告的时机不能更糟」。
+
+### B 到底是什么：不知道。现有的线索和它们各自的毛病
+
+| 线索 | 指向 | 毛病 |
+|---|---|---|
+| Filippo Valsorda（密码工程师，博客原文）读通告：点名清点 256 位曲线、却把 RSA-3072 和 P-384 当过渡方案 → 推断是**不需要量子计算机的经典攻击，对象是 256 位椭圆曲线**（P-256、X25519、Ed25519） | 经典攻击，256 位曲线 | 他自己说是匆忙写的、是字里行间的解读；Adam Back 反驳称那张椭圆曲线表是 2016 年的旧政策（P-384 以外的曲线在国安系统里早就不批准），不是新信息（二手，原文 403） |
+| Prince：「比破解 RSA-2048 更糟」「假设 RSA 或椭圆曲线」「技术被公布之前还有时间」 | 存在尚未公布的攻击技术；范围是全部传统公钥密码 | 他不是密码学家，是卖迁移方案的公司的 CEO；最重的那条自己删了；「RSA 也算」与通告拿 RSA-3072 当过渡方案对不上 |
+| 通告接受混合方案、要求「加速」 | 官方内部判断比公开措辞重 | 也可以只是事件 A 之后的常规提速 |
+| 官方措辞「不构成即时且广泛的威胁」 | 不是马上能用的攻击 | 「即时」和「广泛」两个限定词都留了余地 |
+| 「破解所需的量子资源大幅下调」 | 量子路线 | Hacker News 上有人称问过量子研究者，不是这个（匿名，弱） |
+| 德国 BSI：RSA-2048 被破的传言未获证实 | RSA 没事 | 二手 |
+
+**我的判断**：`[INFERRED, LOW-MED]` 最能同时解释通告内容和 Prince 措辞的是「对椭圆曲线离散对数有了经典算法上的进展，尚未公布，目前还不到能实际使用的程度」。之前补记里我在「量子资源下调」和「经典进展」之间没有偏向，现在偏向后者。这不是事实，是在几条都不干净的线索上做的推断，任何一条官方细节出来都可能推翻它。
+
+### 对加密货币（修订第 8 条）
+
+- 比特币用的 secp256k1、以太坊用的同一条曲线，都是 256 位椭圆曲线。如果 Valsorda 的读法对，它们正在受影响的那一类里。`[INFERRED, LOW-MED]`
+- 公开信息里没有任何一方说比特币或以太坊的签名已被破解。
+- 已知的结构性事实：公钥已经上链的地址（早期 P2PK、重复使用过的地址）直接暴露；从未花费过的哈希地址多一层保护，但花费时公钥会暴露。`[KNOWN, HIGH]`
+- 行情（二手，各家时间点不同）：12/03 比特币跌约 4–5% 至约 $56,000–57,000，以太坊约 $1,568；同一天还有美联储可能加息 50 个基点的说法，两个因素分不开。
+- rule-lab 是纸面账户，不改规则。
+
+### 对各标的的修订
+
+- **NET**：事件 B 如果属实，迁移的紧迫性是真的，比第三节写的强。但裂缝仍在：紧迫不等于收费，Cloudflare 的后量子加密是免费默认的。Prince 的发言不能当作独立证据，他是受益方。
+- **ANT**：第三节第 5 条写的「展示的是能力」仍成立；事件 B 是谁的发现，未知，不能记到 Anthropic 头上。
+- 其余不变。
+
 ## 来源
+
+深查新增（一手）：
+- [CISA：Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
+- [CIRG：Initial Assessment of Anthropic's Findings on Lattice Cryptography](https://cirg.org/statements/1/)
+- [Anthropic formal-math 仓库 lattices 目录](https://github.com/anthropics/formal-math/tree/main/lattices)
+- [Scott Aaronson：Now It Can Be Told](https://scottaaronson.blog/?p=10405)
+- [Filippo Valsorda：What to Make of the NSA Advisory](https://words.filippo.io/nsa-advisory/)
+- [Anthropic：Joint statement on transition to post-quantum cryptography](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+- [X 上 Prince 与 Grok 的对话串](https://x.com/grok/status/2128368445200715848)
+
+深查新增（二手）：
+- [The Record：Feds: AI firms disclosed 'recent discoveries' on cryptography](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)
+- [VentureBeat：NSA cites AI discoveries in encryption warning](https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers)
+- [OfficeChai：Prince 发言汇总（含删帖与替换帖）](https://officechai.com/ai/there-are-things-worse-than-cracking-rsa-2048-dont-underestimate-us-government-guidance-to-move-to-post-quantum-cryptography-cloudflare-ceo-matthew-prince/)
+- [Quantum Computing Report：Anthropic 论文技术摘要](https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/)
+- [CoinDesk：研究者称比特币和以太坊不受格论文影响](https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe)
+- [CoinDesk：比特币跌破 $57,000](https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-fed-hike-talk-resurfaces)
+- [Hacker News 讨论串](https://news.ycombinator.com/item?id=50730738)
+- [BeInCrypto：Adam Back 的反驳（未能读取，仅搜索摘要）](https://beincrypto.com/adam-back-nsa-advisory-bitcoin-quantum/)
 
 一手：
 - [Anthropic 新闻页（条目标题与日期）](https://www.anthropic.com/news)
