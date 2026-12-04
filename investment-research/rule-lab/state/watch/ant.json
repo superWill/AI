@@ -1,24 +1,85 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "level": "off",
-  "headline": "没有条件被触发。11/30 单日涨 15.9%",
+  "headline": "没有需要知道的变化",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
   "dates": [
-    {"date": "2026-12-14", "when": "约 12-14", "what": "承销商研报集中发布：看有没有人对账 2027 年收入与算力承诺", "result": ""},
-    {"date": "2026-12-15", "when": "12-15", "what": "解禁，最多 3.03 亿股（约全摊薄股本的 1.7%）：看当周成交量和内部人卖出申报", "result": ""},
-    {"date": null, "when": "约 2027-02", "what": "上市后首份财报（日期未公布）", "result": ""}
+    {
+      "date": "2026-12-14",
+      "when": "约 12-14",
+      "what": "承销商研报集中发布：看有没有人对账 2027 年收入与算力承诺",
+      "result": ""
+    },
+    {
+      "date": "2026-12-15",
+      "when": "12-15",
+      "what": "解禁，最多 3.03 亿股（约全摊薄股本的 1.7%）：看当周成交量和内部人卖出申报",
+      "result": ""
+    },
+    {
+      "date": null,
+      "when": "约 2027-02",
+      "what": "上市后首份财报（日期未公布）",
+      "result": ""
+    }
   ],
   "conditions": [
-    {"what": "Q4'26 收入", "threshold": "< $200 亿（环比 < +18%）", "due": "首份财报，约 2027-02", "status": "未到期", "cls": "off"},
-    {"what": "算力 ÷ 收入", "threshold": "Q4 > 62%", "due": "同上", "status": "未到期", "cls": "off"},
-    {"what": "SpaceX 算力合同", "threshold": "任一方发出 90 天终止通知", "due": "2027-01 / 03 起随时", "status": "未触发", "cls": "off"},
-    {"what": "SpaceX Q4 递延收入", "threshold": "环比下降", "due": "SpaceX Q4 财报", "status": "未到期", "cls": "off"},
-    {"what": "价格到 $60–65", "threshold": "≤ $65", "due": "随时", "px_below": 65, "status": "", "cls": "off"}
+    {
+      "what": "Q4'26 收入",
+      "threshold": "< $200 亿（环比 < +18%）",
+      "due": "首份财报，约 2027-02",
+      "status": "未到期",
+      "cls": "off"
+    },
+    {
+      "what": "算力 ÷ 收入",
+      "threshold": "Q4 > 62%",
+      "due": "同上",
+      "status": "未到期",
+      "cls": "off"
+    },
+    {
+      "what": "SpaceX 算力合同",
+      "threshold": "任一方发出 90 天终止通知",
+      "due": "2027-01 / 03 起随时",
+      "status": "未触发",
+      "cls": "off"
+    },
+    {
+      "what": "SpaceX Q4 递延收入",
+      "threshold": "环比下降",
+      "due": "SpaceX Q4 财报",
+      "status": "未到期",
+      "cls": "off"
+    },
+    {
+      "what": "价格到 $60–65",
+      "threshold": "≤ $65",
+      "due": "随时",
+      "px_below": 65,
+      "status": "",
+      "cls": "off"
+    }
   ],
   "news": [
-    {"date": "11-30", "text": "据报下一代模型预训练推迟至少六周，新模型用于研发后继模型前设 14 天等待期", "url": "", "grade": "二手，MED"},
-    {"date": "11-30", "text": "据报收盘后纳入 MSCI 全球标准指数", "url": "", "grade": "单一来源，LOW-MED"},
-    {"date": "11-24", "text": "卖方首次覆盖：Canaccord 买入、Oppenheimer 跑赢", "url": "", "grade": "二手，MED"}
+    {
+      "date": "11-30",
+      "text": "据报下一代模型预训练推迟至少六周，新模型用于研发后继模型前设 14 天等待期",
+      "url": "",
+      "grade": "二手，MED"
+    },
+    {
+      "date": "11-30",
+      "text": "据报收盘后纳入 MSCI 全球标准指数",
+      "url": "",
+      "grade": "单一来源，LOW-MED"
+    },
+    {
+      "date": "11-24",
+      "text": "卖方首次覆盖：Canaccord 买入、Oppenheimer 跑赢",
+      "url": "",
+      "grade": "二手，MED"
+    }
   ],
   "note": "价格到 $60–65 只触发重跑一次概率分析，不是买点；判决不因价格改变。利益冲突：做这页检查的是 Anthropic 的模型。来历见投研笔记 2026-11-15-ai-frontends-valuation-anthropic-s1.md。"
 }
