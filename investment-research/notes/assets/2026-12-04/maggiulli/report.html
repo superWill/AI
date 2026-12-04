@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>从 10 万到 100 万：Maggiulli 与四位投资人</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6577; --line: #d9dee7; --bg-soft: #f4f6fa;
+    --accent: #1f5fa8; --accent-soft: #e6eef8; --warn: #a8551f; --warn-soft: #fbefe6; --ok: #2f7d4f; --ok-soft: #e7f4ec;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.62; margin: 0; background: #fff; }
+  h1 { font-size: 22pt; line-height: 1.3; margin: 0 0 6pt; letter-spacing: .5pt; }
+  h2 { font-size: 14.5pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); color: var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  section { margin-bottom: 14pt; }
+  .page { break-before: page; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9.2pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4pt 5pt; vertical-align: top; text-align: left; }
+  th { background: var(--bg-soft); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .lead { font-size: 11pt; }
+  .box { border-radius: 6pt; padding: 8pt 10pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .key { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+  .ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+  .muted { color: var(--muted); font-size: 8.8pt; }
+  .tag { display: inline-block; font-size: 7.4pt; padding: 0 4pt; border-radius: 3pt; margin-left: 2pt; vertical-align: 1pt; white-space: nowrap; }
+  .t1 { background: #e3f0e8; color: #1f6b40; }   /* 一手 */
+  .t2 { background: #eef0f4; color: #4a5568; }   /* 二手 */
+  .t3 { background: #fbecdc; color: #94501a; }   /* 凭记忆 */
+  .t4 { background: #e4ecf8; color: #1f4f8f; }   /* 计算 */
+  .t5 { background: #f1e6f6; color: #6a2f86; }   /* 推断 */
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .sub { font-size: 12pt; color: var(--muted); margin-top: 8pt; }
+  .cover .meta { font-size: 9.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8pt; }
+  .toc ol { padding-left: 18pt; }
+  .toc li { margin-bottom: 4pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .card { border: 1px solid var(--line); border-radius: 6pt; padding: 7pt 9pt; break-inside: avoid; }
+  .card h4 { margin: 0 0 3pt; font-size: 10.5pt; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 3pt; }
+  svg text { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; }
+  .q { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <div>
+    <div class="muted">投研笔记 · 2026-12-04</div>
+    <h1 style="margin-top:40mm">从 10 万到 100 万美元<br>Nick Maggiulli 的资产积累理论</h1>
+    <div class="sub">对照：巴菲特 · 段永平 · 李录 · 但斌（理论与实践）</div>
+    <div class="box key" style="margin-top:18mm">
+      <b>一句话结论：</b>10 万到 100 万这一段，前半程靠<b>收入和储蓄</b>，后半程靠<b>资产收益</b>；两段共同的大忌是<b>永久性亏损</b>（杠杆、不懂的集中）。五个人在这三点上基本一致，分歧只在「懂的人该不该集中」和「什么时候卖」。
+    </div>
+  </div>
+  <div class="meta">
+    <b>读法</b>：每条事实后面有来源标签——
+    <span class="tag t1">一手</span> 本人原文或年报原文；
+    <span class="tag t2">二手</span> 媒体或第三方整理；
+    <span class="tag t3">凭记忆</span> 未在本次调研中核到原文；
+    <span class="tag t4">计算</span> 本文自己算的；
+    <span class="tag t5">推断</span> 本文的解读。<br>
+    <b>关于「翻译」</b>：三份材料（一篇文章、一本书的同名博文、一期播客）受版权保护，本文做的是<b>中文精读</b>——按原文结构讲清每段说了什么、数字是多少，不做全文翻译。<br>
+    本文不构成投资建议，不给买卖建议。
+  </div>
+</div>
+
+<!-- 目录 + 结论 -->
+<div class="page">
+<section class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li>先读这页：七条结论</li>
+    <li>Nick Maggiulli 是谁</li>
+    <li>精读一：《储蓄属于穷人，投资属于富人》（2017）</li>
+    <li>精读二：《Just Keep Buying》（2017 博文 / 2022 成书）</li>
+    <li>精读三：《The Wealth Ladder》与 Rational Reminder 第 376 期（2025）</li>
+    <li>把他的理论画成一张图</li>
+    <li>对照巴菲特（股东信原文）</li>
+    <li>对照段永平、李录、但斌</li>
+    <li>五人总对照表</li>
+    <li>一致与分歧：拼成一条 10 万到 100 万的路线</li>
+    <li>局限、未核实项、来源</li>
+  </ol>
+</section>
+
+<section>
+  <h2>1. 先读这页：七条结论</h2>
+  <ol>
+    <li><b>Maggiulli 的核心公式很简单：</b>每年财富增量 ≈ 新增储蓄 + 已有资产 × 收益率。哪一项大，就先把精力放在哪一项上。<span class="tag t1">一手</span></li>
+    <li><b>交叉点 = 年储蓄 ÷ 预期收益率。</b>每年存 2 万、预期 7%，交叉点约 28.6 万美元；在那之前，多存 1 万比多赚 1 个百分点更有用。<span class="tag t4">计算</span></li>
+    <li><b>10 万到 100 万（他的「第三级」）是投资开始变成主力的阶段</b>，但升级最强的杠杆仍是收入：从第三级升到第四级的家庭，花的钱和没升上去的差不多，赚得明显更多。<span class="tag t1">一手·播客</span></li>
+    <li><b>他的「一直买」不是「什么跌了都买」：</b>原定义是持续买入<b>分散的、能产生收入的</b>资产，不择时，除了再平衡和退休不卖。<span class="tag t1">一手</span></li>
+    <li><b>巴菲特给多数人的路和 Maggiulli 几乎一样：</b>不懂具体生意的人，长期分批买低成本指数，坏消息时不卖（1993、2013 年信）。巴菲特另给少数「懂的人」一条集中持有的路。<span class="tag t1">一手</span></li>
+    <li><b>段永平、李录、但斌都走「懂的人」那条路</b>：高度集中（13F 前五大占 89–94%）。但他们的本金来源不同——段永平先靠创业赚到大钱，这正是 Maggiulli 说的「第四级到第五级靠企业股权」。<span class="tag t2">二手</span> <span class="tag t5">推断</span></li>
+    <li><b>唯一所有人都同意的硬规则：别归零。</b>巴菲特、段永平明确反对借钱买股票；但斌有使用杠杆产品的报道，是五人里的例外。<span class="tag t1">一手</span> <span class="tag t2">二手</span></li>
+  </ol>
+  <div class="box warn"><b>最容易误读的一点：</b>「巴菲特、段永平都集中持股，所以我也该集中」——他们集中的前提是「懂」，而「懂」要靠可检验的长期记录证明。没有记录的集中，按巴菲特 1993 年的分法，是第一类人走了第二类人的路。<span class="tag t5">推断</span></div>
+</section>
+</div>
+
+<!-- 人物 -->
+<div class="page">
+<section>
+  <h2>2. Nick Maggiulli 是谁</h2>
+  <table>
+    <tr><th style="width:22%">项目</th><th>内容</th><th style="width:14%">来源</th></tr>
+    <tr><td>姓名</td><td>Nick Maggiulli，本人标注读音近似「Ma-Julie」</td><td><span class="tag t1">一手</span> 个人主页</td></tr>
+    <tr><td>教育</td><td>斯坦福大学经济学学位</td><td><span class="tag t2">二手</span> 出版社简介</td></tr>
+    <tr><td>早期职业</td><td>约 5 年诉讼咨询 / 数据分析</td><td><span class="tag t2">二手</span></td></tr>
+    <tr><td>写作起点</td><td>2017 年初在波士顿，把「每周写一篇」当新年决心，创办博客 <b>Of Dollars And Data</b>；一年后因写作结识业内人士，加入 Ritholtz Wealth Management，搬到纽约</td><td><span class="tag t1">一手</span> 个人主页</td></tr>
+    <tr><td>现职</td><td>Ritholtz Wealth Management <b>首席数据官</b>（个人主页现版本）。曾任首席运营官：2025-09 的播客仍称 COO，部分出版社页面也写 COO——职衔有过变化，以个人主页现版本为准</td><td><span class="tag t1">一手</span> <span class="tag t2">二手</span></td></tr>
+    <tr><td>著作</td><td>《Just Keep Buying》2022-04，作者称全球销量超 50 万册；《The Wealth Ladder》2025-07，《纽约时报》畅销书</td><td><span class="tag t1">一手</span> 个人主页</td></tr>
+    <tr><td>公开分析代码</td><td>博文附 GitHub 代码仓库（nmaggiulli/of-dollars-and-data），可复核</td><td><span class="tag t1">一手</span></td></tr>
+  </table>
+
+  <h3>怎么评价这个人的话</h3>
+  <div class="grid2">
+    <div class="card"><h4>可信的地方</h4>
+      <ul>
+        <li>问题具体，给假设、给模拟、给代码，能被检查。<span class="tag t5">推断</span></li>
+        <li>数据来自美联储消费者金融调查（SCF）和收入动态面板（PSID），不是个案故事。<span class="tag t1">一手·播客</span></li>
+        <li>会自己写局限：2017 年他承认「只在牛市（2009–2017）里投过资」，不确定大跌时自己能否坚持。<span class="tag t1">一手</span></li>
+      </ul>
+    </div>
+    <div class="card"><h4>要打折的地方</h4>
+      <ul>
+        <li>他是数据分析和写作专家，<b>不是有长期公开记录的选股人</b>；他的理论本来也不靠选股。<span class="tag t5">推断</span></li>
+        <li>历史统计 ≠ 因果：「升级的家庭收入更高」不等于「你增收就能升级」。<span class="tag t5">推断</span></li>
+        <li>美国数据：美元净资产分层不能直接换算到中国家庭的生活标准（自住房占比、社保、流动性都不同）。<span class="tag t5">推断</span></li>
+        <li>商业背景：他在财富管理公司任职，写作会带来客户（播客中本人提到）。不代表错，但要按证据看。<span class="tag t2">二手转述</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 精读一 -->
+<div class="page">
+<section>
+  <h2>3. 精读一：《储蓄属于穷人，投资属于富人》</h2>
+  <p class="muted">原题 Saving is For the Poor, Investing is For the Rich · 2017-04-04 · Of Dollars And Data <span class="tag t1">一手</span></p>
+
+  <h3>3.1 起因</h3>
+  <p>朋友常问他：「我有 1,000 美元，投哪里收益最高？」他的回答是：在这个阶段，收益率几乎不重要。1,000 美元按 10% 一年赚 100 美元，一顿晚饭就花掉了。这时该关心的是<b>多存钱、多挣钱</b>。</p>
+
+  <h3>3.2 核心论点：看规模</h3>
+  <p>反过来，一个 200 万美元的退休账户跌 5%，就是 10 万美元——普通人要很高的收入和储蓄率才存得下一年 10 万。所以：<b>钱少时储蓄更重要，钱多时投资收益更重要。</b></p>
+
+  <h3>3.3 40 年模拟</h3>
+  <table>
+    <tr><th>假设</th><th>结果</th></tr>
+    <tr><td>年薪 5 万美元，每年存 15%（7,500 美元），存 40 年；年均收益 5%、标准差 9%（比美债激进、比标普 500 保守的分散组合）</td><td>40 年共存入 30 万美元，<b>只占终值的 16%</b>；投资收益约 160 万美元，<b>占 84%</b>。职业前期财富增长主要靠储蓄，中期以后投资收益超过储蓄，成为主力。</td></tr>
+  </table>
+
+  <h3>3.4 他给的判断方法</h3>
+  <div class="box key">
+    <b>比较两个数：</b>已有资产 × 预期年收益率 &nbsp;vs&nbsp; 预期年储蓄。<br>
+    前者大 → 重点放在投资上；后者大 → 重点放在多存钱上。<br>
+    例：10 万美元 × 5% = 5,000 美元/年；如果每年能存 7,500 美元，储蓄仍是更大的那根杠杆。
+  </div>
+  <p>由此可推出<b>交叉点 = 年储蓄 ÷ 预期收益率</b>。<span class="tag t4">计算</span></p>
+  <table>
+    <tr><th>年储蓄</th><th class="num">预期 5%</th><th class="num">预期 7%</th><th class="num">预期 10%</th></tr>
+    <tr><td>7,500 美元（原文例子）</td><td class="num">15 万</td><td class="num">10.7 万</td><td class="num">7.5 万</td></tr>
+    <tr><td>2 万美元</td><td class="num">40 万</td><td class="num">28.6 万</td><td class="num">20 万</td></tr>
+    <tr><td>5 万美元</td><td class="num">100 万</td><td class="num">71.4 万</td><td class="num">50 万</td></tr>
+  </table>
+  <p class="muted">读法：资产低于交叉点时，储蓄是主杠杆；高于交叉点时，收益（以及避免亏损）是主杠杆。储蓄能力越强，交叉点越靠后。</p>
+
+  <h3>3.5 他自己的结论和保留</h3>
+  <ul>
+    <li>这是一个光谱，不是硬规则；任何阶段都不能忽略另一项。</li>
+    <li>文章最后反转标题：<b>储蓄对富人同样重要</b>——储蓄能力和财务成功高度相关，因为它让人花得更少、投得更多。</li>
+    <li>模拟用的是假设收益和波动，不是预测。</li>
+  </ul>
+</section>
+</div>
+
+<!-- 精读二 -->
+<div class="page">
+<section>
+  <h2>4. 精读二：《Just Keep Buying》（一直买）</h2>
+  <p class="muted">同名博文 2017-04-11 · 2022 年扩写成书 <span class="tag t1">一手（博文）</span> <span class="tag t2">二手（书的摘要）</span></p>
+
+  <h3>4.1 定义（最容易被缩写错的地方）</h3>
+  <div class="box key">「一直买」指的是<b>持续买入一组分散的、能产生收入的资产</b>。他特意说：不讨论什么时候买、买多少，只讨论「一直买」。形式上就是定投（DCA），区别在于他把它当成一种心理纪律：像买菜、交房租一样形成习惯，只要交易成本很低就一直买。</div>
+  <p>所以它<b>不是</b>「任何股票跌了都继续买」：单只股票不分散，不满足定义。<span class="tag t5">推断</span></p>
+
+  <h3>4.2 为什么不等低点</h3>
+  <ul>
+    <li>总有理由说市场贵：2012、2013、2014 年都能搜到「股市高估」的文章；若从 2012 年起等回调，会错过到 2017 年初约 70% 以上的涨幅。<span class="tag t1">一手</span></li>
+    <li><b>「史上最倒霉的投资者」</b>：1973、1987、2000、2007 年四次都在大跌前买入，总计不到 20 万美元，<b>但从不卖出</b>，最终盈利 98 万美元，年化约 9%。<span class="tag t1">一手</span></li>
+    <li>席勒数据（1881 年起）：市盈率越高，未来 5 年实际回报越低；但持有期拉长后，这个关系变弱。美国股市（含股息）在任何 20 年区间都没有出现实际负回报。<span class="tag t1">一手</span></li>
+  </ul>
+
+  <h3>4.3 什么时候卖</h3>
+  <p>只在两种情况下卖：<b>再平衡</b>（每年或每季度）和<b>退休</b>。其余时间都继续持有、继续买。<span class="tag t1">一手</span></p>
+
+  <h3>4.4 他自己承认的难处</h3>
+  <ul>
+    <li>大萧条的例子：1929 年 6 月起，股市一年跌 26%，再一年又跌 26%，1931–1932 年再跌 64%，三年累计约 −80%。逢低加仓的人会一次次被打穿。<span class="tag t1">一手</span></li>
+    <li>他坦白：对于如何扛住这种压力，「没有建议」；自己只经历过 2009–2017 的牛市，不知道大跌时能否做到。<span class="tag t1">一手</span></li>
+  </ul>
+
+  <h3>4.5 书里的储蓄原则（摘要）</h3>
+  <ul>
+    <li>能存多少存多少：收入高时多存，收入低时少存。<span class="tag t2">二手</span></li>
+    <li>收入增长时允许部分「生活升级」，但要设上限。<span class="tag t2">二手</span></li>
+  </ul>
+  <div class="box ok"><b>和巴菲特最像的一章。</b>巴菲特 2013 年信：长期分批买，坏消息、股价远离高点时绝不卖——这就是「一直买」的另一种说法。巴菲特 2004 年信也把「追涨杀跌式的进出」列为投资者失败的三大原因之一。<span class="tag t1">一手</span></div>
+</section>
+</div>
+
+<!-- 精读三 -->
+<div class="page">
+<section>
+  <h2>5. 精读三：《The Wealth Ladder》（财富阶梯）</h2>
+  <p class="muted">书 2025-07 出版 · 本节依据 Rational Reminder 播客第 376 期（2025-09-25，作者本人讲解）<span class="tag t1">一手·播客</span></p>
+
+  <h3>5.1 为什么写第二本书</h3>
+  <p>第一本书的方法不适用于所有人：深陷债务的人不该急着买资产；想成为超级富豪的人，光靠工资储蓄和定投也到不了。<b>最好的财务策略取决于你在哪一级。</b></p>
+
+  <h3>5.2 六级阶梯（美元净资产 = 资产 − 负债）</h3>
+  <figure>
+    <svg viewBox="0 0 620 210" role="img" aria-label="财富阶梯六级与美国家庭占比" style="width:100%;height:auto">
+      <g font-size="11">
+        <!-- bars: share of households -->
+        <g>
+          <rect x="20"  y="150" width="85" height="40" fill="#cfdcef"/><text x="62"  y="144" text-anchor="middle">约 20%</text>
+          <rect x="120" y="150" width="85" height="40" fill="#b5cae6"/><text x="162" y="144" text-anchor="middle">约 20%</text>
+          <rect x="220" y="110" width="85" height="80" fill="#1f5fa8"/><text x="262" y="104" text-anchor="middle" font-weight="600">约 40%</text>
+          <rect x="320" y="154" width="85" height="36" fill="#8fb0db"/><text x="362" y="148" text-anchor="middle">约 18%</text>
+          <rect x="420" y="186" width="85" height="4"  fill="#6d95cc"/><text x="462" y="180" text-anchor="middle">第五、六级合计约 2%</text>
+          <rect x="520" y="187" width="85" height="3"  fill="#4c7cbe"/>
+        </g>
+        <g fill="#1d2433">
+          <text x="62"  y="204" text-anchor="middle">一级 &lt;1 万</text>
+          <text x="162" y="204" text-anchor="middle">二级 1–10 万</text>
+          <text x="262" y="204" text-anchor="middle" font-weight="600">三级 10–100 万</text>
+          <text x="362" y="204" text-anchor="middle">四级 100–1,000 万</text>
+          <text x="462" y="204" text-anchor="middle">五级 0.1–1 亿</text>
+          <text x="562" y="204" text-anchor="middle">六级 &gt;1 亿</text>
+        </g>
+        <text x="20" y="20" font-size="12" font-weight="600">美国家庭在各级的大致占比（美元净资产）</text>
+        <text x="20" y="38" font-size="10" fill="#5b6577">每一级约是上一级的 10 倍（对数刻度）；作者说分界线有一定随意性</text>
+      </g>
+    </svg>
+    <figcaption>第三级（10 万–100 万）是美国家庭最多的一级，约四成。数据来自作者在播客中引用的 SCF。<span class="tag t1">一手·播客</span></figcaption>
+  </figure>
+
+  <table>
+    <tr><th>级别</th><th>净资产</th><th>消费上的「自由」</th><th>家庭中位年龄</th><th>升级的主要办法</th></tr>
+    <tr><td>一</td><td>&lt; 1 万</td><td>—</td><td class="num">42</td><td>先建安全垫，依靠家人朋友网络</td></tr>
+    <tr><td>二</td><td>1–10 万</td><td>买菜自由（超市里想买就买）</td><td class="num">44</td><td>教育和技能的财务回报最大</td></tr>
+    <tr><td><b>三</b></td><td><b>10–100 万</b></td><td><b>下馆子自由</b></td><td class="num"><b>54</b></td><td><b>投资 + 时间 + 收入</b></td></tr>
+    <tr><td>四</td><td>100–1,000 万</td><td>旅行自由（更好的座位和酒店）</td><td class="num">62</td><td>很「黏」：约 64% 的家庭十到二十年后仍在这一级</td></tr>
+    <tr><td>五</td><td>0.1–1 亿</td><td>买房自由</td><td class="num">64</td><td>多数人光靠工资储蓄到不了，通常要靠创业、卖公司或成功初创公司的股权</td></tr>
+    <tr><td>六</td><td>&gt; 1 亿</td><td>—</td><td class="num">66</td><td>样本极少，结论不确定</td></tr>
+  </table>
+  <p class="muted">表中各项均为作者在播客中的口述，部分流动性数字他说是凭记忆。<span class="tag t1">一手·播客</span></p>
+</section>
+
+<section>
+  <h3>5.3 第三级（10 万–100 万）他具体说了什么</h3>
+  <ul>
+    <li><b>收入是升级最强的杠杆。</b>从第三级升到第四级的家庭，消费和没升上去的家庭差不多，收入明显更高。大多数情况下，他会建议第三级家庭去<b>增加收入</b>，而不是压缩开支（少数人需要控制开支）。</li>
+    <li><b>投资在这一级变成主要驱动力。</b>组合大到一定程度后开始贡献可观的收入，他把这叫作一个「解锁」。第一本书正是写给从第二级往第三级及以上走的人。</li>
+    <li><b>自住房是大多数第三级家庭最大的资产。</b>第一到第三级的资产中，能产生收入的不到 25%；第四到第六级超过一半。</li>
+    <li><b>副业不是必选项。</b>如果主业还有晋升和加薪空间，副业是分心；主业到顶了，副业才值得做。他自己写博客，部分原因就是原职业发展受限。</li>
+  </ul>
+
+  <h3>5.4 两条经验法则</h3>
+  <div class="grid2">
+    <div class="card"><h4>0.01% 法则（花钱）</h4>净资产 × 0.01%（约每天 1 个基点，一年约 3.7%）。单笔消费低于这个数，就不必纠结。100 万美元对应约 100 美元。它是「这笔钱值不值得想」的判断线，<b>不是每天的消费额度</b>。</div>
+    <div class="card"><h4>1% 法则（挣钱）</h4>一个额外的赚钱机会（副业、新客户），如果不能让净资产至少增加 1%，就要重新考虑值不值得。对自由职业者最有用，对只有一份工资的人用处有限。</div>
+  </div>
+
+  <h3>5.5 升级有多难（美国 PSID 面板数据）</h3>
+  <ul>
+    <li>10 年内约 20–24% 的家庭至少升一级，20 年内约三分之一；两级跃升的只有约 3%（10 年）和 5%（20 年）。</li>
+    <li>约 10% 的家庭在 10 或 20 年内至少降一级。降级的原因：离婚、退休后取用、<b>集中押在单一企业或单只股票上</b>。</li>
+    <li>典型「百万富翁」家庭（第四级）：中位年龄 62 岁、家庭年收入约 20 万美元、净资产约 200 万美元，其中流动资产约 70 万美元；资产里自住房约 32%、退休账户约 24%、退休账户外的股票约 12%。</li>
+  </ul>
+  <div class="box warn"><b>从 10 万到 100 万，在美国的统计意义上通常要十几年到几十年</b>（第三级中位年龄 54，第四级 62）。任何承诺「三五年翻十倍」的方法，都要先问它在这张表里属于哪 3%。<span class="tag t5">推断</span></div>
+</section>
+</div>
+
+<!-- 一张图 -->
+<div class="page">
+<section>
+  <h2>6. 把他的理论画成一张图</h2>
+  <figure>
+    <svg viewBox="0 0 620 300" role="img" aria-label="储蓄与投资收益的交叉点：每年存2万、收益7%时约在28.6万美元" style="width:100%;height:auto">
+      <g font-size="11" fill="#1d2433">
+        <!-- axes -->
+        <line x1="60" y1="250" x2="590" y2="250" stroke="#1d2433"/>
+        <line x1="60" y1="250" x2="60" y2="30" stroke="#1d2433"/>
+        <text x="325" y="285" text-anchor="middle">已有资产（美元）</text>
+        <text x="20" y="140" transform="rotate(-90 20 140)" text-anchor="middle">每年带来的财富增量</text>
+        <!-- x ticks: 0..1,000k mapped 60..590 -->
+        <text x="60" y="266" text-anchor="middle">0</text>
+        <text x="192" y="266" text-anchor="middle">25 万</text>
+        <text x="325" y="266" text-anchor="middle">50 万</text>
+        <text x="457" y="266" text-anchor="middle">75 万</text>
+        <text x="590" y="266" text-anchor="middle">100 万</text>
+        <!-- y: 0..70k mapped 250..30 ; 20k -> 250-62.9=187 ; 70k -> 30 -->
+        <text x="54" y="190" text-anchor="end">2 万</text>
+        <text x="54" y="34" text-anchor="end">7 万</text>
+        <!-- savings line flat at 20k -->
+        <line x1="60" y1="187" x2="590" y2="187" stroke="#2f7d4f" stroke-width="2.5"/>
+        <text x="470" y="180" fill="#2f7d4f" font-weight="600">每年储蓄 2 万（不随资产变）</text>
+        <!-- return line: assets*7% ; at 1,000k = 70k -> y=30 -->
+        <line x1="60" y1="250" x2="590" y2="30" stroke="#1f5fa8" stroke-width="2.5"/>
+        <text x="410" y="88" fill="#1f5fa8" font-weight="600">资产 × 7% 的收益</text>
+        <!-- crossover at 286k -> x=60+530*0.286=211.6 -->
+        <line x1="211.6" y1="187" x2="211.6" y2="250" stroke="#a8551f" stroke-dasharray="4 3"/>
+        <circle cx="211.6" cy="187" r="4.5" fill="#a8551f"/>
+        <text x="216" y="214" fill="#a8551f" font-weight="600">交叉点约 28.6 万</text>
+        <text x="80" y="58" font-size="12" font-weight="600">左边：储蓄是主杠杆</text>
+        <text x="80" y="76" font-size="10.5" fill="#5b6577">多存 1 万 &gt; 多赚 1 个百分点</text>
+        <text x="300" y="232" font-size="12" font-weight="600">右边：收益和「别亏」是主杠杆</text>
+      </g>
+    </svg>
+    <figcaption>以每年存 2 万美元、预期收益 7% 为例。交叉点 = 年储蓄 ÷ 收益率。<span class="tag t4">计算</span></figcaption>
+  </figure>
+
+  <h3>同一张图的另一面：10 万变 100 万要几年 <span class="tag t4">计算</span></h3>
+  <table>
+    <tr><th>年化收益</th><th class="num">不追加</th><th class="num">每年 +1 万</th><th class="num">每年 +2 万</th><th class="num">每年 +5 万</th></tr>
+    <tr><td>4%</td><td class="num">59 年</td><td class="num">33</td><td class="num">24</td><td class="num">14</td></tr>
+    <tr><td>7%</td><td class="num">35</td><td class="num">23</td><td class="num">18</td><td class="num">12</td></tr>
+    <tr><td>10%</td><td class="num">25</td><td class="num">18</td><td class="num">15</td><td class="num">10</td></tr>
+    <tr><td>15%</td><td class="num">17</td><td class="num">14</td><td class="num">12</td><td class="num">9</td></tr>
+    <tr><td>20%</td><td class="num">13</td><td class="num">11</td><td class="num">10</td><td class="num">7</td></tr>
+  </table>
+  <ul>
+    <li>收益率从 10% 提到 15%：要胜过几乎所有专业人士（2025 年 79% 的主动管理大盘基金跑输标普 500，S&amp;P SPIVA）。<span class="tag t1">一手</span></li>
+    <li>每年追加从 0 提到 2 万：只需要储蓄和收入。<b>前者不可控，后者可控</b>——这就是 Maggiulli 整套理论的落点。</li>
+    <li>一次腰斩的代价：起步就从 10 万跌到 5 万、之后 7% 不追加，从 35 年变成 44 年。</li>
+  </ul>
+</section>
+</div>
+
+<!-- 巴菲特 -->
+<div class="page">
+<section>
+  <h2>7. 对照巴菲特</h2>
+  <p class="muted">以下引文均为本机伯克希尔股东信原文的中文大意 <span class="tag t1">一手</span>，除另注。</p>
+  <table>
+    <tr><th style="width:12%">年份</th><th>巴菲特说了什么</th><th style="width:30%">和 Maggiulli 的关系</th></tr>
+    <tr><td>1993</td><td>不懂具体生意、又想长期持有美国企业的人，应广泛分散、分批买；<b>定期买指数基金的「一无所知」投资者能胜过大多数专业人士</b>。能找到 5–10 家合理价格、有长期优势的公司的人，分散反而有害。</td><td>前半句 = 「一直买」。后半句是 Maggiulli 没有给的第二条路。</td></tr>
+    <tr><td>1996</td><td>以合理价格买入易懂、5/10/20 年后盈利几乎肯定更高的生意；找到就买有分量的量；<b>不愿持有十年就别持有十分钟</b>；能力圈大小不重要，知道边界最重要。</td><td>「懂的人」的操作手册。</td></tr>
+    <tr><td>2004</td><td>投资者失败三原因：费用高、听消息追潮流、追涨杀跌式进出。<b>兴奋和费用是敌人。</b></td><td>与「不择时、低成本」完全一致。</td></tr>
+    <tr><td>2010</td><td>杠杆会上瘾；<b>一连串正数乘以一个零，就是零。</b></td><td>Maggiulli 的降级原因里有「集中押注」；巴菲特更进一步，直接排除借钱。</td></tr>
+    <tr><td>2013</td><td>非专业投资者不需要选股；长期分批买低成本标普 500，<b>坏消息、远离高点时绝不卖</b>；给妻子信托的指示：<b>90% 标普 500 指数 + 10% 短期国债</b>。</td><td>几乎就是《Just Keep Buying》的一页纸版本。</td></tr>
+    <tr><td>2017</td><td>伯克希尔自己四次大跌（−59%、−37%、−49%、−51%）；<b>这是反对借钱买股票的最强论据</b>；大跌时只有没负债的人拿得到机会。</td><td>回应了 Maggiulli 自承的难处：能扛住大跌的前提是没有杠杆。</td></tr>
+  </table>
+
+  <h3>巴菲特本人的「10 万到 100 万」——实践</h3>
+  <ul>
+    <li>1956 年约 14–17.4 万美元，1962 年 1 月合伙基金权益约 102.5 万美元，约 6 年。<span class="tag t2">二手（《滚雪球》转述）</span></li>
+    <li>前半程靠的正是 Maggiulli 说的<b>储蓄和收入</b>：少年时送报、卖口香糖、弹球机生意攒下本金，生活极其节俭；1958 年买下奥马哈的房子后住了一辈子。<span class="tag t3">凭记忆</span></li>
+    <li>后半程靠的是<b>集中 + 冷门小公司 + 管理他人资金的业绩分成</b>：合伙基金 1956–1969 年费前年化约 29.5%。<span class="tag t3">凭记忆</span></li>
+    <li>他后来说，如果只管 100 万美元，能做到每年 50%——小资金是结构性优势。这是他本人的能力，不是给普通人的路线。<span class="tag t3">凭记忆，1999 年采访</span></li>
+  </ul>
+  <div class="box key"><b>对照结论：</b>巴菲特对「多数人」的建议与 Maggiulli 几乎重合（指数、分批、不择时、不卖、低成本）；两人的差别是巴菲特多给了「懂的人」一条集中持有的路，并且对杠杆的态度更绝对。巴菲特自己的早期路线，也恰好符合 Maggiulli 的两段论：先靠储蓄和收入攒本金，过了交叉点再靠投资能力加速。<span class="tag t5">推断</span></div>
+</section>
+</div>
+
+<!-- 段 李 但 -->
+<div class="page">
+<section>
+  <h2>8. 对照段永平、李录、但斌</h2>
+
+  <h3>8.1 段永平</h3>
+  <div class="grid2">
+    <div class="card"><h4>理论</h4>
+      <ul>
+        <li><b>三不：不做空、不借钱、不懂不做。</b>他说这是向巴菲特请教「投资中不能做什么」得到的答案。<span class="tag t2">二手</span></li>
+        <li>买股票就是买公司；不频繁决策——决策越多，犯错越多。<span class="tag t2">二手</span></li>
+        <li>据称说过「不懂投资就买标普 500 或伯克希尔」，出处未核实。<span class="tag t2">二手·LOW</span></li>
+      </ul>
+    </div>
+    <div class="card"><h4>实践</h4>
+      <ul>
+        <li><b>本金来自创业</b>：小霸王、步步高，以及与 OPPO / vivo 的渊源。<span class="tag t3">凭记忆</span></li>
+        <li>2001–2002 年在低位重仓网易，回报约百倍。<span class="tag t3">凭记忆</span></li>
+        <li>2006 年以约 62 万美元拍得巴菲特午餐。<span class="tag t3">凭记忆</span></li>
+        <li>2026 Q2 13F：约 191 亿美元、18 只；苹果 41%、伯克希尔 24%、拼多多 10%；前五大合计约 89%。<span class="tag t2">二手</span></li>
+        <li>常用卖出看跌期权（愿意接货的价格收权利金）来建仓。<span class="tag t3">凭记忆</span></li>
+      </ul>
+    </div>
+  </div>
+  <p><b>和 Maggiulli 的关系：</b>段永平的财富路径正好落在 Maggiulli 的「第四级到第五级要靠企业股权」那一格——先用创业把本金做到普通人够不到的量级，再用「三不」守住。他的「不借钱」和巴菲特 2010、2017 年信同源。<span class="tag t5">推断</span></p>
+
+  <h3>8.2 李录</h3>
+  <div class="grid2">
+    <div class="card"><h4>理论</h4>
+      <ul>
+        <li>价值投资四个基本概念：股票是企业所有权、安全边际、市场先生、能力圈（2019 年北大演讲）。<span class="tag t2">二手</span></li>
+        <li>2026-10 哥伦比亚大学格雷厄姆与多德午餐会上重申六条：前四条 +「到有鱼的地方钓鱼」+「用全球购买力份额衡量财富」。<span class="tag t2">二手</span></li>
+        <li>没查到他对普通人推荐指数基金的明确表态。</li>
+      </ul>
+    </div>
+    <div class="card"><h4>实践</h4>
+      <ul>
+        <li>1997 年创立喜马拉雅资本；2008 年把比亚迪介绍给芒格，促成伯克希尔入股。<span class="tag t3">凭记忆</span></li>
+        <li>2026 Q2 13F：约 37 亿美元、8 只；谷歌 A+C 合计约 48%；前五大超过 94%；当季大幅加仓拼多多、增持伯克希尔，清仓美国银行等。<span class="tag t2">二手</span></li>
+        <li>13F 只披露美股，不代表全部组合；公开业绩数据未查到。</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>和 Maggiulli 的关系：</b>李录的「全球购买力份额」是另一种衡量财富的尺子——Maggiulli 用美元净资产分级，李录强调财富要和全球的物价、汇率比。对非美元家庭，这一点比阶梯的整数分界更实际。<span class="tag t5">推断</span></p>
+
+  <h3>8.3 但斌</h3>
+  <div class="grid2">
+    <div class="card"><h4>理论</h4>
+      <ul>
+        <li>《时间的玫瑰》：长期持有伟大企业，让时间发挥作用。<span class="tag t3">凭记忆</span></li>
+        <li>两类公司：<b>「世界改变不了的公司」</b>（如白酒）和<b>「改变世界的公司」</b>（如人工智能）；集中投资大产业趋势里的龙头。<span class="tag t2">二手</span></li>
+        <li>卖出四条件：企业高估、企业变坏、发现更好的企业、遇到系统性风险。<span class="tag t2">二手</span></li>
+      </ul>
+    </div>
+    <div class="card"><h4>实践</h4>
+      <ul>
+        <li>2003 年前后买入贵州茅台、万科、招商银行等。<span class="tag t2">二手</span></li>
+        <li>2008 年金融危机中净值<b>回撤超过 50%</b>；2017 年旗下产品平均回报约 67.5%。<span class="tag t2">二手</span></li>
+        <li>2025 年表示对 AI 是「ALL IN 式」投入；有报道称使用了三倍杠杆产品。<span class="tag t2">二手·单一来源</span></li>
+        <li>2026 Q3：海外基金持有 13 只美股、约 14.7 亿美元，三季度重新买回苹果。<span class="tag t2">二手</span></li>
+      </ul>
+    </div>
+  </div>
+  <p><b>和 Maggiulli 的关系：</b>但斌是五人里离「一直买」最远的：集中、押产业趋势、有主动卖出规则，且有使用杠杆产品的报道。他的记录也最好地演示了 Maggiulli 播客里「集中押注是降级原因之一」那句话——2008 年回撤过半。<span class="tag t5">推断</span></p>
+</section>
+</div>
+
+<!-- 总对照表 -->
+<div class="page">
+<section>
+  <h2>9. 五人总对照表</h2>
+  <table style="font-size:8.6pt">
+    <tr><th style="width:12%">维度</th><th>Maggiulli</th><th>巴菲特</th><th>段永平</th><th>李录</th><th>但斌</th></tr>
+    <tr><td>核心命题</td><td>财富增量 = 储蓄 + 资产×收益；看阶段分配精力</td><td>两条路：不懂买指数，懂就集中</td><td>不做空、不借钱、不懂不做</td><td>能力圈 + 安全边际；全球购买力</td><td>改变世界 / 不被世界改变的龙头</td></tr>
+    <tr><td>买什么</td><td>分散、能产生收入的资产（宽基指数）</td><td>多数人：标普 500；懂的人：5–10 家好公司</td><td>看得懂的好公司</td><td>看得懂、有安全边际的好公司</td><td>产业趋势龙头</td></tr>
+    <tr><td>集中度</td><td>分散</td><td>依人而定</td><td>高（前五约 89%）</td><td>极高（前五 &gt;94%）</td><td>高</td></tr>
+    <tr><td>择时</td><td>不择时，一直买</td><td>不择时；若一定要择时，别人贪婪时恐惧</td><td>不预测市场，看公司</td><td>不预测市场</td><td>有系统性风险判断</td></tr>
+    <tr><td>什么时候卖</td><td>只为再平衡或退休</td><td>理想持有期是永远；生意变了才卖</td><td>生意变了、看错了</td><td>同左（推断）</td><td>高估、变坏、有更好的、系统性风险</td></tr>
+    <tr><td>杠杆</td><td>未专门论述；把集中列为降级原因</td><td><b>明确反对</b></td><td><b>明确反对</b></td><td>未查到</td><td>有使用杠杆产品的报道</td></tr>
+    <tr><td>储蓄 / 收入</td><td><b>前半程的主杠杆</b></td><td>早年极度节俭（凭记忆）</td><td>本金来自创业</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td>给普通人的话</td><td>先看交叉点；增收优先；一直买</td><td>90% 指数 + 10% 短债，坏消息不卖</td><td>不懂就别做（据称：买标普或伯克希尔）</td><td>先建能力圈，否则不投</td><td>未查到明确表态</td></tr>
+    <tr><td>实践证据</td><td>书销量、数据研究；无公开选股记录</td><td>60 年公开记录</td><td>网易、苹果；13F</td><td>比亚迪；13F</td><td>茅台；2008 回撤过半；产品评级平平</td></tr>
+    <tr><td>最大风险</td><td>大跌中坚持不住（他自己承认）</td><td>继任者能否延续</td><td>集中于少数公司</td><td>集中于少数公司</td><td>集中 + 杠杆 + 趋势判断错</td></tr>
+  </table>
+  <p class="muted">「未查到」表示本次调研没有找到可引用的公开表态，不代表他们没有相关观点。</p>
+</section>
+</div>
+
+<!-- 路线 -->
+<div class="page">
+<section>
+  <h2>10. 一致与分歧：拼成一条 10 万到 100 万的路线</h2>
+
+  <h3>10.1 五人一致的三条</h3>
+  <ol>
+    <li><b>别归零。</b>不借钱买股票（巴菲特、段永平明说）；不碰看不懂的（段永平、李录、巴菲特的能力圈）；Maggiulli 的数据里，集中押注是降级的主要原因之一。</li>
+    <li><b>时间是主角。</b>巴菲特「十年」、但斌「时间的玫瑰」、Maggiulli「一直买、不卖」；美国数据里第三级中位年龄 54、第四级 62。</li>
+    <li><b>成本和情绪是敌人。</b>巴菲特「兴奋和费用」；Maggiulli 承认大跌时最难；段永平「少做决策」。</li>
+  </ol>
+
+  <h3>10.2 真正的分歧只有两处</h3>
+  <ul>
+    <li><b>集中还是分散：</b>Maggiulli 和巴菲特给多数人的答案是分散；段、李、但和巴菲特给「懂的人」的答案是集中。分界线是「懂」——要用可检验的长期记录来证明，而不是自我感觉。</li>
+    <li><b>什么时候卖：</b>Maggiulli 只为再平衡和退休而卖；但斌有四条主动卖出规则；巴菲特和段永平以「生意变了」为准。</li>
+  </ul>
+
+  <h3>10.3 拼起来的路线（框架，不是建议）</h3>
+  <table>
+    <tr><th style="width:18%">阶段</th><th>主杠杆</th><th>该做的事</th><th>该防的事</th></tr>
+    <tr><td><b>A. 10 万 → 交叉点</b><br><span class="muted">（年储蓄 ÷ 收益率）</span></td><td>收入和储蓄</td><td>先把主业收入做上去（Maggiulli：增收优于省钱）；每月固定投入；用 1% 法则筛选副业</td><td>为了「追收益」把小钱押在高波动单票上——收益差距在这个阶段不值钱，亏损却会拖慢整条路</td></tr>
+    <tr><td><b>B. 交叉点 → 100 万</b></td><td>资产收益 + 不亏</td><td>先回答「懂不懂」：不懂 → 指数，一直买，坏消息不卖（巴菲特 2013 + Maggiulli）；懂且有记录 → 少数好公司，十年视角（巴菲特 1996、段、李）</td><td>杠杆（巴菲特 2010、2017）；集中在没验证过的判断上；追涨杀跌（巴菲特 2004）</td></tr>
+    <tr><td><b>C. 100 万以后</b></td><td>守住 + 企业股权</td><td>Maggiulli：第四级很「黏」，再往上多半要靠企业股权（段永平的路）</td><td>Maggiulli 列出的降级原因：离婚、退休取用、集中押注</td></tr>
+  </table>
+
+  <h3>10.4 五个自检问题</h3>
+  <ol>
+    <li>我现在的「资产 × 预期收益」和「年储蓄」，哪个更大？我在交叉点的哪一边？</li>
+    <li>我持有的每一个集中仓位，能拿出什么<b>可检验的记录</b>证明自己「懂」？</li>
+    <li>如果组合跌 50%（伯克希尔自己跌过四次），我会被迫卖出吗？有没有借钱？</li>
+    <li>上一笔交易的理由是「公司变了」，还是「价格变了」？</li>
+    <li>我花在研究上的时间，多还是花在提高主业收入上的时间多？哪个回报更高？</li>
+  </ol>
+</section>
+</div>
+
+<!-- 局限 来源 -->
+<div class="page">
+<section>
+  <h2>11. 局限、未核实项、来源</h2>
+  <h3>局限</h3>
+  <ul>
+    <li>《The Wealth Ladder》原书没有读到；第五节依据作者本人在播客中的讲解，个人主页上的同名文章本次未能抓取。</li>
+    <li>《Just Keep Buying》书中内容来自第三方摘要；博文为原文。</li>
+    <li>段永平、李录、但斌的资料多为二手报道和 13F 整理；13F 只含美股、滞后约 45 天。</li>
+    <li>美国家庭统计不能直接套用到中国家庭。</li>
+  </ul>
+  <h3>未核实</h3>
+  <ul>
+    <li>Maggiulli 的现任职衔：个人主页写首席数据官，2025-09 播客和部分出版社页面写首席运营官（以主页为准）。</li>
+    <li>段永平「不懂就买标普 500 或伯克希尔」的出处；他的网易成本与回报倍数；卖看跌期权的具体做法。</li>
+    <li>但斌使用三倍杠杆产品（单一来源）。</li>
+    <li>巴菲特早年节俭和创业细节、合伙基金 29.5%、1999 年「50%」原话（凭记忆）。</li>
+    <li>李录 1997 年创立、比亚迪引荐的细节（凭记忆）。</li>
+  </ul>
+
+  <h3>来源</h3>
+  <p class="muted" style="font-size:8.4pt; line-height:1.5">
+  <b>一手</b><br>
+  Nick Maggiulli, Saving is For the Poor, Investing is For the Rich (2017-04-04) — ofdollarsanddata.com/saving-is-for-the-poor-investing-is-for-the-rich/<br>
+  Nick Maggiulli, Just Keep Buying (2017-04-11) — ofdollarsanddata.com/just-keep-buying/<br>
+  Of Dollars And Data, About — ofdollarsanddata.com/about/<br>
+  Rational Reminder Podcast Ep. 376, Nick Maggiulli: Climbing The Wealth Ladder (2025-09-25) — rationalreminder.ca/podcast/376<br>
+  伯克希尔股东信：1993、1996（本机 letters/）；2004、2010、2013、2017 年报（本机 txt/）<br>
+  S&amp;P Dow Jones Indices, SPIVA U.S. Year-End 2025 — spglobal.com/spdji/en/spiva/article/spiva-us-year-end-2025/<br>
+  <b>二手</b><br>
+  Penguin Random House 作者页；Ritholtz Wealth Management 团队页；Yahoo Finance「0.01% rule」；Blinkist / Shortform《Just Keep Buying》摘要<br>
+  雪球「段永平问巴菲特：在投资中不可以做的事情是什么」；豆瓣《段永平投资问答录》书评；新浪财经 / 21 财经「段永平 1300 亿持仓曝光」（2026-08）；GuruTrack 段永平 2026 Q3<br>
+  虎嗅「李录：价值投资的知行合一」；哥伦比亚商学院第 36 届格雷厄姆与多德午餐会中文整理稿（2026-10）；雪球 / 新浪 喜马拉雅资本 2026 Q1、Q2 13F 整理<br>
+  新浪财经「东方港湾董事长但斌：投资大产业趋势里的龙头品种」（2025-07）；新浪财经「但斌美股持仓曝光」（2026-10）；格隆汇「但斌最新持仓披露」（2025）；21 财经（2017）；澎湃新闻<br>
+  Monevator「How did Warren Buffett get rich」；Nasdaq「At what age did Warren Buffett become a millionaire」
+  </p>
+</section>
+</div>
+
+</body>
+</html>
