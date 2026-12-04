@@ -20,4 +20,5 @@
 | 新标的判决 | `.claude/skills/ticker-verdict/SKILL.md` |
 | 建 / 更新个股档案 | `.claude/skills/ticker-file/SKILL.md` |
 | 周复盘 | `.claude/skills/weekly-review/SKILL.md` |
+| 冷门公司阅读训练（烟蒂股、特殊事件、困境债券） | `.claude/skills/obscure-reading/SKILL.md`；筛选脚本 `scripts/screen_obscure.py` |
 | 子 agent 提示词（价值、概率、财报、持仓纪律） | `.claude/agents/` |
