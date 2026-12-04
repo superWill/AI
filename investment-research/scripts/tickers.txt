@@ -102,3 +102,4 @@ V       # Visa
 # 观察（无仓位；value-investor 判「不懂，过」，2026-11-25 起跟踪价格）
 ANT
 IBKR    # Interactive Brokers — 12/04 value-investor 判「生意可以但价格不行」（过 1–3 关停第 4 关），全摊薄按 IBG LLC 17.0 亿单位
+CLSK    # CleanSpark — 持仓 1.22%；12/04 value-investor 判「生意本身不行」（停第 2 关），归可归零桶
