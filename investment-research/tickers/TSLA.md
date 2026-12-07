@@ -2,10 +2,10 @@
 ticker: TSLA
 name: Tesla
 sector: EV + 自动驾驶/机器人（robotaxi/Optimus 期权）
-layer: 观察名——不在持仓、不在 SOXX 因子
-position_type: watch（观察，非持仓）
+layer: 持仓（2026-12-04 口述 13%，理由「机器人」，跳过了「不懂，过」判决）；持有人确认计入 AI 主题
+position_type: 持仓 13%（见 portfolios/2026-12-04-actual-holdings.md）
 status: 第 2 版 · value-investor 判决「不懂，过」（停第 1 关）；原 capex 信号/叙事股跟踪段保留
-last_updated: 2026-12-01
+last_updated: 2026-12-07
 data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。价格待核(yfinance 自相矛盾)；2026-10-22 Q3'26 财报对账（一手 8-K）+ 价格刷新；2026-12-01 value-investor 子 agent 判决（FY23/FY25 10-K、Q3'26 10-Q、9/29 8-K、DEF 14A、XBRL 一手；交付、robotaxi、合并、承诺记录二手；价格 stockanalysis 11/30 二手）
 ---
 
@@ -112,7 +112,29 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 
 ## 五个永久损失来源
 
-踩第 2 条（能力圈外，主因）、第 1 条（2026 年预期 EPS 约 239 倍）、第 5 条（同一控制人两边定价的合并，加上把市值当考核指标的薪酬）。第 3、4 条未踩：未持仓；公司净现金约 $359 亿。
+踩第 2 条（能力圈外，主因）、第 1 条（2026 年预期 EPS 约 239 倍）、第 5 条（同一控制人两边定价的合并，加上把市值当考核指标的薪酬）。第 3、4 条未踩：未持仓；公司净现金约 $359 亿。（2026-12-07 更新：持有人已持有 13%，第 3 条「集中」现在要按持仓看——与 SPCX 6% 合计马斯克相关敞口 19%，若合并即单一标的。）
+
+## 裂缝（2026-12-07 起，持有人要求记录）
+
+> 「机器人 / 数据飞轮」这条论点解释不了的东西。来源：本会话 12/07 对物理 AI、激光雷达与纯视觉的讨论，以及 `notes/2026-12-07-physical-ai-drones-spatial-space-map.md`。数字多为二手聚合，置信度 LOW–MED。
+
+1. **数据最多 ≠ 无人驾驶最多。** 特斯拉车队数据量很可能全行业最大（FSD 付费 / 订阅 170 万户，12/03 股东大会），但部署落后：Waymo 每周约 50 万付费单（Waymo 3 月自述）、约 400 万无人驾驶英里 / 周（第三方）、车队约 3,000–4,000 辆；特斯拉付费单数未披露，Q3 无监督里程累计约 200 万英里（据称来自特斯拉，第三方转述），不到 Waymo 一周；车队一说约 34 辆。**数据只有转化为「车内无人也能安全开」才是钱。** `[KNOWN 二手, LOW-MED]`
+2. **激光雷达已不是累赘。** 纯视觉的成本论据成立于激光雷达数万美元的年代；车规级激光雷达已降到数百美元量级（凭记忆），中国车企在大车队上同时装激光雷达。激光雷达提供直接三维测量与训练、验证所需的「标准答案」。目前用激光雷达的 Waymo 在实际部署上领先。`[INFERRED, MED]`
+3. **即使纯视觉路线胜出，最大受益者也未必是特斯拉。** 全系押纯视觉的不止特斯拉：小鹏 2024 年底起新车全部纯视觉、CEO 2026-05 重申（CnEVPost，二手）；比亚迪「天神之眼 C」、小米 SU7 标准版、理想 AD Pro 在中低端车型用视觉方案（凭记忆，未核 2026 状态）。纯视觉的成本优势会被量产更快、更便宜的中国车企分走一部分。`[INFERRED, MED]`
+4. **开车的数据带不到机器人的手上。** 机器人操作需要手部动作、力觉、触觉与室内场景数据；这一块没有明显领先者（特斯拉有遥操作与动作捕捉，中国厂商有「数据工厂」，谷歌和 Physical Intelligence 在做跨机器人数据集）。车队优势不直接迁移到 Optimus。`[INFERRED, MED]`
+5. **人形机器人出货中国约占 97%（2026 上半年，二手聚合）；Optimus 据报只生产了几百台，目标 5,000 台（单一来源，公司未给台数）。** 判决卡住的「Optimus 单台售价与成本从未披露」没有被新数据松动，反而更具体。`[KNOWN 二手, LOW]`
+
+### 把「是机器人」改写成公司词，需要的证伪条件（阈值由持有人定，下列为示例）
+
+| 读数 | 示例阈值 | 时间 |
+|---|---|---|
+| 无监督里程 | 单季环比继续成倍增长，且公司给出口径 | 每季财报，下一次约 2027-01 底 |
+| 无安全员车队 | 公开城市数与车辆数（判决改判条件 1：≥1,000 辆、≥5 城） | 2027-07-31 前 |
+| Optimus | 外部销售台数与单台售价（判决改判条件 3） | 2027-12-31 前 |
+
+周复盘规则：持有一只「不懂，过」的票，要么在本档写出公司词理由与证伪条件，要么退出（`portfolios/2026-12-04-actual-holdings.md` 第四节）。
+
+来源：[CnEVPost：小鹏坚持纯视觉](https://cnevpost.com/2026/05/21/xpeng-defends-pure-vision-strategy-says-lidar-no-longer-necessary/) · [AutoEdgeView：特斯拉 2026 款无激光雷达与雷达](https://autoedgeview.com/smart-guides/do-teslas-have-lidar-vision-system) · [Robotaxi Tracker 2026-11](https://thechargeport.com/robotaxi-tracker) · [Gradually：Robotaxi statistics 2026](https://www.gradually.ai/en/robotaxi-statistics/) · [Startup Fortune：中国人形出货 97%](https://startupfortune.com/chinas-humanoid-robot-shipments-hit-97-of-the-world-as-tesla-stalls/)
 
 ## 改判条件（只是重开第一关，不是自动放行）
 
