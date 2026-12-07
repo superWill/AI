@@ -9,6 +9,13 @@
       "first_seen": "2026-12-07"
     },
     {
+      "id": "crwv_cds_yellow",
+      "level": "yellow",
+      "title": "CoreWeave 5Y CDS 1155bp",
+      "detail": "2026-11-06：≥1,000bp 困境水平；信号 ⑥ 承压（SPCX 同属借债补缺口的买家）",
+      "first_seen": "2026-12-07"
+    },
+    {
       "id": "soxx_dd",
       "level": "info",
       "title": "SOXX 距 60 日高点 -30%",

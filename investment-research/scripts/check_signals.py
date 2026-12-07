@@ -102,6 +102,15 @@ def evaluate() -> list[dict]:
         elif sa[-1][1] < 0:
             add("sa_yellow", "yellow", f"B300/GB300 合约价环比 {sa[-1][1]:+.0f}%", f"{sa[-1][0]}（SemiAnalysis，手填）：黄灯；连续两月累计 −20% 转红")
 
+    # 3b. 边际买家信用：CoreWeave 5Y CDS（手填 quarterly.csv）
+    cds = _quarterly("CRWV_CDS_5Y")
+    if cds:
+        d, v = cds[-1]
+        if v >= 1500:
+            add("crwv_cds_red", "red", f"CoreWeave 5Y CDS {v:.0f}bp", f"{d}：≥1,500bp，借债云融资接近关门（2027 capex 缺口由它们填）")
+        elif v >= 1000:
+            add("crwv_cds_yellow", "yellow", f"CoreWeave 5Y CDS {v:.0f}bp", f"{d}：≥1,000bp 困境水平；信号 ⑥ 承压（SPCX 同属借债补缺口的买家）")
+
     # 4. 需求：OpenRouter 前十 token 一个月变化
     c = _change(_col(rows, "OR_TOP10_TOKENS_T"))
     if c and c[0] < 0:

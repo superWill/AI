@@ -75,6 +75,7 @@ QUARTERLY_META = [
     ("CRWV_REV", "CoreWeave 收入", "$B/季"),
     ("ORCL_RPO_QOQ_ADD", "Oracle RPO 环比增量", "$B · 85→26 已下降一季；连续两季 <30 升级"),
     ("DRAM_CONTRACT_QOQ", "DRAM 合约价环比", "% · TrendForce 中值；内存腿二阶导"),
+    ("CRWV_CDS_5Y", "CoreWeave 5 年期 CDS", "bp · 手填 · 边际买家（借债云）的融资能力 = 2027 capex 缺口能否被填的领先读数；≥1,000 黄 / ≥1,500 或违约 / 触发 NVDA 担保 = 红"),
     ("GOOGL_CAPEX", "Alphabet capex", "$B/季 · 2026 指引 $195–205B；FCF 连续两季为负"),
     ("AMZN_CAPEX", "Amazon 净 capex", "$B/季 · 2026 约 $220B；Q3 单季史上最高"),
     ("ANT_RUNRATE", "Anthropic 年化收入（run-rate）", "$B · 28 天×13 口径，比季度年化高约两成；S-1/A 一手"),
