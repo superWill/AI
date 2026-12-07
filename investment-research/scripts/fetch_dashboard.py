@@ -10,7 +10,10 @@
 
 源：
   Yahoo chart API   价格：SOXX SPY NVDA SPCX CRWV ORCL GOOGL；^VIX；CL=F（WTI）；^TNX/^FVX/^TYX（10Y/5Y/30Y 收益率）；HYG/LQD（信用代理）
-  RunPod GraphQL    GPU 按需最低价 $/GPU·h：H100 SXM / H200 SXM / B200 / B300（=「算力现货」代理；SF Compute/Vast 挡爬虫，SemiAnalysis 付费）
+  RunPod GraphQL    GPU 按需最低价 $/GPU·h：H100 SXM / H200 SXM / B200 / B300（单家挂牌价，2026-10 起长期不动，仅作连续性参照）
+  Shadeform API     多家云（约 20 家）按需报价汇总：每种 GPU 的每卡每小时中位价 SH_<GPU>，与「有可租区域的报价占比」SH_<GPU>_AVAIL（%）
+                    ——可租占比 = 供给松紧的直接读数（B 系列 0% = 按需售罄）。2026-12-07 加入。
+  SemiAnalysis 一年期合约指数付费、不可自动抓 → 月度环比手填进 quarterly.csv 的 SA_BLACKWELL_CONTRACT_MOM
   OpenRouter 榜单   前十模型 token 合计（T）——需求用量的公开周级代理
   Polymarket/Kalshi 几个与 Starship / SpaceX 相关的盘口概率
 FRED 从本机不可达（http 000），利率改用 Yahoo 的 ^TNX 系列；HY OAS 用 HYG/LQD 比值代替。
@@ -40,6 +43,7 @@ YAHOO = {
     "VIX": "^VIX", "WTI": "CL=F", "US10Y": "^TNX", "US5Y": "^FVX", "US30Y": "^TYX", "HYG": "HYG", "LQD": "LQD",
 }
 RUNPOD = {"H100_SXM": "H100 SXM", "H200_SXM": "H200 SXM", "B200": "B200", "B300": "B300"}
+SHADEFORM = {"SH_H100": "H100", "SH_H200": "H200", "SH_B200": "B200", "SH_B300": "B300"}
 POLY = {  # 列名: (检索词, 题目里必须含的子串)
     "PM_STARSHIP_LT5_2026": ("spacex", "less than 5 spacex starship launches"),
     "PM_STARSHIP_REUSE_2027": ("spacex", "fully reusable before 2027"),
@@ -100,6 +104,20 @@ def runpod_prices() -> dict[str, float | None]:
     d = json.loads(_get("https://api.runpod.io/graphql", data=body, headers={"Content-Type": "application/json"}))
     by_name = {g["displayName"]: (g.get("lowestPrice") or {}).get("uninterruptablePrice") for g in d["data"]["gpuTypes"]}
     return {col: by_name.get(name) for col, name in RUNPOD.items()}
+
+
+def shadeform_prices() -> dict[str, float | None]:
+    """Shadeform 公开实例目录：hourly_price 单位为美分/实例·小时，除以卡数得每卡价；取中位数与可租占比。"""
+    import statistics
+    d = json.loads(_get("https://api.shadeform.ai/v1/instances/types", timeout=40))
+    out: dict[str, float | None] = {}
+    for col, gpu in SHADEFORM.items():
+        offers = [i for i in d.get("instance_types", []) if i.get("gpu_type") == gpu and (i.get("num_gpus") or 0) > 0]
+        prices = [i["hourly_price"] / 100 / i["num_gpus"] for i in offers if i.get("hourly_price")]
+        avail = [i for i in offers if any(a.get("available") for a in i.get("availability", []))]
+        out[col] = round(statistics.median(prices), 2) if prices else None
+        out[col + "_AVAIL"] = round(100 * len(avail) / len(offers), 1) if offers else None
+    return out
 
 
 def openrouter_top10_tokens_T() -> float | None:
@@ -170,6 +188,7 @@ def fetch_row(day: str) -> dict:
 
     step("yahoo", yahoo_all)
     step("runpod", runpod_prices)
+    step("shadeform", shadeform_prices)
     step("openrouter", lambda: {"OR_TOP10_TOKENS_T": openrouter_top10_tokens_T()})
     step("polymarket", polymarket_probs)
     step("kalshi", kalshi_probs)

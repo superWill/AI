@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-12-07",
   "updated_by": "周复盘 / 财报对账时手改；颜色只允许 green / yellow / red",
   "triggers_count": "0/4",
   "triggers": [
@@ -37,8 +37,8 @@
   "leading": [
     {
       "name": "算力租金价格",
-      "state": "green",
-      "note": "RunPod H100 SXM $2.69、H200 $3.59、B200 $5.98、B300 $6.94（11/23，连续七周不变；芯片股一周 −13%/+14% 也不动 = 挂牌价，读数近乎失效）；SemiAnalysis 1y 指数连续第三周未取；仍绿"
+      "state": "yellow",
+      "note": "2026-12-07 转黄：SemiAnalysis 称 B300/GB300 租赁合约价 11 月环比 −10%，很多合同首次下跌（二手）；马斯克称大集群涨、<5,000 卡小集群跌，SpaceX 小集群现货报价 $15→$10–12（The Information 转述，未核）。看板 12/07 起改用 Shadeform 多家云中位价与可租占比（首日：B200/B300 按需可租 0%、H100 34%），RunPod 挂牌价降为参照。红灯 = 合约价连续两月累计跌超 20%。"
     },
     {
       "name": "需求增速二阶导",

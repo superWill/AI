@@ -75,11 +75,16 @@ QUARTERLY_META = [
     ("CRWV_REV", "CoreWeave 收入", "$B/季"),
     ("ORCL_RPO_QOQ_ADD", "Oracle RPO 环比增量", "$B · 85→26 已下降一季；连续两季 <30 升级"),
     ("DRAM_CONTRACT_QOQ", "DRAM 合约价环比", "% · TrendForce 中值；内存腿二阶导"),
+    ("SA_BLACKWELL_CONTRACT_MOM", "SemiAnalysis B300/GB300 租赁合约价环比", "% · 月度，手填（付费源）· 首次下跌 = 黄；连续两月累计跌超 20% = 红"),
 ]
 
 LINE_CHARTS = [
     # id, 标题, 副标题, 列→名, 格式, index100
-    ("gpu", "算力现货（RunPod 按需最低价）", "$/GPU·小时 · SF Compute/Vast 挡爬虫、SemiAnalysis 付费，这是公开的每日代理；红绿灯按一年期合约另判",
+    ("gpu_mkt", "算力现货：多家云按需中位价（Shadeform）", "$/GPU·小时 · 约 20 家云的报价中位数；比单家挂牌价灵敏。红绿灯仍按一年期合约（SemiAnalysis，手填在季度区）",
+     [("SH_H100", "H100"), ("SH_H200", "H200"), ("SH_B200", "B200"), ("SH_B300", "B300")], "$", False),
+    ("gpu_avail", "算力现货：可租报价占比（Shadeform）", "% · 有可租区域的报价 ÷ 全部报价；越低越紧。B 系列 0% = 按需售罄；回升 = 供给松动",
+     [("SH_H100_AVAIL", "H100"), ("SH_H200_AVAIL", "H200"), ("SH_B200_AVAIL", "B200"), ("SH_B300_AVAIL", "B300")], "%", False),
+    ("gpu", "算力现货：RunPod 挂牌最低价（参照）", "$/GPU·小时 · 单家挂牌，2026-10 起长期不动，读数近乎失效，仅保留连续性",
      [("H100_SXM", "H100 SXM"), ("H200_SXM", "H200 SXM"), ("B200", "B200"), ("B300", "B300")], "$", False),
     ("px", "价格（指数化，区间首日 = 100）", "SOXX = 组合真实因子；SPCX/CRWV/ORCL = 算力批发商；单轴指数化而不是双轴",
      [("SOXX", "SOXX"), ("SPCX", "SPCX"), ("CRWV", "CRWV"), ("NVDA", "NVDA"), ("ORCL", "ORCL"), ("SPY", "SPY")], "", True),
@@ -96,7 +101,7 @@ LINE_CHARTS = [
 ]
 
 TILES = [("SOXX", "SOXX", "", False), ("SPCX", "SPCX", "$", False), ("NVDA", "NVDA", "$", False), ("CRWV", "CRWV", "$", False),
-         ("US10Y", "10Y 收益率", "%", True), ("VIX", "VIX", "", True), ("H100_SXM", "H100 现货 $/h", "$", True), ("B200", "B200 现货 $/h", "$", True)]
+         ("US10Y", "10Y 收益率", "%", True), ("VIX", "VIX", "", True), ("SH_H100", "H100 中位 $/h", "$", True), ("SH_B300", "B300 中位 $/h", "$", True)]
 
 
 def build() -> Path:
@@ -211,7 +216,7 @@ svg{width:100%;height:auto;display:block;overflow:visible}
     <div class="grid" id="quarterly"></div>
   </section>
   <section class="card"><h2>备注</h2><ul class="notes" id="notes"></ul>
-    <div class="sub">数据：Yahoo（价格/收益率）· RunPod GraphQL（GPU 按需价）· OpenRouter 榜单 · Polymarket / Kalshi。日更脚本 scripts/fetch_dashboard.py；状态 data/dashboard/status.json 周复盘手改。</div>
+    <div class="sub">数据：Yahoo（价格/收益率）· Shadeform（多家云 GPU 报价与可租占比）· RunPod GraphQL（单家挂牌价）· OpenRouter 榜单 · Polymarket / Kalshi。日更脚本 scripts/fetch_dashboard.py；状态 data/dashboard/status.json 周复盘手改。</div>
   </section>
 </main>
 <script id="data" type="application/json">__DATA__</script>
