@@ -14,7 +14,7 @@ MP      # MP Materials — 美国稀土
 ONTO    # Onto Innovation — 半导体量测
 NET     # Cloudflare — PQC 受益
 IBM     # IBM — AI+量子双引擎
-NVDA    # NVIDIA — AI 算力龙头（估值对照锚，2026-07 加入）
+NVDA    # NVIDIA — 12/07 value-investor 判「不懂，过」（停第 1 关）；12/04 已清仓；AI 链估值对照锚
 
 # === 小盘赔率仓 (< $10B) ===
 CAMT    # Camtek — HBM 量测

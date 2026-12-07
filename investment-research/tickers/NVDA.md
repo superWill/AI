@@ -4,12 +4,46 @@ name: NVIDIA
 sector: Semiconductors / AI 算力 + 机器人平台
 layer: Layer 3 — AI 加速计算平台（算力+软件+仿真垄断）
 position_type: core
-status: watching
-last_updated: 2026-11-18
+status: 第 1 版 · value-investor 判决「不懂，过」（停第 1 关）；已清仓（2026-12-04 $143）
+last_updated: 2026-12-07
 data_source: 网络调研 2026-06-20；2026-07-27 vendor financing 事件更新；2026-09-05 Q2 FY27 财报读数（NVIDIA 官方新闻稿 + SEC 8-K q2fy27pr.htm，发布 2026-08-26）；2026-11-18 Q3 FY27 财报对账（8-K q3fy27pr + CFO commentary + supplemental 一手直读，电话会二手）
 ---
 
 # NVIDIA (NVDA)
+
+## 判决（2026-12-07，value-investor，第 1 版）
+
+**不懂，过。停在第 1 关。** 今天的生意看得懂；十年后的利润率是 30% 还是 60%、收入规模落在哪，讲不清。第 4 关的算术证实了这一点：只换一个「周期均值收入」的假设，盈利收益率就在 1.5% 到 6% 之间跳，一个无法估计的变量决定一切。2026-07 建档时跳过了判决（ticker-verdict 坑 ⑤），这是补判。
+
+即使强行进入后面几关，**三道关各自独立地说「不」**：
+- **第 2 关（只记录）**：护城河是 CUDA 转换成本 + 整机柜规模，但最大客户（Hyperscale 约占数据中心收入 56%）正是最认真造替代品的人；**周期顶部的 62% 净利率是负债不是资产**——配着 $3,900 亿锁量供应承诺；还出现了「给客户出钱买自己的货」的新型买来的增长（担保上限 $1,180 亿、超 45 天 DSO 的应收约 $237 亿、对客户非上市股权约 $479 亿）。9 个月 owner earnings 约 $1,078 亿，现金含量 59%（Q3 8-K 一手）。
+- **第 3 关（只记录，若进入现在判红）**：12/04 NT 10-Q（2006 年以来首次迟交）；公司文件称**财报内控存在重大缺陷**，高管「failed to set an appropriate tone at the top」、未按利益冲突政策申报关系、举报处理未上报；**审计委员会 12/03 认定 FY26 10-K 的内控有效结论、PwC 内控鉴证意见及 Q1/Q2 披露控制结论不再可依赖**（未重述财报，二手转述公司原文，MED-HIGH）。调查范围含台湾受管制产品出货及其会计影响。董事会先说不让 CEO 复任、十一天后在政府意见下复任。巴菲特：「There is seldom just one cockroach in the kitchen.」（2002 年报）。
+- **第 4 关（不构成判决门槛，不能当买点）**：按 valuation-assumptions，$138.81 × 241.86 亿全摊薄股 = $3.36 万亿。
+
+| 口径 | Owner earnings | 可分配收益率 | +g 5% 持有回报 |
+|---|---|---|---|
+| 峰值 | $1,340–2,030 亿 | 4.0–6.0% | 9.0–11.0%（贴线） |
+| 周期均值 A（净利率 35.5% × TTM 收入） | $913 亿 | 2.7% | 7.7% |
+| 周期均值 B（净利率 35.5% × FY26 收入，−40% 情景） | $505 亿 | 1.5% | 6.5% |
+
+  反推：现价要求「峰值利润率（约 61.5%）就是常态」，或「收入再涨约 75% 并稳定在那里」。担保和供应承诺不进基准，在去库存情景按一次性损失约 $320–740 亿估（GUESS）。FY17–FY25 历年利润率凭训练记忆，未一手核实。
+
+**巴菲特会怎么看（推断）**：不会进入估值——快速变化行业的长期经济特性「simply far beyond our perimeter」（1999 年报）；内控意见被撤回 = 在看得见的地方走了低路。
+**段永平会怎么看（推断，原话二手）**：他自己说过英伟达难看懂的是「长期的护城河」（2025-02），又说这门生意「需要有很好的管理团队」（2026-11-13）——这次出问题的正是管理团队。他用小仓位和卖 put 参与，13F 显示 Q3 末持股较 Q2 减 63%（二手）；**照搬他的作业，等于把他自己承认的「不懂」当成「懂」**。
+
+**改判条件**：
+| 条件 | 阈值 | 日期 |
+|---|---|---|
+| 重开第 1 关 | 一个完整下行段：数据中心收入连续两季环比下降，期间 GAAP 毛利率 ≥65%，担保未发生付款 | 每季，最早 2027-02 下旬 |
+| 第 3 关前置 | 10-Q 于 **2026-12-09** 前交出（否则加硬）；FY27 10-K（约 2027-03）PwC 内控有效；调查结论公开 | 12/09、约 2027-03 |
+| 护城河读数 | Q1 FY28 毛利率指引 < 72% | 约 2027-02 下旬 |
+| 加硬 | 担保首笔付款，或台湾出货复核导致收入冲回 / 罚款 | 10-Q 起 |
+
+**最不确定**：周期均值收入（$2,000 亿还是 $6,000 亿）；内控缺陷会不会扩到收入确认；推理时代 CUDA 锁定的持久性。与 `probability-analyst` 可能的分歧：峰值口径下它可能算出正期望值，这里的立场是概率替代不了对十年利润率的理解。
+
+来源：[Q3 FY27 8-K](https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm) · [FY26 新闻稿](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026) · [复职 8-K](https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm) · [StockTitan：NT 10-Q 与重大缺陷](https://www.stocktitan.net/articles/nvidia-late-10-q-material-weaknesses-december-2026) · [AJC/AP](https://www.ajc.com/news/2026/12/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs/) · [格隆汇：段永平护城河](https://m.gelonghui.com/p/1825656) · [财闻：段永平 11/13](https://www.caiwennews.com/article/1699192.shtml) · [东方财富：Q3 13F](https://wap.eastmoney.com/a/202611173932805395.html) · 巴菲特语料本机 1996/1999/2000/2002/2020/2025（行号见子 agent 原文）
+
+---
 
 ## 一句话定位
 
