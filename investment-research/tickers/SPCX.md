@@ -3,7 +3,7 @@ ticker: SPCX
 name: Space Exploration Technologies Corp.（含 xAI / X，2026-02 合并）
 sector: 卫星宽带（Starlink）+ 航天发射 + 大模型/社交（xAI、Grok、X）
 layer: 未归层——三业务混合体，无法用单一产业链位置描述
-position_type: 期权敞口（短 put，非股票持仓）
+position_type: 持仓 6% 现股（2026-12-04 口述，无未平仓期权；短 put 已于 2026-10-15–16 平仓）
 status: 第 2 版 + 2026-10-21 Q3'26 财报对账（首次读一手 8-K 原件）
 last_updated: 2026-11-15
 data_source: 网络调研 2026-07-28/29 + S-1 二手拆解 + 两个独立 agent 审查（**未读 S-1 原文**）；2026-10-12 加 Q2'26 8-K（二手转述）+ yfinance 价格路径 + 期权链 + Anthropic 官方公告；**2026-10-21 Q3'26 8-K EX-99.1 原件（EDGAR 0001628280-26-066482，curl 直读）+ 电话会二手转述（Investing.com/TechCrunch）+ Yahoo 盘后分钟线**
