@@ -102,3 +102,10 @@ data_source: 2026-11-17 value-investor 判决（Q3'26 8-K 业绩稿 EX-99.1 一�
 - [Personalis Q3'26 业绩（Business Wire 转载）](https://www.financialcontent.com/article/bizwire-2026-11-4-personalis-reports-third-quarter-results)
 - 股价：yfinance 日收盘，8/25 $68.73 → 9/28 高点 $85.08 → 11/20 低点 $54.04 → 11/30 $59.87
 - [Trefis：Tempus 股价变化](https://www.trefis.com/stock/tem/articles/624969/what-changed-for-tempus-ai-stock-and-what-did-not/2026-11-13)
+
+## 2026-12-07：Personalis 交割完成 —— 判决不变（不重判：判决不到一个季度，改判条件未触发）
+
+- 12/01 公司公告交割完成：约 **$6 亿现金 + 约 $9 亿 Tempus A 类股**（[SEC 8-K EX-99.1](https://www.sec.gov/Archives/edgar/data/0001717115/000119312526483808/d165481dex991.htm)，一手；[Tempus 新闻稿](https://www.tempus.com/news/pr/tempus-completes-acquisition-of-personalis/)）。`[KNOWN, HIGH]`
+- 现金部分据报部分由 Ares 管理的基金提供的新信贷安排融资，一说为 $3.85 亿定期贷款（[Digital Health News](https://www.digitalhealthnews.com/tempus-completes-1-5b-personalis-acquisition-)，二手；金额未核）。`[KNOWN 二手, LOW-MED]`
+- 粗算稀释：$9 亿 ÷ 约 $60/股 ≈ 1,500 万股，约为原股本的 8–9%（按市值约 $118 亿反推股本，未核最终股数）。`[COMPUTED, LOW]`
+- **论点变化**：owner earnings 为负的公司，再用约 8–9% 的股本加新增借款买入一项「每做一次检测都亏钱」的业务。判决依据（单位经济未披露、owner earnings 为负）没有改善，第 (b) 条改判条件更难满足。下一个读数：2027-02 的 Q4 财报（首次并表）与 2027-03-01 前的 FY2026 10-K。
