@@ -109,3 +109,10 @@ data_source: 2026-11-17 value-investor 判决（Q3'26 8-K 业绩稿 EX-99.1 一�
 - 现金部分据报部分由 Ares 管理的基金提供的新信贷安排融资，一说为 $3.85 亿定期贷款（[Digital Health News](https://www.digitalhealthnews.com/tempus-completes-1-5b-personalis-acquisition-)，二手；金额未核）。`[KNOWN 二手, LOW-MED]`
 - 粗算稀释：$9 亿 ÷ 约 $60/股 ≈ 1,500 万股，约为原股本的 8–9%（按市值约 $118 亿反推股本，未核最终股数）。`[COMPUTED, LOW]`
 - **论点变化**：owner earnings 为负的公司，再用约 8–9% 的股本加新增借款买入一项「每做一次检测都亏钱」的业务。判决依据（单位经济未披露、owner earnings 为负）没有改善，第 (b) 条改判条件更难满足。下一个读数：2027-02 的 Q4 财报（首次并表）与 2027-03-01 前的 FY2026 10-K。
+
+## 2026-12-07：业务深度调研 —— 判决不变
+
+全文：[`reports/Tempus AI 业务拆解.md`](../reports/Tempus%20AI%20业务拆解.md)（笔记在 `research_notes/Tempus AI 业务拆解/`）。对两条改判条件的含义：
+- (a) 披露：**部分补上**——FY2025 10-K 已有肿瘤平均报销约 $1,600、遗传约 $770、曾获付款比例约 55% / 50%、Medicare 占肿瘤检测量 26%；剩余合同价值 >$11 亿（含期权）、净收入留存 126%（均为 FY2025，2026 未更新；GAAP RPO 仅 $5.14 亿）。仍缺分产品单价与 2026 年口径。
+- (b) owner earnings：**远离**——FY24 −$7.45 亿（含 IPO 一次性 SBC）、FY25 −$3.70 亿、9M'26 −$2.63 亿；FY2026 几乎确定不满足。
+- 新增治理事实（DEF 14A 一手）：CEO 投票权 57.9%；Pathos 关联交易双向付款、可用 Pathos 优先股抵付；四名独立董事为 Pathos 投资人。
