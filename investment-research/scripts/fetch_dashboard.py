@@ -238,8 +238,13 @@ def main() -> int:
     upsert(row)
     filled = sum(1 for k, v in row.items() if k != "date" and v not in (None, ""))
     print(f"  → {DAILY.relative_to(ROOT)}  ({filled} 个字段有值)")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import check_signals  # noqa: E402
+        check_signals.run(notify=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ✗ check_signals: {e!r}"[:140])
     if not a.no_build:
-        sys.path.insert(0, str(ROOT / "scripts"))
         import build_dashboard  # noqa: E402
         out = build_dashboard.build()
         print(f"  → {out.relative_to(ROOT)}")

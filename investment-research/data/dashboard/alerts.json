@@ -1,0 +1,19 @@
+{
+  "generated": "2026-12-07",
+  "alerts": [
+    {
+      "id": "sa_yellow",
+      "level": "yellow",
+      "title": "B300/GB300 合约价环比 -10%",
+      "detail": "2026-11-30（SemiAnalysis，手填）：黄灯；连续两月累计 −20% 转红",
+      "first_seen": "2026-12-07"
+    },
+    {
+      "id": "soxx_dd",
+      "level": "info",
+      "title": "SOXX 距 60 日高点 -30%",
+      "detail": "2026-12-04：半导体处在熊市区间（背景，不是触发器）",
+      "first_seen": "2026-12-07"
+    }
+  ]
+}

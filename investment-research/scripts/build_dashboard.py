@@ -75,6 +75,11 @@ QUARTERLY_META = [
     ("CRWV_REV", "CoreWeave 收入", "$B/季"),
     ("ORCL_RPO_QOQ_ADD", "Oracle RPO 环比增量", "$B · 85→26 已下降一季；连续两季 <30 升级"),
     ("DRAM_CONTRACT_QOQ", "DRAM 合约价环比", "% · TrendForce 中值；内存腿二阶导"),
+    ("GOOGL_CAPEX", "Alphabet capex", "$B/季 · 2026 指引 $195–205B；FCF 连续两季为负"),
+    ("AMZN_CAPEX", "Amazon 净 capex", "$B/季 · 2026 约 $220B；Q3 单季史上最高"),
+    ("ANT_RUNRATE", "Anthropic 年化收入（run-rate）", "$B · 28 天×13 口径，比季度年化高约两成；S-1/A 一手"),
+    ("OPENAI_ARR", "OpenAI 年化收入", "$B · 二手报道（FT/WSJ）；口径与 Anthropic 不同，只看自身斜率"),
+    ("TSM_MONTHLY_REV", "TSMC 月营收", "NT$B · 每月约 10 日公布；AI 需求最早的硬数据"),
     ("SA_BLACKWELL_CONTRACT_MOM", "SemiAnalysis B300/GB300 租赁合约价环比", "% · 月度，手填（付费源）· 首次下跌 = 黄；连续两月累计跌超 20% = 红"),
 ]
 
@@ -110,6 +115,8 @@ def build() -> Path:
         r["HYG_LQD"] = round(r["HYG"] / r["LQD"], 4) if r.get("HYG") and r.get("LQD") else None
     quarterly = load_quarterly()
     status = load_status()
+    ap = DATA_DIR / "alerts.json"
+    alerts = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
     payload = {
         "built": date.today().isoformat(),
         "daily": daily,
@@ -119,6 +126,7 @@ def build() -> Path:
                   for i, t, s, cols, f, ix in LINE_CHARTS],
         "tiles": [{"col": c, "label": l, "fmt": f, "upBad": ub} for c, l, f, ub in TILES],
         "status": status,
+        "alerts": alerts,
     }
     html = TEMPLATE.replace("__DATA__", json.dumps(payload, ensure_ascii=False))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -202,6 +210,9 @@ svg{width:100%;height:auto;display:block;overflow:visible}
   </div>
 </header>
 <main>
+  <section class="card"><h2>信号告警 <span class="sub" id="alerts-gen"></span></h2>
+    <div class="sub">scripts/check_signals.py 每天按写死阈值检查；红 = 判据触发（周复盘按动作梯执行），黄 = 写死动作梯级别不执行，灰 = 背景读数。新告警会弹 macOS 通知。</div>
+    <ul class="notes" id="alerts"></ul></section>
   <section class="card"><h2>四大触发器 <span id="tcount"></span> · 领先读数</h2>
     <div class="sub" id="status-sub"></div>
     <div class="chips" id="triggers"></div>
@@ -367,7 +378,17 @@ function renderQuarterly() {
 }
 
 // ---------- wiring
-function renderAll() { renderStatus(); renderTiles(); renderLines(); renderQuarterly(); }
+function renderAlerts() {
+  const a = D.alerts || {}, host = document.getElementById('alerts'); host.innerHTML = '';
+  document.getElementById('alerts-gen').textContent = a.generated ? '· ' + a.generated : '';
+  const L = {red: '🔴', yellow: '🟡', info: '⚪'};
+  const list = (a.alerts || []);
+  if (!list.length) { host.innerHTML = '<li>没有触发任何阈值</li>'; return; }
+  list.forEach(x => { const li = document.createElement('li');
+    li.innerHTML = `${L[x.level] || ''} <b>${esc(x.title)}</b> — ${esc(x.detail)} <span class="sub">（首次 ${esc(x.first_seen || '')}）</span>`;
+    host.appendChild(li); });
+}
+function renderAll() { renderAlerts(); renderStatus(); renderTiles(); renderLines(); renderQuarterly(); }
 document.querySelectorAll('[data-range]').forEach(b => b.onclick = () => { RANGE = +b.dataset.range; document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLines(); });
 document.getElementById('theme').onclick = () => {
   const r = document.documentElement, cur = r.getAttribute('data-theme');
