@@ -11,7 +11,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.rulelab.paper</string>
-  <!-- 可选：第三版闸门要访问 Polymarket。直连不通时在这里填本机代理地址，只用于这一类请求。
+  <!-- 可选：第三、第四版的闸门要访问 Polymarket 和 Kalshi。直连不通时在这里填本机代理地址，只用于这一类请求。
   <key>EnvironmentVariables</key><dict><key>RULELAB_PM_PROXY</key><string>http://127.0.0.1:__PORT__</string></dict>
   -->
   <key>ProgramArguments</key>

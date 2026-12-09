@@ -10,7 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rulelab import engine, gate, paper, rules, watch  # noqa: E402
+from rulelab import engine, gate, kalshi, paper, rules, watch  # noqa: E402
 from rulelab.engine import Signal  # noqa: E402
 
 
@@ -442,6 +442,97 @@ class GateTest(unittest.TestCase):
                 self.assertEqual(gate.load_log()["time"].nunique(), 1)
         finally:
             gate._search, gate.PM_DIR, gate.SNAP = saved
+
+
+class KalshiTest(unittest.TestCase):
+    """Kalshi as the gate's feed (v4). No network."""
+
+    T = pd.Timestamp("2026-12-10 07:00", tz="UTC")
+
+    def mkt(self, ticker, bid, ask, vol, title="When will NVIDIA file its 10-Q?", sub="Before Dec 16"):
+        return {"ticker": ticker, "yes_bid_dollars": bid, "yes_ask_dollars": ask, "volume_fp": vol,
+                "title": title, "yes_sub_title": sub}
+
+    def test_match_events_maps_names_and_drops_price_wrappers_and_whole_categories(self):
+        ev = lambda series, title, cat="Financials": {"series_ticker": series, "title": title, "category": cat}
+        got = kalshi.match_events([
+            ev("KXJENSENOUT", "Jensen out as NVIDIA CEO?"),
+            ev("KXCOMPANYACTIONMERGER", "When will Tesla and SpaceX merge?"),
+            ev("KXBTCEVENT", "Bitcoin at 9:30am ET · US CPI", "Crypto"),          # a price at a clock time
+            ev("KXHUANGNW", "Jensen Huang's net worth on Dec 31, 2026"),          # a price in disguise
+            ev("KXEARNINGSMENTIONNVDA", "What will NVIDIA say during their next earnings call?", "Mentions"),
+            ev("KXMICRONESIAPRES", "Micronesian presidential election winner?", "Elections"),
+            ev("KXFEDDECISION", "Fed decision in Jan 2027?", "Economics")])
+        self.assertEqual(got, {"NVDAUSDT": ["KXJENSENOUT"], "TSLAUSDT": ["KXCOMPANYACTIONMERGER"],
+                               "SPCXUSDT": ["KXCOMPANYACTIONMERGER"],
+                               "QQQUSDT": ["KXFEDDECISION"], "SPYUSDT": ["KXFEDDECISION"]})
+
+    def test_qualifying_uses_the_midpoint_of_a_tight_two_sided_quote(self):
+        rows = kalshi.qualifying([
+            self.mkt("A", "0.6000", "0.6400", "52000.00"),
+            self.mkt("B", "0.5700", "0.7000", "52000.00"),     # spread 0.13
+            self.mkt("C", "0.6000", "0.6400", "1196.35"),      # too few contracts
+            self.mkt("D", "0.0000", "0.0100", "52000.00"),     # no bid
+            self.mkt("E", "0.4000", "0.4200", "900000", title="Fed funds rate after Jan 2027 meeting?", sub="Above 4.50%"),
+            self.mkt("F", None, "0.4200", "900000")])
+        self.assertEqual([(r["market"], r["price"]) for r in rows], [("A", 0.62)])
+
+    def with_tmp(self, fn):
+        saved = kalshi.SNAP, kalshi.UNIVERSE, kalshi._series_markets, kalshi._get
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                kalshi.SNAP, kalshi.UNIVERSE = Path(d) / "k.csv", Path(d) / "u.json"
+                fn(Path(d))
+        finally:
+            kalshi.SNAP, kalshi.UNIVERSE, kalshi._series_markets, kalshi._get = saved
+
+    def test_snapshot_round_trip_feeds_the_same_gate(self):
+        def body(d):
+            uni = {"scanned": "2026-12-08T00:00:00+00:00", "symbols": {"NVDAUSDT": ["KXJENSENOUT"]}}
+            kalshi._series_markets = lambda s: [self.mkt("KXJENSENOUT-27MAR", "0.3400", "0.3600", "521156")]
+            self.assertEqual(kalshi.snapshot(self.T - pd.Timedelta(hours=25), uni), len(gate.KEYWORDS))
+            kalshi._series_markets = lambda s: [self.mkt("KXJENSENOUT-27MAR", "0.5400", "0.5600", "600000")]
+            kalshi.snapshot(self.T - pd.Timedelta(minutes=55), uni)
+            log = gate.load_log(kalshi.SNAP)
+            fired, change, _ = gate.news_live(log, "NVDAUSDT", self.T)
+            self.assertTrue(fired)
+            self.assertAlmostEqual(change, 0.20)
+            self.assertEqual(gate.news_live(log, "MUUSDT", self.T)[0], False)   # read, nothing there: no news
+            fade = Signal("R01", "NVDAUSDT", 1, self.T, self.T + pd.Timedelta(hours=8))
+            quiet = Signal("R01", "MUUSDT", 1, self.T, self.T + pd.Timedelta(hours=8))
+            out = gate.apply([fade, quiet], log, self.T + pd.Timedelta(hours=1), d / "gate.csv", gate.GATED_KALSHI)
+            self.assertEqual([(s.rule, s.symbol) for s in out], [("R14", "MUUSDT")])
+        self.with_tmp(body)
+
+    def test_a_series_that_cannot_be_read_makes_only_its_symbols_unknown(self):
+        def body(d):
+            uni = {"scanned": "2026-12-08T00:00:00+00:00",
+                   "symbols": {"NVDAUSDT": ["KXJENSENOUT"], "TSLAUSDT": ["KXTSLA"]}}
+            kalshi._series_markets = lambda s: None if s == "KXTSLA" else []
+            self.assertEqual(kalshi.snapshot(self.T - pd.Timedelta(minutes=55), uni), len(gate.KEYWORDS) - 1)
+            log = gate.load_log(kalshi.SNAP)
+            self.assertNotIn("TSLAUSDT", set(log["symbol"]))
+            kalshi._series_markets = lambda s: None                                  # endpoint down
+            self.assertEqual(kalshi.snapshot(self.T, uni), 0)
+            self.assertEqual(kalshi.snapshot(self.T, {"scanned": None, "symbols": {}}), 0)   # no universe yet
+        self.with_tmp(body)
+
+    def test_an_incomplete_scan_never_replaces_the_cached_universe(self):
+        def body(d):
+            old = {"scanned": "2026-11-20T00:00:00+00:00", "events": 5, "symbols": {"NVDAUSDT": ["KXJENSENOUT"]}}
+            kalshi.UNIVERSE.write_text(json.dumps(old))
+
+            def dead(path, params):
+                raise RuntimeError("offline")
+            kalshi._get = dead
+            self.assertEqual(kalshi.universe(self.T)["symbols"], old["symbols"])     # stale, scan failed: keep
+            pages = [{"events": [{"series_ticker": "KXTSLA", "title": "Tesla deliveries in Q1 2027",
+                                  "category": "Financials"}], "cursor": "next"},
+                     {"events": [], "cursor": ""}]
+            kalshi._get = lambda path, params: pages.pop(0)
+            self.assertEqual(kalshi.universe(self.T)["symbols"], {"TSLAUSDT": ["KXTSLA"]})
+            self.assertEqual(json.loads(kalshi.UNIVERSE.read_text())["events"], 1)
+        self.with_tmp(body)
 
 
 if __name__ == "__main__":

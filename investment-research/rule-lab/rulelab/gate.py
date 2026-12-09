@@ -43,8 +43,9 @@ FRESH_H = 3        # the newer snapshot must be at most 3 hours older than the s
 MIN_VOL = 25_000   # event volume in USD; thinner markets are one person's opinion
 KEEP_DAYS = 10     # log rows older than this are pruned (decisions only ever look 33 hours back)
 
-# Rules that bet a move is noise. Gated copies get a new id so the two accounts' journals differ.
-GATED = {"R01": "R11", "R02a": "R12", "R03": "R13"}
+# Rules that bet a move is noise. Gated copies get a new id so the accounts' journals differ.
+GATED = {"R01": "R11", "R02a": "R12", "R03": "R13"}           # v3: Polymarket
+GATED_KALSHI = {"R01": "R14", "R02a": "R15", "R03": "R16"}    # v4: same gate, Kalshi as the source
 
 # Markets whose price is just the underlying's price in another wrapper: they move with every tick
 # and say nothing about news. Matched against "<event title> | <market question>".
@@ -154,18 +155,21 @@ def snapshot(now: pd.Timestamp, symbols: Iterable[str] = None) -> int:
         done += 1
         out.append({"time": stamp, "symbol": sym, "market": "_ok", "price": "", "volume": "", "title": ""})
         out += [{"time": stamp, "symbol": sym, **r} for r in rows.values()]
-    if not out:
-        return 0
+    return done if out and append_log(out, now, SNAP) else 0
+
+
+def append_log(rows: List[dict], now: pd.Timestamp, path: Path) -> bool:
+    """Add one snapshot's rows to a log file, dropping rows older than KEEP_DAYS. Never raises."""
     try:
-        old = load_log()
+        old = load_log(path)
         keep = old[old["time"] >= now - pd.Timedelta(days=KEEP_DAYS)] if len(old) else old
-        PM_DIR.mkdir(parents=True, exist_ok=True)
-        new = pd.DataFrame(out, columns=SNAP_COLS)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        new = pd.DataFrame(rows, columns=SNAP_COLS)
         new["time"] = pd.to_datetime(new["time"], utc=True)
-        pd.concat([keep, new]).to_csv(SNAP, index=False, quoting=csv.QUOTE_MINIMAL)
+        pd.concat([keep, new]).to_csv(path, index=False, quoting=csv.QUOTE_MINIMAL)
+        return True
     except Exception:
-        return 0
-    return done
+        return False
 
 
 def load_log(path: Path = None) -> pd.DataFrame:
@@ -203,7 +207,7 @@ def news_live(log: pd.DataFrame, symbol: str, t: pd.Timestamp) -> Tuple[Optional
 
 
 def apply(signals: List[Signal], log: pd.DataFrame, now: pd.Timestamp,
-          decisions: Path = None) -> List[Signal]:
+          decisions: Path = None, ids: Dict[str, str] = None) -> List[Signal]:
     """Signals for the gated account: fade rules get their new id and lose the entries the gate blocks;
     everything else passes through untouched.
 
@@ -212,6 +216,7 @@ def apply(signals: List[Signal], log: pd.DataFrame, now: pd.Timestamp,
     is pruned after KEEP_DAYS, and a blocked entry must stay blocked when its evidence is gone.
     "Unknown" (no usable snapshot) passes and is not recorded; it cannot later turn into a block,
     because no row stamped before the entry can still be added."""
+    ids = ids or GATED
     first = log["time"].min() if len(log) else None
     recorded: Dict[str, str] = {}
     if decisions is not None and decisions.exists():
@@ -219,16 +224,16 @@ def apply(signals: List[Signal], log: pd.DataFrame, now: pd.Timestamp,
         recorded = dict(zip(d["key"], d["decision"]))
     by_group: Dict[str, List[Signal]] = {}
     for s in signals:
-        if s.rule in GATED:
+        if s.rule in ids:
             by_group.setdefault(s.group or s.key, []).append(s)
     verdicts: Dict[str, Tuple[Optional[bool], float, str]] = {}
     out, new_rows = [], []
     for s in signals:
-        if s.rule not in GATED:
+        if s.rule not in ids:
             out.append(s)
             continue
         relabeled = dataclasses.replace(
-            s, rule=GATED[s.rule], group=s.group.replace(s.rule, GATED[s.rule], 1) if s.group else "")
+            s, rule=ids[s.rule], group=s.group.replace(s.rule, ids[s.rule], 1) if s.group else "")
         if s.key in recorded:
             if recorded[s.key] != "block":
                 out.append(relabeled)
