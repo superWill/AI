@@ -22,6 +22,9 @@ def main() -> None:
     end = pd.Timestamp.now(tz="UTC").floor("h")
     start = end - pd.Timedelta(days=days)
     name = next((a for a in sys.argv[2:] if a in ACCOUNTS), "v1")
+    if name == "v3":
+        sys.exit("v3 cannot be replayed: the event gate needs the prediction-market log, which only exists "
+                 "from 2026-12-09 onward. Its only evidence is the forward paper account.")
     sig = [s for s in strategy.all_signals(d, qqq, alts) if s.rule in ACCOUNTS[name][1] and s.entry >= start]
 
     out = HERE / "state" / "replay" / name

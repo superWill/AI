@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-04",
-  "level": "off",
-  "headline": "没有需要知道的变化",
+  "updated": "2026-12-09",
+  "level": "wait",
+  "headline": "CFO 报告卖出约 $7500 万，无条件触发；12-15 解禁前后留意内部人申报",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
   "dates": [
     {
@@ -62,6 +62,12 @@
     }
   ],
   "news": [
+    {
+      "date": "12-01",
+      "text": "据报 CFO Krishna Rao 11-27 行权并卖出约 83 万股，约 $7500 万，Form 4 于 12-01 提交",
+      "url": "https://www.webull.com/news/16024317678543872",
+      "grade": "二手，MED"
+    },
     {
       "date": "11-30",
       "text": "据报下一代模型预训练推迟至少六周，新模型用于研发后继模型前设 14 天等待期",

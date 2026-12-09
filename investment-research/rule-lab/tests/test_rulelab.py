@@ -10,7 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rulelab import engine, paper, rules, watch  # noqa: E402
+from rulelab import engine, gate, paper, rules, watch  # noqa: E402
 from rulelab.engine import Signal  # noqa: E402
 
 
@@ -330,6 +330,118 @@ class PaperTest(unittest.TestCase):
             r = paper.run_once([], {("BTCUSDT", "1h"): b}, now=b.index[3])
             st = json.loads(paper.STATE.read_text())
             self.assertEqual((st["version"], st["cash"], r["equity"]), (2, 100.0, 100.0))
+
+
+class GateTest(unittest.TestCase):
+    """The event gate (v3). Synthetic log rows only: no network."""
+
+    T = pd.Timestamp("2026-12-10 07:00", tz="UTC")
+
+    def log(self, rows):
+        df = pd.DataFrame(rows, columns=gate.SNAP_COLS)
+        df["time"] = pd.to_datetime(df["time"], utc=True)
+        return df
+
+    def two_snaps(self, old, new, sym="NVDAUSDT", t1="2026-12-10 06:05", t0="2026-12-09 06:05"):
+        return self.log([[t0, sym, "_ok", None, None, ""], [t0, sym, "m1", old, 90000, "NVIDIA files 10-Q"],
+                         [t1, sym, "_ok", None, None, ""], [t1, sym, "m1", new, 90000, "NVIDIA files 10-Q"]])
+
+    def test_qualifying_keeps_only_liquid_open_event_markets_about_the_name(self):
+        ev = lambda title, vol, q, closed=False: {"title": title, "volume": vol, "closed": closed, "markets": [
+            {"id": 1, "question": q, "outcomePrices": "[\"0.4\", \"0.6\"]", "closed": False}]}
+        events = [ev("Nvidia files its Q3 10-Q by...?", 44000, "December 9"),
+                  ev("What will NVIDIA (NVDA) hit in December?", 900000, "↓ $120"),   # price-derived
+                  ev("NVIDIA restatement?", 9000, "by March 31"),                      # too thin
+                  ev("Will Micron beat earnings?", 80000, "Yes"),                      # another name
+                  ev("NVIDIA CEO out?", 500000, "by June", closed=True)]               # closed
+        rows = gate.qualifying(events, gate.KEYWORDS["NVDAUSDT"][0][1])
+        self.assertEqual([r["title"] for r in rows], ["Nvidia files its Q3 10-Q by...? | December 9"])
+        self.assertEqual(rows[0]["price"], 0.4)
+
+    def test_fires_on_a_ten_point_move_and_not_on_less(self):
+        self.assertEqual(gate.news_live(self.two_snaps(0.70, 0.55), "NVDAUSDT", self.T)[0], True)
+        self.assertEqual(gate.news_live(self.two_snaps(0.70, 0.61), "NVDAUSDT", self.T)[0], False)
+        self.assertEqual(gate.news_live(self.two_snaps(0.70, 0.55), "MUUSDT", self.T)[0], None)  # other symbol
+
+    def test_unknown_without_a_fresh_snapshot_or_a_baseline(self):
+        stale = self.two_snaps(0.70, 0.40, t1="2026-12-10 03:00", t0="2026-12-09 03:00")
+        self.assertIsNone(gate.news_live(stale, "NVDAUSDT", self.T)[0])                # newest is 4h old
+        no_base = self.two_snaps(0.70, 0.40, t0="2026-12-09 20:00")                    # baseline only 10h back
+        self.assertIsNone(gate.news_live(no_base, "NVDAUSDT", self.T)[0])
+        self.assertIsNone(gate.news_live(self.log([]), "NVDAUSDT", self.T)[0])
+
+    def test_rows_stamped_after_the_entry_are_ignored(self):
+        log = self.two_snaps(0.70, 0.69)
+        late = self.log([["2026-12-10 07:05", "NVDAUSDT", "_ok", None, None, ""],
+                         ["2026-12-10 07:05", "NVDAUSDT", "m1", 0.20, 90000, "NVIDIA files 10-Q"]])
+        self.assertEqual(gate.news_live(pd.concat([log, late]), "NVDAUSDT", self.T)[0], False)
+
+    def test_apply_relabels_blocks_and_remembers(self):
+        fade = Signal("R01", "NVDAUSDT", 1, self.T, self.T + pd.Timedelta(hours=8))
+        dip = Signal("R02a", "BTCUSDT", 1, self.T, self.T + pd.Timedelta(hours=24))
+        trend = Signal("R04", "BTCUSDT", 1, self.T, self.T + pd.Timedelta(days=5), interval="1d")
+        log = pd.concat([self.two_snaps(0.70, 0.50), self.two_snaps(0.30, 0.32, sym="BTCUSDT")])
+        now = self.T + pd.Timedelta(hours=1)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "gate.csv"
+            out = gate.apply([fade, dip, trend], log, now, f)
+            self.assertEqual(sorted((s.rule, s.symbol) for s in out), [("R04", "BTCUSDT"), ("R12", "BTCUSDT")])
+            dec = pd.read_csv(f)
+            self.assertEqual(dict(zip(dec["rule"], dec["decision"])), {"R01": "block", "R02a": "pass"})
+            # the log has since been pruned: the block must survive, and nothing is written twice
+            again = gate.apply([fade, dip, trend], self.log([]), now + pd.Timedelta(days=30), f)
+            self.assertEqual(sorted(s.rule for s in again), ["R04", "R12"])
+            self.assertEqual(len(pd.read_csv(f)), 2)
+
+    def test_unknown_passes_and_is_not_recorded(self):
+        fade = Signal("R01", "NVDAUSDT", 1, self.T, self.T + pd.Timedelta(hours=8))
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "gate.csv"
+            out = gate.apply([fade], self.log([]), self.T + pd.Timedelta(hours=1), f)
+            self.assertEqual([s.rule for s in out], ["R11"])
+            self.assertFalse(f.exists())
+
+    def test_a_pair_is_blocked_when_either_leg_has_news(self):
+        g = f"R03|{self.T.isoformat()}"
+        legs = [Signal("R03", "SKHYUSDT", -1, self.T, self.T + pd.Timedelta(hours=18), group=g),
+                Signal("R03", "SKHYNIXUSDT", 1, self.T, self.T + pd.Timedelta(hours=18), group=g)]
+        log = pd.concat([self.two_snaps(0.5, 0.5, sym="SKHYUSDT"), self.two_snaps(0.5, 0.8, sym="SKHYNIXUSDT")])
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(gate.apply(legs, log, self.T + pd.Timedelta(hours=1), Path(d) / "g.csv"), [])
+        quiet = pd.concat([self.two_snaps(0.5, 0.5, sym="SKHYUSDT"), self.two_snaps(0.5, 0.52, sym="SKHYNIXUSDT")])
+        with tempfile.TemporaryDirectory() as d:
+            out = gate.apply(legs, quiet, self.T + pd.Timedelta(hours=1), Path(d) / "g.csv")
+            self.assertEqual({s.rule for s in out}, {"R13"})
+            self.assertEqual(len({s.group for s in out}), 1)
+            self.assertTrue(out[0].group.startswith("R13|"))
+
+    def test_snapshot_survives_a_dead_network_and_round_trips(self):
+        saved = gate._search, gate.PM_DIR, gate.SNAP
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                gate.PM_DIR, gate.SNAP = Path(d), Path(d) / "snapshots.csv"
+
+                def dead(q):
+                    raise RuntimeError("offline")
+                gate._search = dead
+                self.assertEqual(gate.snapshot(self.T, ["NVDAUSDT"]), 0)
+                self.assertFalse(gate.SNAP.exists())
+                gate._search = lambda q: [{"title": "NVIDIA files its 10-Q by...?", "volume": 50000, "closed": False,
+                                           "markets": [{"id": 7, "question": "December 9", "closed": False,
+                                                        "outcomePrices": "[\"0.69\", \"0.31\"]"}]}]
+                self.assertEqual(gate.snapshot(self.T - pd.Timedelta(hours=25), ["NVDAUSDT"]), 1)
+                gate._search = lambda q: [{"title": "NVIDIA files its 10-Q by...?", "volume": 50000, "closed": False,
+                                           "markets": [{"id": 7, "question": "December 9", "closed": False,
+                                                        "outcomePrices": "[\"0.30\", \"0.70\"]"}]}]
+                self.assertEqual(gate.snapshot(self.T - pd.Timedelta(minutes=55), ["NVDAUSDT"]), 1)
+                fired, change, title = gate.news_live(gate.load_log(), "NVDAUSDT", self.T)
+                self.assertTrue(fired)
+                self.assertAlmostEqual(change, -0.39)
+                # rows older than KEEP_DAYS are dropped on the next write
+                self.assertEqual(gate.snapshot(self.T + pd.Timedelta(days=gate.KEEP_DAYS + 2), ["NVDAUSDT"]), 1)
+                self.assertEqual(gate.load_log()["time"].nunique(), 1)
+        finally:
+            gate._search, gate.PM_DIR, gate.SNAP = saved
 
 
 if __name__ == "__main__":
