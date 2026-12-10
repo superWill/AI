@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "level": "wait",
-  "headline": "CFO 报告卖出约 $7500 万，无条件触发；12-15 解禁前后留意内部人申报",
+  "headline": "Nasdaq-100 将于 12-21 纳入 ANT；12-15 解禁临近，无条件触发",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
   "dates": [
     {
@@ -62,6 +62,18 @@
     }
   ],
   "news": [
+    {
+      "date": "12-04",
+      "text": "据报 ANT 连涨七日，12-04 收约 $126（二手引用）；各来源数字略有出入",
+      "url": "https://fourweekmba.com/ai-anthropic-stock-rose-7-days-in-a-row-up-53-8-from-its-low/",
+      "grade": "二手，LOW-MED"
+    },
+    {
+      "date": "12-04",
+      "text": "Nasdaq 宣布 ANT 12-21 开盘前纳入 Nasdaq-100（快速纳入规则）；JPM 估被动买盘逾 $120 亿；全名单 12-11 公布",
+      "url": "https://news.bgov.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review",
+      "grade": "二手，MED"
+    },
     {
       "date": "12-01",
       "text": "据报 CFO Krishna Rao 11-27 行权并卖出约 83 万股，约 $7500 万，Form 4 于 12-01 提交",
