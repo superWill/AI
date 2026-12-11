@@ -6,7 +6,7 @@ layer: 压舱锚 —— 组合里唯一的负相关腿
 position_type: core（第一大持仓；06-25 建仓 19.9%，11-06 周复盘滚动推算 ~22.4%，以 portfolios/ 为准）
 status: holding
 last_updated: 2026-12-11
-data_source: 实测行情 2026-07-30（scripts/fetch_quotes.py）+ Q1 2026 13F（2026-05-15 申报）+ 网络调研；2026-11-11 Q3'26 财报对账（10-Q 0001193125-26-452412 / 8-K 0001193125-26-452530 一手直读，Q2 一并补）；2026-12-11 Q2/Q3 2026 13F 一手核对 Alphabet 持仓；2026-12-11 Abel 履历与战绩（凭记忆，多数未核）
+data_source: 实测行情 2026-07-30（scripts/fetch_quotes.py）+ Q1 2026 13F（2026-05-15 申报）+ 网络调研；2026-11-11 Q3'26 财报对账（10-Q 0001193125-26-452412 / 8-K 0001193125-26-452530 一手直读，Q2 一并补）；2026-12-11 Q2/Q3 2026 13F 一手核对 Alphabet 持仓；2026-12-11 Abel 履历与战绩（已逐项核对，一手为年报语料与 SEC 文件，其余二手）
 ---
 
 # Berkshire Hathaway (BRK-B)
@@ -21,30 +21,36 @@ data_source: 实测行情 2026-07-30（scripts/fetch_quotes.py）+ Q1 2026 13F�
 - 动作：不动。详见 [`GOOGL`](GOOGL.md) 2026-12-11 节。
 - 来源：[13F-HR 2026-09-30](https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm) · [13F-HR 2026-06-30](https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/0001193125-26-352200-index.htm) · [CNBC 7/18](https://www.cnbc.com/2026/07/18/two-unexpected-revelations-in-warren-buffetts-cnbc-interview.html)
 
-## 2026-12-11：Abel 的履历与战绩（背景记录，论点未重判）
+## 2026-12-11：Abel 的履历与战绩（背景记录，论点未重判；同日已逐项核对）
 
-> ⚠️ **本节一至二小节凭记忆写成，联网只核到「1992 年加入、2008 年任能源业务 CEO」这条履历；收购金额、年份、利润数字都是量级，标（待核实）。** 第三小节来自本档 11/11 节的一手对账。
+> 本节首版凭记忆写成，同日逐项核对。标 **一手** 的来自伯克希尔年报原文（本机 `data/brk-annual-reports/txt/`）或 SEC 文件；标 **二手** 的来自新闻报道；仍没核到的单独列在节末。
 
-**一句话：他出名的是经营和收购——把伯克希尔的能源业务从一家中型公用事业做成年赚约 40 亿美元的集团；公开股票上没有任何记录。** `[KNOWN, MED-HIGH]`
+**一句话：他出名的是经营和收购——把伯克希尔的能源业务从一家年赚约 1 亿美元的公用事业做成年赚约 40 亿美元的集团；公开股票上没有任何记录。** `[KNOWN, HIGH]`
 
-### 能算战绩的 `[KNOWN 凭记忆, MED]`
+### 能算战绩的
 
-| 时间 | 事项 | 要点 |
-|---|---|---|
-| 1992 | 加入 CalEnergy | 会计出身；2000 年伯克希尔买下其后身 MidAmerican 时是二把手，2008 年任 CEO |
-| 2000 → 近年 | 能源业务年利润 | 约 1 亿多美元 → 约 40 亿美元（待核实）；利润基本全部留存再投资 |
-| 2002 | Kern River、Northern Natural Gas | 安然倒台后从急售的卖家手里低价买下两条天然气管道 |
-| 2006 / 2013 / 2014 | PacifiCorp（约 $51 亿）/ NV Energy（约 $56 亿）/ AltaLink | 受监管公用事业的连续并购（金额待核实） |
-| 2008 | Constellation Energy | 危机中出价，被法国电力截走，拿分手费和股权收益离场，净赚约 10 亿美元（待核实） |
-| 2017 | Oncor | 被 Sempra 抬价，拒绝加价退出 |
-| 2020 | Dominion 天然气输送资产 | 含债约 $80 亿（待核实），疫情期间伯克希尔少有的大动作 |
-| 长期 | 爱荷华州风电 | 靠税收抵免拿稳定回报，受监管公用事业里风电规模最大的一家 |
+| 时间 | 事项 | 核对结果 | 来源级别 |
+|---|---|---|---|
+| 1992 / 2008 | 加入 CalEnergy（MidAmerican 前身）/ 任 CEO | 属实 | 二手 |
+| 2000 → 2025 | 能源业务净利润 | 2000 年（3/14–12/31）$8,100 万、2001 年 $1.48 亿 → 2025 年归属 BHE 净利润约 $39.8 亿 | 一手（2001、2025 年报；前两个数由税前减所得税算出） |
+| 2002-03 | Kern River（卖方 Williams） | 约 $9.6 亿，含债 | 二手 |
+| 2002-08 | Northern Natural Gas（卖方 Dynegy，原属安然） | 现金 $9.28 亿 + 承债 $9.5 亿 | 二手 |
+| 2006-03 | PacifiCorp（卖方 ScottishPower） | 现金 $51.2 亿；伯克希尔认购 $50.7 亿新股出资 | 一手（MidAmerican 10-Q） |
+| 2008-12 | Constellation Energy 交易终止 | 投资收益 $9.17 亿 + 终止费 $1.75 亿 = **税前 $10.92 亿** | 一手（2008 年报） |
+| 2013-12 | NV Energy | 每股 $23.75 现金，企业价值约 $100 亿；「$56 亿」是股权价值口径，未在一手里核到 | 二手 |
+| 2014-12 | AltaLink（卖方 SNC-Lavalin） | 宣布时 C$32 亿，交割报道为 C$31 亿 | 二手 |
+| 2017-08 | Oncor | 出价约 $90 亿，Sempra 出 $94.5 亿后退出，未加价；**$2.7 亿分手费因法院程序原因也没拿到** | 二手 |
+| 2020-11 | Dominion 天然气输送与储存资产 | 交割 **$80 亿**（现金约 $27 亿 + 承债约 $53 亿）；最初宣布的 $97 亿包含 Questar 管道部分，该部分后续结果未核 | 一手（BHE 新闻稿） |
+| 长期 | 爱荷华州风电 | 报道称为美国受监管公用事业里最大的风电发电方；利润全部留存用于再投资（巴菲特股东信） | 二手，年份较旧 |
 
-### 污点和疑问 `[KNOWN 凭记忆, MED；山火一条本档 11/11 节有一手]`
+**对首版的更正**：2000 年利润比「一亿多」更低（不足一整年，$8,100 万）；Dominion 是 $80 亿不是「约 $80 亿含债」的模糊说法，且原始报价是 $97 亿；Oncor 不只是没买成，连分手费也没拿到；NV Energy 的常用数字是企业价值 $100 亿。
 
-- **PacifiCorp 山火**：2020 年俄勒冈大火后被判担责，赔偿和准备金为数十亿美元量级，诉讼未完（James 案见 11/11 节）。巴菲特 2023 年股东信承认低估了公用事业的监管和诉讼风险。这块业务由 Abel 直接管。
-- **房产经纪子公司**因佣金反垄断案和解，约 $2.5 亿（待核实）。
-- **个人持股**：2022 年把自己持有的约 1% 能源公司股份以约 $8.7 亿卖回公司，之后买入约 $6,800 万伯克希尔股票（均待核实）。利益绑定不如巴菲特深。
+### 污点和疑问
+
+- **PacifiCorp 山火** `[二手 + BHE 10-Q 摘要]`：2023 年计提约 $16 亿准备金；截至 2026 年 2 月已和解金额约 $20–22 亿；俄勒冈上诉法院裁定 James 集体诉讼的审理方式不当，可能推翻已判的 10 亿美元以上赔偿；BHE 2026 年三季度 10-Q 仍写明「可能产生超出已计提金额的重大额外损失，无法估计范围」。
+- **巴菲特 2023 年股东信** `[二手转引]`：称 BHE 是当年「更严重的盈利失望」（营业利润 −40% 至 $23 亿），并写他和 BHE 的两位合伙人没有预见到监管回报的不利变化，是「代价高昂的错误」。两位合伙人之一就是 Abel。
+- **房产经纪子公司 HomeServices** `[二手 + 伯克希尔 10-Q 摘要]`：2024 年 4 月同意四年内支付 $2.5 亿和解佣金反垄断案（陪审团认定的损失为 $18 亿）；2024 年一季度税后计提约 $1.4 亿。
+- **个人持股** `[二手，路透]`：2022 年 6 月能源公司以 $8.7 亿回购他持有的 1% 股份；同年 9 月 29 日他以每股约 $40.6–40.9 万买入 168 股伯克希尔 A 类股，约 $6,800 万。之后另有增持的报道（持股增至 249 股 A 类），日期未核。
 - **没有管理股票组合的记录。**
 
 ### 任 CEO 后（2026 年，一手见 11/11 节）
@@ -60,6 +66,15 @@ data_source: 实测行情 2026-07-30（scripts/fetch_quotes.py）+ Q1 2026 13F�
 - 巴菲特 12/01 去世后，「有巴菲特把关」这层安全垫不存在了。**「Abel 资本配置能力未经验证」仍是本档第一条风险，本节没有改变它，只是把证据摆全。**
 - **裂缝**：能源业务的利润增长有多少来自他的经营、多少来自伯克希尔不要分红的低成本资本和税收抵免，分不开。换一个资本成本更高的母公司，同样的并购未必算得过来。
 - 下一个读数：2027 年 2 月底年报里的 Q4 回购价位和金额。
+
+### 仍未核到的
+
+- NV Energy 股权价值 $56 亿；Questar 管道部分的最终结果；Abel 任 CEO 后增持的日期和金额；「最大风电」说法的当前口径；2025 年归属 BHE 净利润取自年报表格首列，列序按「最新年度在前」推定。
+
+### 来源
+
+- 一手：伯克希尔 2001、2008、2025 年报（本机语料）· [MidAmerican 2006 10-Q](https://www.sec.gov/Archives/edgar/data/0001081316/000108131606000026/mehc10qjun06.htm) · [BHE 完成 Dominion 资产收购](https://www.brkenergy.com/news/berkshire-hathaway-energy-completes-acquisition-of-majority-of-dominion-energy-gas-transmission-and-storage-business) · [Constellation 终止协议 8-K 附件](https://www.sec.gov/Archives/edgar/data/0001004440/000119312508254845/dex991.htm)
+- 二手：[路透（Globe and Mail 转载）：Abel 卖出能源公司股份](https://theglobeandmail.com/world/article-berkshire-ceo-designate-abel-sells-stake-in-energy-company-he-led-for/) · [路透：Abel 买入伯克希尔股票](https://theglobeandmail.com/investing/investment-ideas/article-warren-buffetts-designated-successor-greg-abel-boosts-berkshire-stake/) · [NGI：Northern Natural Gas 成交](https://www.naturalgasintel.com/dynegy-sells-northern-to-midamerican-for-1-9b-including-debt/) · [Dallas News：Oncor 与分手费](https://dallasnews.com/business/energy/2017/08/24/warren-buffett-not-only-was-outbid-for-oncor-but-also-lost-270-million-breakup-fee) · [Business Wire：NV Energy 合并完成](https://www.businesswire.com/news/home/20131219006418/en/3099949/MidAmerican-Energy-Holdings-Company-and-NV-Energy-Inc.-Merger-Complete) · [Norton Rose：AltaLink 交割](https://www.nortonrosefulbright.com/en-ca/news/press-releases/2014/12/snc-lavalin-finalizes-sale-of-100-of-its-interest-in-altalink-to-berkshire-hathaway-energy) · [Fortune：PacifiCorp 山火和解](https://fortune.com/2026/02/21/pacificorp-settles-wildfire-claims-for-575-million-california-oregon/) · [Bloomberg Law：俄勒冈上诉裁决](https://news.bloomberglaw.com/insurance/berkshire-utility-wins-oregon-fire-appeal-with-billions-at-stake) · [AP：HomeServices 和解](https://ny1.com/nyc/all-boroughs/ap-top-news/2024/04/26/berkshire-hathaways-real-estate-firm-to-pay-250-million-to-settle-real-estate-commission-lawsuits) · [Fox Business：2023 年股东信](https://foxbusiness.com/politics/warren-buffett-blasts-government-regulations-annual-letter)
 
 ## 2026-12-03：巴菲特 12/01 去世（事件记录，论点未重判）
 
