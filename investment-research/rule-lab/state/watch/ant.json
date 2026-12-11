@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "level": "wait",
-  "headline": "Nasdaq-100 将于 12-21 纳入 ANT；12-15 解禁临近，无条件触发",
+  "headline": "Nscale 暂停为 ANT 建的数据中心、两家卖方新覆盖；12-15 解禁前无条件触发",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
   "dates": [
     {
@@ -63,6 +63,24 @@
   ],
   "news": [
     {
+      "date": "12-10",
+      "text": "据报 Rosenblatt 首次覆盖给买入、目标价 $145，Evercore ISI 给跑赢、目标价 $160",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64041064/anthropic-stock-rises-as-rosenblatt-initiates-coverage-with-buy-rating",
+      "grade": "二手，MED"
+    },
+    {
+      "date": "12-09",
+      "text": "据报 Nscale 因融资未落定，暂停西弗吉尼亚州为 ANT 建设的数据中心（约 $450 亿合同），预计 2027 年一季度融资完成后复工；合同未被取消",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic",
+      "grade": "二手，MED"
+    },
+    {
+      "date": "12-07",
+      "text": "据报 Claude 多项服务中断，ANT 当日跌约 6.8%，报约 $117（二手引用）",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63921195/anthropic-stock-falls-monday-whats-happening",
+      "grade": "二手，LOW-MED"
+    },
+    {
       "date": "12-04",
       "text": "据报 ANT 连涨七日，12-04 收约 $126（二手引用）；各来源数字略有出入",
       "url": "https://fourweekmba.com/ai-anthropic-stock-rose-7-days-in-a-row-up-53-8-from-its-low/",
@@ -91,12 +109,6 @@
       "text": "据报收盘后纳入 MSCI 全球标准指数",
       "url": "",
       "grade": "单一来源，LOW-MED"
-    },
-    {
-      "date": "11-24",
-      "text": "卖方首次覆盖：Canaccord 买入、Oppenheimer 跑赢",
-      "url": "",
-      "grade": "二手，MED"
     }
   ],
   "note": "价格到 $60–65 只触发重跑一次概率分析，不是买点；判决不因价格改变。利益冲突：做这页检查的是 Anthropic 的模型。来历见投研笔记 2026-11-15-ai-frontends-valuation-anthropic-s1.md。"
