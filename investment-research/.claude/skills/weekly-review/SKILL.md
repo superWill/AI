@@ -30,6 +30,7 @@ description: 投研周复盘的固定节拍流程——时间驱动（不是事�
    - **规则**：增速下降 + 供给（capex / GW）仍加速 = 黄 → **当周把对应的动作梯级别写死**；再加价格转跌 = 红 → 执行。黄灯本身不是动作。
    - **信用**：CRWV 无担保债收益率 / CDS、ORCL CDS（延续）。
    - **其它待观察（10/20 待办合并进来）**：GS prime 半导体净仓位、BofA FMS 现金水平、USDCNY、NVDA 担保簿 $105B 上限动用额、ACIE 增速、ASML 2027/2028 产能措辞。
+   - **AI 研发自动化（2026-12-11 起，观察项，不是触发器）**：METR 季度能力更新（metr.org/blog，上一期 2026-11-20；下一期约 2027-02，日期待核）。只记三个数：① 公开最强模型的 50% 成功率任务时长（11 月基线：约 27 小时，TH2 口径）；② 翻倍时间（基线：约 110 天）；③ METR 自己对「加速 / 减速」的措辞。**用途**：它是算力需求的上游变量——研发被 AI 加速，需求更可能上修；长期停在约 1.5 倍，「无限需求」的说法要降温。**限制**：没出新一期的周写「无更新」；数字来自测试任务，不等于真实研究工作；各家自报的里程碑（「自动化研究实习生」「80% 代码由 AI 写」）不算读数；这一项不改变动作梯，也不进四触发器计数。
    - 一手源优先：`.venv/bin/python scripts/fetch_primary.py <TICKER>`（见 memory `primary-sources-over-secondary`）。
    - **看板**：`site/dashboards/capex-cycle.html`（launchd 每天 07:30 跑 `scripts/fetch_dashboard.py` 日更）。周复盘时做两件事：① 看图填本节读数；② **把本周判定写回 `data/dashboard/status.json`**（四触发器 / 领先读数的 green·yellow·red + note + updated 日期），财报季把新季度数追加到 `data/dashboard/quarterly.csv`。不改 status.json = 看板上的颜色是上周的。
 4. **持仓纪律**：调 `position-discipline` agent（或按其规则手动过）——只看 `portfolios/`，不看研究记录（避免双源真相）。
