@@ -3,9 +3,9 @@ ticker: CLSK
 name: CleanSpark
 sector: 比特币挖矿（大宗商品生产）+ AI 数据中心房东（Sandersville，租户 Meta）+ 未开发电力指标
 layer: 不在 AI capex 链核心；比特币价格 + 电价 + 数据中心租赁的混合敞口；归「可归零」桶
-position_type: 持仓（2026-12-04 口述 1.22%，理由「BTC」，买入日期与价格未提供）——补判
-status: 第 1 版 · value-investor 判决「生意本身不行」（停第 2 关）
-last_updated: 2026-12-04
+position_type: 已清仓（持有人 2026-12-15 口述；卖出日期与价格未提供）；此前 2026-12-04 口述持有 1.22%，理由「BTC」
+status: 第 1 版 · value-investor 判决「生意本身不行」（停第 2 关）；已清仓（2026-12-15 口述）
+last_updated: 2026-12-15
 data_source: value-investor 子 agent 2026-12-04（一手：FY2026 10-K、Q4 / Q2 8-K、Sandersville 租约 8-K；二手：租户身份与 NOI、Two Prime 清算线、停发月报、S-3ASR）；价格 Yahoo chart API（数据商二手）：CLSK 12/03 收 $5.61，BTC 12/04 $51,695
 ---
 
@@ -91,6 +91,7 @@ data_source: value-investor 子 agent 2026-12-04（一手：FY2026 10-K、Q4 / Q
 | 2026-11-06 | 周复盘记录：下跌日后想买 CLSK（手痒发作点名） | — | — | `notes/2026-11-06-weekly-review.md` 第 69 行 |
 | 2026-12-04 | 持有人口述已持有 | — | 1.22% | 理由「BTC」；买入日期、价格未提供；跳过了先判决的规则 |
 | 2026-12-04 | value-investor 判决（补判） | $5.61 | 1.22% | 生意本身不行（停第 2 关）；可归零桶合计 7.22% 超上限，见 `portfolios/2026-12-04-actual-holdings.md` |
+| 2026-12-15 | 持有人口述「已经清掉了」 | 未提供（12/14 收 $4.25） | 0 | 与判决一致；卖出日期、价格、买入成本均未提供，盈亏无法计算 |
 
 ## 来源
 
