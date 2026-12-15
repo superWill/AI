@@ -5,7 +5,7 @@ sector: 医药 / 肠促胰素（GLP-1/GIP）代谢病为主
 layer: N/A — 非半导体链；GLP-1 正交腿
 position_type: watchlist（未持仓）
 status: 第 2 版 · value-investor 判决「不懂，过」（停第 1 关）；覆盖 2026-07-17 版「好生意贵价格」
-last_updated: 2026-12-01
+last_updated: 2026-12-15
 data_source: value-investor 子 agent 2026-12-01（Q1/Q2/Q3'26 8-K、Q3'26 10-Q、FY25 10-K 一手；定价政策与处方量为二手；单药依赖基率凭记忆未核）；价格 data/snapshots/2026-12-01.csv
 ---
 
@@ -25,7 +25,33 @@ data_source: value-investor 子 agent 2026-12-01（Q1/Q2/Q3'26 8-K、Q3'26 10-Q�
 
 第 2–4 关按规则未判。**第一关不过时，任何价位都改不了判决。** `probability-analyst` 未跑。
 
+**2026-12-15 对账（改判条件第 1 条）：未满足，判决维持。** 详见下节。
+
 与 07-17 旧版的区别：旧版没有过 value-investor，默认了「看得懂」，只卡在价格上。这一版卡在更前面。
+
+## 2026-12-15 补记：12/07 创新日对账（主会话，未重判）
+
+公司 12/07 开的是「Innovation Day 2026」，内容是管线，不是财务展望。改判条件第 1 条要的三样东西一样都没给：
+
+| 条件要的 | 会上给了什么 | 判定 |
+|---|---|---|
+| retatrutide、orforglipron 的专利年份 | 没给。CEO Ricks 只说「至少十年内没有重大专利到期」；问答里被问到 2030 年代中期 tirzepatide 仿制药，Custer 答「预计价格逐步侵蚀」「产品都处在专利周期早期」，没给年份 | 未满足 |
+| 2030 年代收入结构 | 没给。只说「到 2030 年最多再上市四个减重药」「十年末最多六个获批减重药」（tirzepatide、Foundayo、retatrutide、brenipatide、eloralintide、eloralintide+tirzepatide 复方） | 未满足 |
+| 2028 年「专利晚于 2038 的已获批产品」占收入 ≥30% | 没有任何 2028 年收入或结构数字 | 无法计算 |
+
+「至少十年」从 2026 年底起算正好落在 2036 年，和 10-K 的 tirzepatide 美国化合物专利年份一致，等于没有新信息（INFERRED，MED）。
+
+同场其它事实：
+
+- **retatrutide**：TRIUMPH-5 头对头，非糖尿病人群减重 28.9%，统计上优于 tirzepatide（Fool 转述为 28% 对 23%）；会上说「即将递交」，二手称 2027 Q1。是否走优先审评、定价：未查到。
+- **Foundayo**：12/11 美国获批 2 型糖尿病（礼来公告，仅读到搜索摘要）；获批国家 13–14 个，欧盟和日本拿到正面意见，2027 年底前计划进入 50 多个国家。**会上没有给任何处方、病人数或收入数字**，也没有回应处方下滑。
+- **美国定价**：Medicare 过渡计划 7/1 启动，病人每月付 $50，已有 75 万多人开始用药；政府结算价和每病人净价仍未披露。2027 年以后的 Medicare 覆盖、最惠国定价、IRA：会上未提（在读到的部分里）。
+- **资本配置（12/07 8-K，一手）**：季度股息 $1.73 → $1.99（+15%）；新增 $300 亿回购授权，在 2024-12 的 $150 亿授权剩约 $60 亿时启动，无到期日。
+- **2027 指引**：没给，按惯例随 Q4 财报（2027 年 2 月初）。
+
+读数限制：逐字稿只读到约前 36%（开场、研发、心血管代谢部分和约一半问答），后段只有摘要；礼来投资者关系网站对抓取返回 403，幻灯片和新闻稿原文没读到。「专利年份没给」是「在读到的部分里没出现」，置信度 MED。
+
+对三个「判断不了」的影响：第 1 件（接班分子）retatrutide 的疗效证据变强，但专利年份和定价仍然没有；第 2 件（美国净价）没有新披露；第 3 件（专利诉讼）管理层承认 2030 年代中期会有价格侵蚀，方向上印证而不是打消这个担心。
 
 ## 关键事实
 
@@ -42,7 +68,7 @@ data_source: value-investor 子 agent 2026-12-01（Q1/Q2/Q3'26 8-K、Q3'26 10-Q�
 | 非 tirzepatide 收入 | 前 9 月 $234 亿，约 +11% | COMPUTED，MED |
 | 毛利率 | 前 9 月 GAAP 84.0% / 非 GAAP 84.5% | 10-Q |
 | 2026 指引 | 2 月 $800–830 亿 / EPS $33.50–35.00 → Q3 后 **$910–920 亿 / EPS $35.00–36.00**；经营利润率（公司口径）52.0–52.5% | 各季 8-K |
-| 2027 指引 | 未查到；公司 2026-12-07 开投资者大会 | Q1 8-K |
+| 2027 指引 | 12/07 创新日没给；按惯例随 Q4 财报（2027 年 2 月初） | 12/07 逐字稿（部分）|
 | 现金流（TTM） | 经营现金流约 $306 亿，capex 约 $110 亿，FCF 约 $196 亿（收益率约 1.6%） | COMPUTED，MED-HIGH |
 | 业务拓展（BD）现金 | 前 9 月 $182 亿（2023–25 年每年 $37–50 亿）；10 月再收购 Merida，最高 $29 亿 | 10-Q |
 | 资产负债（9/30） | 现金 $48.9 亿 + 投资 $41 亿；总债务 $495 亿；净债务约 $405 亿 | 10-Q |
@@ -50,7 +76,7 @@ data_source: value-investor 子 agent 2026-12-01（Q1/Q2/Q3'26 8-K、Q3'26 10-Q�
 | 回购 / 分红 | 2026 前 9 月回购 $43 亿（Q3 均价 $1,167.99）；分红 $46 亿 | 10-Q |
 | 专利 | tirzepatide 化合物：美国 2036、欧洲 2037、日本 2040。Trulicity 美国 2027、Jardiance 2029、Taltz 2030、Verzenio 2031 | FY25 10-K |
 | IRA | Trulicity 与 Verzenio 已被选中，2028 年生效；tirzepatide 最早约 2031 年（推算，LOW-MED） | 10-Q / 推算 |
-| Foundayo | Q3 收入 $1.84 亿；上市第 26 周周处方约 5.8 万、环比 −9.9% | 8-K / Fierce Pharma 二手 |
+| Foundayo | Q3 收入 $1.84 亿；上市第 26 周周处方约 5.8 万、环比 −9.9%；12/11 美国获批 2 型糖尿病；12/07 创新日未给放量数字 | 8-K / Fierce Pharma 二手 / 礼来公告摘要 |
 
 ## 不构成判决的参考
 
@@ -78,10 +104,11 @@ data_source: value-investor 子 agent 2026-12-01（Q1/Q2/Q3'26 8-K、Q3'26 10-Q�
 
 ## 改判条件
 
-1. **2026-12-07 投资者大会**：公司给出 retatrutide 与 orforglipron 的专利年份和 2030 年代收入结构，且「已获批、专利晚于 2038 年的产品」在 2028 年收入中占比 ≥30% → 重开第一关。
+1. **（已开奖 2026-12-15：未满足，维持）** ~~2026-12-07 投资者大会~~：公司给出 retatrutide 与 orforglipron 的专利年份和 2030 年代收入结构，且「已获批、专利晚于 2038 年的产品」在 2028 年收入中占比 ≥30% → 重开第一关。
 2. **retatrutide**：2028-06-30 前美国获批且首年定价不低于 Zepbound 现行自费价 → 重开。BLA 推迟到 2027 Q2 以后或出现安全性问题 → 维持。
 3. **美国净价**：2027 年四个季度剔除返利调整后的美国降价幅度都 ≤5%，且每病人净价或 Medicare 长期条款变得可讲 → 重开。连续两季超过 −10% → 维持并加警示。
 4. **专利诉讼**：任何和解给出早于 2036 年的仿制药入市日 → 维持，风险前置。
+   - 同一组信息的下一个出处：FY26 10-K（约 2027 年 2 月）的专利表——Foundayo 已获批，按惯例会列化合物专利年份；以及 2 月初的 2027 指引。阈值不变，仍是「专利晚于 2038 年的已获批产品在 2028 年收入中占比 ≥30%」。
 5. 即使过了第一关：现价要过 10% 线，需要有出处的可持续增长率 ≥8.3%。
 
 ## 最不确定的
@@ -127,3 +154,12 @@ data_source: value-investor 子 agent 2026-12-01（Q1/Q2/Q3'26 8-K、Q3'26 10-Q�
 - [Benefits and Pensions Monitor：加拿大仿制药分档定价](https://benefitsandpensionsmonitor.com/benefits/pharma/ozempic-generics-set-to-test-canadas-drug-budgets/392976)
 
 相关：[NVO](NVO.md) · [WST](WST.md) · [[organic-growth-screen]] · [[capital-preservation-first]]
+
+### 2026-12-15 补记来源
+
+- [12/07 8-K：股息与 $300 亿回购（一手）](https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm)
+- [Innovation Day 2026 逐字稿（stockanalysis，三方转录，只读到约前 36%）](https://stockanalysis.com/stocks/lly/transcripts/788026-lilly-innovation-day-2026/)
+- [Quartr：Innovation Day 2026 摘要（三方）](https://quartr.com/events/eli-lilly-and-company-lly-lilly-innovation-day-2026_3YKcfBDv)
+- [RTTNews：到 2030 年再上市四个减重药](https://www.rttnews.com/3721016/lilly-lly-showcases-broad-clinical-pipeline-targets-four-additional-obesity-drug-launches-by-2030.aspx)
+- [礼来公告：FDA 批准 Foundayo 用于 2 型糖尿病（只读到搜索摘要）](https://investor.lilly.com/node/55426)
+- [Motley Fool 12/12：retatrutide 头对头结果（二手）](https://www.fool.com/investing/2026/12/12/eli-lilly-just-delivered-incredible-news-to-investors-for-2027/)
