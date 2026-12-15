@@ -252,3 +252,27 @@
 **利润归属与物理瓶颈**：[Crypto Briefing：燃气轮机积压](https://cryptobriefing.com/gas-turbine-shortage-ai-constraint/)；[Bloomberg 2026-04-01：燃气轮机价格](https://www.bloomberg.com/news/articles/2026-04-01/gas-turbine-prices-surge-crimping-efforts-to-power-data-centers)；[Deloitte：存储](https://www.deloitte.com/us/en/insights/industry/technology/why-memory-chip-crunch-is-greater-than-expected.html)；[TNW：电力设备](https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment)；[TDnet：哈默纳科](https://assets.minkabu.jp/news/article_media_content/urn:newsml:tdnet.info:20260218564339/140120260218564339.pdf)；[36Kr：谐波减速器](https://eu.36kr.com/en/p/3965936541654273)；[Caixin 2021：发那科](https://www.caixinglobal.com/2021-05-11/fanuc-regains-earnings-muscle-despite-burden-of-past-investments-101709635.html)。
 
 [RULES I BROKE]：其一，总览表和几张对照表里，标签按行或按表给出，没有逐个数字打标，原因是表格单元格容量有限。其二，报告模板要求避免模糊限定语，但读者要求不把预测当事实、缺口写「未找到」，两者冲突处从后者。其三，Waymo 立项年份、Acemoglu–Restrepo 正式发表版点估计两处在研究笔记里标为「未核」，正文已注明仍予引用。其四，本报告没有打开任何原始链接复核，全部依赖研究笔记与两份既有报告的转述。
+
+## 2026-12-15 更正：Robotaxi 一节的 Tesla 数据已过期（主会话自行核对）
+
+持有人指出旧数据不准。原报告的 Tesla 数字截至 2026-10-18，且成本对比表漏了同一数据源里的 Tesla 票价。以下由主会话重新检索，页面读取情况逐条注明。**Tesla 官网与 Robotaxi Tracker 的数据页都没能读到原文（前者拒绝抓取，后者数据在客户端加载），所以下面没有一条是从 Tesla 一手页面核到的。**
+
+| 项目 | 原报告 | 现在查到的 | 来源与读取情况 | 置信度 |
+|---|---|---|---|---|
+| Tesla 累计自动驾驶里程 | 约 310 万英里（截至 10-18） | 12,006,916 英里（12-10，Tesla 页面上的「估算」计数器）；12-03 股东会称已过 1,000 万 | [Gadget Review](https://www.gadgetreview.com/tesla-robotaxi-counter-hits-12-million-miles-as-cybercab-debuts-in-miami) 转述 Tesla North 转述 Tesla 页面；原文已读，Tesla 页面未读到 | MED-LOW：三手；计数器是按当前速度估算的，不分城市、车型，也不说明是否含有安全员的里程 |
+| Tesla 车队 | 不披露 | 无人监管约 1,412 辆（12-04），得州登记 1,958 辆 | [Robotaxi Tracker](https://robotaxitracker.com/?city=all)，众包追踪；只见检索摘要，页面数据未读到 | LOW：与年中「活跃 21–34 辆」、9 月「登记 546 辆、实际载客 8 辆」的报道差两个数量级，时间不同但无法对账 |
+| Tesla 票价 | 未列 | 迈阿密 Cybercab 一口价 $5，不论距离，服务区约 125 平方英里（12-10 起）；奥斯汀起步 $3 + $1.40/英里；湾区约 $4.30/英里（3–4 月，车上有安全员） | [Secret Miami](https://secretmiami.com/tesla-cybercab-miami-5-dollar-rides/)（原文已读）；[Obi](https://rideobi.com/teslaq1/)（原文已读，但每英里数字在图片里，$4.30 是二手） | $5 一口价 MED-HIGH（两家一致）；其余 MED |
+| Cybercab | 未提 | 已在奥斯汀、达拉斯、迈阿密载客；无方向盘和踏板 | 同上 | MED |
+| 每英里成本 | 只有第三方估算 | 仍然只有第三方估算：Tesla 约 $0.75–0.81，Waymo 约 $1.36–1.43（JPMorgan、Morgan Stanley，均为检索摘要，原文 403 未读到） | 检索摘要 | LOW |
+| 安全 | Tesla 自报零受伤 | 截至 2026-08-17 奥斯汀累计 23 起碰撞（报纸统计）；8 月一辆无安全员的车撞穿护柱；NHTSA 9 月就 Cybercab 合规认证立案、10 月受理学校区域超速的请愿；12 月迈阿密一起碰撞，警方称对方违规转弯 | 检索摘要，未读原文 | LOW-MED |
+| Waymo | 每周 50 万单以上 | 没有新数字；年底 100 万单目标未见达成 | 检索摘要 | MED |
+| Uber 平台 | 未列 | 预计 2026 年底平台上约 700 辆无人车、2027 年底超 2,000 辆；CFO 称新开城市每车每天订单「十几单」，成熟混合网络「接近三十单」 | 检索摘要，电话会原文未读 | MED |
+
+**对原结论的修正**
+
+1. 原报告写「Tesla 的 310 万英里约等于 Waymo 半周的里程，规模差两个数量级」。如果 12-10 的计数器属实，10-18 到 12-10 的 53 天里增加了约 900 万英里，折合每天约 17 万英里、每周约 120 万英里，约为 Waymo 每周 600 万英里的五分之一 `[COMPUTED, LOW，建立在一个未核实的估算计数器上]`。差距从两个数量级缩到一个数量级以内。**这一句应作废。**
+2. 原成本对比表只列了 Waymo 票价高于 Uber，漏了 Tesla 票价低于 Uber。更正：票价上 Tesla 最低、Waymo 最高；成本上三家都没有公司披露。
+3. 「Robotaxi 有收入但小、公司层面亏损」不变：Tesla 仍不披露付费订单数、车队规模、Robotaxi 收入和干预率。$5 一口价覆盖约 125 平方英里，是开城定价，不是成本信号。
+4. 子命题二「到来更早：不成立」不变，但证据里的 Tesla 部分要按上表更新：物理侧里增速最快的一个样本，在七周里把里程扩了约四倍（若计数器属实）。
+
+**仍然没查到的**：Tesla 官方页面原文；Robotaxi Tracker 的采集方法；JPMorgan 与 Morgan Stanley 报告原文；Tesla 付费订单数与 Robotaxi 收入；有无远程操作员及比例；12 月的碰撞统计。
