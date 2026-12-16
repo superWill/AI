@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-15",
-  "level": "wait",
-  "headline": "今天是 12-15 解禁日（最多 3.03 亿股），未见豁免公告；承销商研报尚未查到，条件均未触发",
+  "updated": "2026-12-16",
+  "level": "on",
+  "headline": "承销商研报已集中发布（12-14 起），12-15 解禁日已过；未见 Form 4 或豁免公告，条件均未触发",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
   "dates": [
     {
       "date": "2026-12-14",
       "when": "约 12-14",
       "what": "承销商研报集中发布：看有没有人对账 2027 年收入与算力承诺",
-      "result": ""
+      "result": "12-14 起多家首次覆盖：MS 增持、GS/BTIG/Wells 买入、Bernstein 跑赢，CLSA、HSBC 持有；是否对账 2027 收入与算力承诺未核实"
     },
     {
       "date": "2026-12-15",
       "when": "12-15",
       "what": "解禁，最多 3.03 亿股（约全摊薄股本的 1.7%）：看当周成交量和内部人卖出申报",
-      "result": ""
+      "result": "12-15 解禁生效，最多 3.03 亿股；截至本次检查未查到当周成交量数据或新的创始人 Form 4"
     },
     {
       "date": null,
@@ -63,6 +63,18 @@
   ],
   "news": [
     {
+      "date": "12-14",
+      "text": "据报 Morgan Stanley 首次覆盖给增持、目标价 $175；Goldman 买入 $164，BTIG 买入 $155",
+      "url": "https://www.investing.com/news/analyst-ratings/morgan-stanley-initiates-anthropic-stock-coverage-with-overweight-rating-175-target-93CH-5084520",
+      "grade": "二手，MED"
+    },
+    {
+      "date": "12-15",
+      "text": "据报 CLSA 首次覆盖给持有、目标价 $105；HSBC 持有、$90；Wells Fargo 增持、$150",
+      "url": "https://www.investing.com/news/analyst-ratings/clsa-initiates-anthropic-stock-coverage-with-hold-rating-105-target-93CH-5059380",
+      "grade": "二手，MED"
+    },
+    {
       "date": "12-15",
       "text": "据报首次解禁今日 6:00 ET 生效，最多 3.03 亿股；截至 12-06 未见提前豁免公告",
       "url": "https://cryptobriefing.com/anthropic-lock-up-expiration-december-15/",
@@ -96,18 +108,6 @@
       "date": "12-04",
       "text": "Nasdaq 宣布 ANT 12-21 开盘前纳入 Nasdaq-100（快速纳入规则）；JPM 估被动买盘逾 $120 亿；全名单 12-11 公布",
       "url": "https://news.bgov.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review",
-      "grade": "二手，MED"
-    },
-    {
-      "date": "12-01",
-      "text": "据报 CFO Krishna Rao 11-27 行权并卖出约 83 万股，约 $7500 万，Form 4 于 12-01 提交",
-      "url": "https://www.webull.com/news/16024317678543872",
-      "grade": "二手，MED"
-    },
-    {
-      "date": "11-30",
-      "text": "据报下一代模型预训练推迟至少六周，新模型用于研发后继模型前设 14 天等待期",
-      "url": "",
       "grade": "二手，MED"
     }
   ],
