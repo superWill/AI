@@ -13,6 +13,7 @@
 ## 账户硬约束（来自 memory）
 
 - **期权：可用但只走两条正道**（2026-07-23 确认有权限、可卖 put）：cash-secured put（愿接货价=收钱的限价单）+ 备兑 call。禁区：买短期虚值博方向、裸卖 call、对正在减仓的内存/SOXX 腿（MU/SKHY/NVDA/TSM）卖 put、用期权放大 SOXX 敞口。短 put 义务必须记入 `portfolios/`（见 `ibkr-options-playbook`）。
+- **不赌涨跌（2026-12-17 起，持有人确立）**：不买期权博方向、不做空、不碰杠杆或反向 ETF、不在事件前开仓博结果；理由里只有价格词的买卖一律不做。实在想做，出口只有卖现金担保看跌和卖备兑看涨，且不豁免五问、第七问、期权禁区和仓位上限。用户提出方向性交易时，先指回这条。全文见 `portfolios/2026-12-17-no-direction-bets-principle.md`。
 - 组合真实风险对象是**半导体周期不是大盘**：betaSOXX 0.89 / betaSPY 2.31。风险讨论锚定 SOXX（见 `portfolio-soxx-factor-risk`）。
 
 ## 新名字先过 `value-investor`（2026-11-16 起）
