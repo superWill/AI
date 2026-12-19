@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "level": "wait",
-  "headline": "解禁日据报股价不跌反涨；无条件被触发，无新 Form 4 或财报日期公告",
+  "headline": "据报 ANT 创收盘新高、市值破 $2 万亿，12-21 入纳指100；无条件被触发，无新 Form 4 或财报日期公告",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
   "dates": [
     {
@@ -14,7 +14,7 @@
       "date": "2026-12-15",
       "when": "12-15",
       "what": "解禁，最多 3.03 亿股（约全摊薄股本的 1.7%）：看当周成交量和内部人卖出申报",
-      "result": "12-15 解禁生效，最多 3.03 亿股；据报当日涨 4.88% 至 $129.22（单一来源）；未查到当周成交量或新的创始人 Form 4"
+      "result": "12-15 解禁生效，最多 3.03 亿股；据报股价未受压并续创新高（二手）；未查到新的创始人 Form 4（仅 11-23 两位 Amodei 的 IPO 售股申报）"
     },
     {
       "date": null,
@@ -63,6 +63,30 @@
   ],
   "news": [
     {
+      "date": "12-18",
+      "text": "据报 ANT 收约 $155 创收盘新高、涨 12.8%，市值约 $2.07 万亿（二手引用）",
+      "url": "https://www.benzinga.com/markets/market-summary/26/12/64322185/anthropic-2-trillion-nike-worst-year-this-week-on-wall-street",
+      "grade": "二手，LOW-MED"
+    },
+    {
+      "date": "12-18",
+      "text": "据报 ANT 将于 12-21 纳入纳斯达克100，指数基金预计买入超 $120 亿",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-climbs-4-record-high-180304453.html",
+      "grade": "二手，MED"
+    },
+    {
+      "date": "12-17",
+      "text": "据报 ANT 正洽谈约 $170 亿债务融资用于购买英伟达芯片",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64308854/anthropic-stock-hits-record-high-as-17b-chip-financing-talks-boost-optimism",
+      "grade": "单一来源，LOW-MED"
+    },
+    {
+      "date": "12-19",
+      "text": "首份财报日期仍未公布；Investing.com 列 2027-02-24 为估计，公司未确认",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-earnings-date-ant-reports-000000120.html",
+      "grade": "二手，LOW-MED"
+    },
+    {
       "date": "12-15",
       "text": "据报解禁日 ANT 涨 4.88% 至 $129.22 新高；后续解禁最多 3.03 亿股，另有 3.53 亿股，日期各来源不一",
       "url": "https://tradingkey.com/analysis/stocks/us-stocks/262351581-anthropic-spacex-surge-after-first-lockup-expirations-tradingkey",
@@ -85,30 +109,6 @@
       "text": "据报首次解禁今日 6:00 ET 生效，最多 3.03 亿股；截至 12-06 未见提前豁免公告",
       "url": "https://cryptobriefing.com/anthropic-lock-up-expiration-december-15/",
       "grade": "二手，MED"
-    },
-    {
-      "date": "12-10",
-      "text": "据报 Rosenblatt 首次覆盖给买入、目标价 $145，Evercore ISI 给跑赢、目标价 $160",
-      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64041064/anthropic-stock-rises-as-rosenblatt-initiates-coverage-with-buy-rating",
-      "grade": "二手，MED"
-    },
-    {
-      "date": "12-09",
-      "text": "据报 Nscale 因融资未落定，暂停西弗吉尼亚州为 ANT 建设的数据中心（约 $450 亿合同），预计 2027 年一季度融资完成后复工；合同未被取消",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic",
-      "grade": "二手，MED"
-    },
-    {
-      "date": "12-07",
-      "text": "据报 Claude 多项服务中断，ANT 当日跌约 6.8%，报约 $117（二手引用）",
-      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63921195/anthropic-stock-falls-monday-whats-happening",
-      "grade": "二手，LOW-MED"
-    },
-    {
-      "date": "12-04",
-      "text": "据报 ANT 连涨七日，12-04 收约 $126（二手引用）；各来源数字略有出入",
-      "url": "https://fourweekmba.com/ai-anthropic-stock-rose-7-days-in-a-row-up-53-8-from-its-low/",
-      "grade": "二手，LOW-MED"
     }
   ],
   "note": "价格到 $60–65 只触发重跑一次概率分析，不是买点；判决不因价格改变。利益冲突：做这页检查的是 Anthropic 的模型。来历见投研笔记 2026-11-15-ai-frontends-valuation-anthropic-s1.md。"
