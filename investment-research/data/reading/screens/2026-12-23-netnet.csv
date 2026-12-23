@@ -1,0 +1,9 @@
+ticker,name,cik,period,price,shares,mcap_m,ncav_m,mcap_to_ncav,cash_m,liab_src,flags,edgar
+WTG,Wintergreen Acquisition Corp.,2053927,CY2026Q3I,12.3,1708575,21.0,59.8,0.35,0.0,Liabilities,疑似壳或SPAC,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2053927&type=10-&dateb=&owner=include&count=10
+NEON,Neonode Inc.,87050,CY2026Q3I,0.42,16782922,7.0,18.5,0.38,19.7,Liabilities,,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=87050&type=10-&dateb=&owner=include&count=10
+TENX,"TENAX THERAPEUTICS, INC.",34956,CY2026Q3I,1.06,45536448,48.3,108.7,0.44,113.7,Liabilities,生物科技（现金燃烧型）,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=34956&type=10-&dateb=&owner=include&count=10
+ENGN,enGene Therapeutics Inc.,1980845,CY2026Q2I,1.96,67014067,131.3,219.9,0.6,41.0,Liabilities,生物科技（现金燃烧型）,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1980845&type=10-&dateb=&owner=include&count=10
+MED,MEDIFAST INC,910329,CY2026Q3I,10.32,11183000,115.4,142.4,0.81,58.4,Liabilities,,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=910329&type=10-&dateb=&owner=include&count=10
+EDUC,EDUCATIONAL DEVELOPMENT CORP,31667,CY2026Q3I,0.79,8524964,6.7,7.2,0.93,1.1,Liabilities,,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=31667&type=10-&dateb=&owner=include&count=10
+SNGX,"SOLIGENIX, INC.",812796,CY2026Q3I,0.24,23368754,5.6,6.0,0.94,0.0,Liabilities,,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=812796&type=10-&dateb=&owner=include&count=10
+KULR,"KULR Technology Group, Inc.",1662684,CY2026Q3I,1.28,46280543,59.2,62.1,0.95,54.5,Liabilities,,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1662684&type=10-&dateb=&owner=include&count=10
