@@ -57,8 +57,9 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 
 - 需要年净利润约 **$3,200 亿**（20–35 倍对应 $2,290–4,000 亿），是近四季 $32 亿的约 **100 倍**。
 - 基准：**3,000 万订阅 + 约 2,800 万辆无人车 + 每年约 1.4 万亿付费英里**，里程相当于美国全部车辆行驶里程（约 3.3 万亿英里）的四成。
-- 乐观（35 倍、每英里赚 $0.40、5,000 万订阅、每车 6 万英里、其他利润 $400 亿）：约 **790 万辆、4,800 亿英里**。
-- 悲观（20 倍、每英里 $0.15、2,000 万订阅、每月 $75）：约 7,000 万辆，里程接近美国总量，**实际做不到**。
+- 乐观（35 倍、每英里赚 $0.40、5,000 万订阅、每车 6 万英里、其他利润 $400 亿；其余同基准）：约 **810 万辆、4,900 亿英里**。
+- 悲观（20 倍、每英里 $0.15、2,000 万订阅、每月 $75；其余同基准）：约 6,200 万辆、3.1 万亿英里，接近美国总量，**实际做不到**。
+- 更正：初版写 790 万和 7,000 万，因为这两档另改了订阅利润率、其他利润和单车里程却没写出来；现统一为「未写明的同基准」。由 Grok 复算发现。
 - 对无人车更有利的一档（25 倍、3,000 万订阅、每英里 $1.00、每车 5 万英里）：约 **700 万辆**。即使单位利润是基准的 4 倍，也要薪酬目标的 7 倍车队。
 - 只靠订阅：约 **4.5 亿户**，不可能。**订阅是配角，主宰变量是每英里能留下多少利润。**
 
@@ -85,7 +86,7 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 | 市值 | $2.0T 起，最高 $8.5T | $1.39–1.56T | 首档 70–78% | 需 6 个月和 30 日均值达标 |
 | 累计交付 | 2,000 万 | 约 1,021 万（截至 Q3，二手基数加总） | 51% | 每年约 110 万，低于现速，**大概率能到** |
 | FSD 订阅 | 1,000 万（3 个月日均） | 174 万（+67%） | 17% | 年增约 22%；按近一年净增 70 万/年线性要约 12 年，按 Q3 速度约 8 年 |
-| 在营无人车 | 100 万（3 个月日均，车内无驾驶员） | 未披露；德州登记 2,295 辆为上限参考 | ≤0.2% | 约 400 倍以上 |
+| 在营无人车 | 100 万（3 个月日均，车内无驾驶员） | 未披露；德州登记 2,295 辆为上限参考 | ≤0.23% | 约 400 倍以上 |
 | Optimus 交付 | 100 万台 | 未见外部交付 | 约 0 | 外部交付指引 2027 年底 |
 | 调整后 EBITDA | $500 亿 → $4,000 亿（后者要三次） | 近四季 $150.0 亿（四季披露值相加） | 首档约 30%，顶档约 4% | 约 27 倍 |
 
@@ -95,7 +96,7 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 - 2025 年底：说过覆盖约一半美国人口、约 1,500 辆；实际 Austin 约 30 辆，湾区约 130 辆且有安全员 `[KNOWN 二手, MED]`。
 - 2026 年底：说过覆盖四分之一到一半美国人口；现为 8 个都会区的部分区域。未查到年末覆盖率，**看起来达不到** `[INFERRED, MED]`。
 - 2027：管理层称 Q2 起无人车对财务有可见贡献，客户车辆约同期加入。
-- **对照大摩路径（二手）**：无人车 2026 年底 1,500 辆、2030 年 3 万、2035 年 100 万、2040 年约 500 万。**连这条乐观路径的 2040 年，也不到基准所需 2,800 万辆的五分之一。**
+- **对照大摩路径（二手）**：无人车 2027 年底 5,000 辆（11 月由 3,000 上调）、2030 年 3 万、2035 年 100 万、2040 年约 500 万（原「2026 年底 1,500 辆」已被德州登记数超过，但登记 ≠ 在营）。**连这条乐观路径的 2040 年，也不到基准所需 2,800 万辆的五分之一。**
 
 **安全**：无人里程约 310 万英里。按 Waymo 口径，伤人事故率每百万英里 0.64 对 0.63，但特斯拉只有 2 起样本，95% 区间 0.08–2.3，**还不能下结论** `[KNOWN 二手, MED]`。
 
@@ -115,7 +116,18 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 
 来源：[Waymo 2026 年度回顾（官方，12/22）](https://waymo.com/blog/2026/12/2026-year-in-review/) · [Q3 电话会记录](https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/) · [TNW：Cybercab 首辆私人交付](https://thenextweb.com/news/tesla-cybercab-first-customer-delivery-austin-mkbhd-bet) · [2026 委托书](https://ir.tesla.com/_flysystem/s3/sec/000110465926116700/tm267596-1_def14a-gen.pdf) · [2025 初步委托书](https://ir.tesla.com/_flysystem/s3/sec/000110465925087598/tm252289-4_pre14a-gen.pdf) · [12/07 8-K](https://www.sec.gov/Archives/edgar/data/0001318605/000162828026077532/tsla-20261207.htm) · [Tesla North：德州登记](https://teslanorth.com/2026/12/13/tesla-robotaxi-wait-times-cybercab-fleet-expansion/) · [Robotaxi Tracker](https://thechargeport.com/robotaxi-tracker) · [Electrek：174 万的口径](https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/) · [Cardano Capital：大摩路径转述](https://cardanocapital.substack.com/p/tesla-robotaxi-miles-could-reach) · [Motley Fool：$0.30 目标](https://www.fool.com/investing/2026/10/31/teslas-cybercab-reaches-dallas-in-november-and-nev/) · [InsideEVs：2025 承诺落空](https://insideevs.com/news/783157/musk-promises-2025-eoy-robotaxis/) · [安全口径对比](https://theterminal.space/hardware/tesla-robotaxi-zero-injuries-0-64-per-million-miles-waymo-rules) · [CleanTechnica：累计销量](https://cleantechnica.com/2026/04/07/teslas-cumulative-vehicle-sales-surpass-9-million-and-it-becomes-1-bev-seller-again/) · [Electrek：中国部分获批](https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/) · [通用订阅数](https://www.subscriptioninsider.com/blog/gm-and-tesla-report-growing-demand-for-connected-car-subscription) · [中国前三季度装机榜](https://www.sina.cn/news/article/nkeaxai3051470.html) · [12/24 收盘](https://en.cryptonomist.ch/2026/12/24/tesla-stock-closes-39352-bullish-ema/)
 
-## 关键事实（基准 2026-11-30 收盘）
+### 五、空间数据算不算另一条腿（2026-12-25）
+
+- **能采，而且一直在采**：车队摄像头数据用来训练自动驾驶。但没查到特斯拉对外卖地图或三维重建数据；隐私页写明不出售、不出租个人数据，车队影像做匿名处理 `[KNOWN 二手, MED]`。
+- **市场太小**：高精地图市场 2026 年约 $13.4 亿，2033 年约 $24.3 亿（MarketsandMarkets）`[KNOWN 二手, LOW-MED]`。即使 2033 年整个市场归特斯拉，收入也不到 8 万亿所需年利润 $3,200 亿的 1% `[COMPUTED]`。
+- **不独家**：Mobileye 称 800 万辆车在 2025 年贡献了 340 亿英里数据，覆盖美欧 95% 以上公共道路，并已授权给车企 `[KNOWN 二手, MED]`。
+- **中国受限**：采集道路坐标、影像、点云属于测绘活动，须由有资质的单位处理，数据存境内 `[KNOWN 二手, MED-HIGH]`。特斯拉的资质状态未查到。
+- **归类**：它是自动驾驶和机器人的训练原料，价值已体现在无人车利润里，**不另加一份估值**，否则重复计算。
+- **Cybercab 私人版**：可以买断（$29,990 + $299/月），仅限个人非商业用途，不得加入 Robotaxi 网络或第三方平台，除非特斯拉授权 `[KNOWN 二手, MED-HIGH]`。所以私人交付目前不增加车队收入。
+
+来源：[特斯拉隐私页](https://www.tesla.com/privacy) · [CarExpert：Cybercab 购买限制](https://www.carexpert.com.au/car-news/tesla-cybercab-on-sale-for-personal-use-but-there-are-a-lot-of-caveats) · [高精地图市场规模](https://www.prnewswire.com/news-releases/hd-map-for-autonomous-vehicles-market-worth-2-43-billion-by-2033--marketsandmarkets-302868732.html) · [Mobileye 数据规模](https://robopub.substack.com/p/mobileye-from-adas-to-humanoid-robots) · [金杜：测绘合规](https://www.kingandwood.com/cn/zh/insights/latest-thinking/compliance-risks-of-surveying-and-mapping-for-intelligent-connected-vehicles.html) · [大摩 2027 年底 5,000 辆](https://news.futunn.com/en/post/1004572392/morgan-stanley-cybercab-test-rides-demonstrate-significant-progress-in-commercialization)
+
+## 关键事实（基准 2026-11-30 收盘；最新价格与市值见上方 12-25 段）
 
 | 项目 | 数字 | 来源 |
 |---|---|---|
