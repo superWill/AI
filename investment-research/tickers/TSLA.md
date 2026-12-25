@@ -32,7 +32,11 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 2. **「车队几十辆」已过时。** 德州登记：11/26 为 1,841 辆 → 12/13 为 **2,295 辆**（1,561 辆 Cybercab + 734 辆 Model Y）`[KNOWN 二手：州登记库的第三方镜像, MED]`。登记不等于在营或车内无人；公司不披露在营数。
 3. **范围**：8 个都会区有服务；第三方追踪认为只有 Austin、Dallas 完全无人，其余是部分无人或未确认，湾区须有安全员。
 4. **中国**：12/04 起推送 v14 级软件，¥64,000，仍是手扶方向盘的 L2；公司称「部分」获批，监管未公布批了什么。截至 12-25 未查到完整获批。
-5. **「美国自动驾驶垄断」不成立**：有人监督的辅助驾驶大幅领先（FSD 174 万，全球口径含买断；通用 Super Cruise 2025 年 62 万）；车内无人这一块 Waymo 领先（15 个都会区、4,000+ 辆、每周 50 万+ 付费单）。中国是多强竞争，前三季度 Momenta 63.2 万、华为 46.5 万、小米 28.7 万（装机量，不等于开通）。
+5. **「美国自动驾驶垄断」不成立**：有人监督的辅助驾驶大幅领先（FSD 174 万，全球口径含买断；通用 Super Cruise 2025 年 62 万）；车内无人这一块 Waymo 领先（12/22 官方：15 城、7,000+ 辆、前一周 92.5 万+ 单、每周 700 万+ 英里；原文写 rides，未写「付费」）。中国是多强竞争，前三季度 Momenta 63.2 万、华为 46.5 万、小米 28.7 万（装机量，不等于开通）。
+
+6. **FSD 年化收入不是 $21 亿，约 $10 亿。** 10-22 段用 174 万 × $99 算，把一次性买断用户也当成了月付。Q3 电话会：约一半是订阅；「接近 $10 亿 ARR」是分析师估算，CFO 认可其量级 `[KNOWN 二手, MED-HIGH]`。
+7. **Cybercab 首辆私人交付**：12/23，奥斯汀，$29,990，另加 $299/月，只能在服务区内用。NHTSA 已就 Cybercab 的自我认证展开调查 `[KNOWN 二手, MED-HIGH]`。
+8. 第 5、6、7 条由持有人贴来的 Grok 回复引出，逐条核实后采纳。
 
 **改判条件 1 没有触发**：车辆数和城市数可能正在接近门槛，但该条同时要求披露付费里程和每英里收入，两项都没有。
 
@@ -44,8 +48,8 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 | 退出倍数 | 25 倍净利润 | 门槛自洽：EBITDA $4,000 亿扣折旧（假设 $600 亿）和税 ≈ 净利 $2,720 亿，8 万亿约 29 倍 | 20–35 倍 | 届时增速 |
 | 车 + 储能 + 其他税后利润 | $200 亿 | GUESS；约为正常化 owner earnings $84 亿的 2.4 倍 | $100–400 亿 | 汽车毛利率继续降 |
 | FSD 订阅 | 3,000 万户 × $99/月 × 70% 利润率 | $99 为美国现价；利润率 GUESS | 1,000 万–1 亿户 | 降价、标配化 |
-| 无人车净利 | 每付费英里 $0.25（税前） | GUESS；现价约 $1.0–1.4 加起步价，估计成本 $0.81，目标 $0.30 | $0.10–0.60 | 竞争压价 |
-| 单车付费里程 | 每年 5 万英里 | GUESS；大摩路径倒算约 4.1 万 | 4.5–6 万 | 空驶、闲置 |
+| 无人车净利 | 每付费英里 $0.25（税前） | GUESS，可能偏保守（现价下短途单每英里收入可超过 $2）；取低值是因为规模到千万辆时要靠降价抢私家车里程；现价约 $1.0–1.4 加起步价，估计成本 $0.81，目标 $0.30 | $0.10–1.00 | 竞争压价 |
+| 单车付费里程 | 每年 5 万英里 | GUESS；大摩路径倒算约 4.1 万；Waymo 12 月约 5.2 万（总自动驾驶里程，付费的更少） | 4.5–6 万 | 空驶、闲置 |
 | 税率 | 20% | 简化 | — | — |
 | Optimus | 0 | 无售价、成本、外部客户 | — | 披露外部销售 |
 
@@ -55,6 +59,7 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 - 基准：**3,000 万订阅 + 约 2,800 万辆无人车 + 每年约 1.4 万亿付费英里**，里程相当于美国全部车辆行驶里程（约 3.3 万亿英里）的四成。
 - 乐观（35 倍、每英里赚 $0.40、5,000 万订阅、每车 6 万英里、其他利润 $400 亿）：约 **790 万辆、4,800 亿英里**。
 - 悲观（20 倍、每英里 $0.15、2,000 万订阅、每月 $75）：约 7,000 万辆，里程接近美国总量，**实际做不到**。
+- 对无人车更有利的一档（25 倍、3,000 万订阅、每英里 $1.00、每车 5 万英里）：约 **700 万辆**。即使单位利润是基准的 4 倍，也要薪酬目标的 7 倍车队。
 - 只靠订阅：约 **4.5 亿户**，不可能。**订阅是配角，主宰变量是每英里能留下多少利润。**
 
 **订阅 × 无人车联合表**（25 倍；其他利润 $200 亿；每车 5 万英里）
@@ -82,7 +87,7 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 | FSD 订阅 | 1,000 万（3 个月日均） | 174 万（+67%） | 17% | 年增约 22%；按近一年净增 70 万/年线性要约 12 年，按 Q3 速度约 8 年 |
 | 在营无人车 | 100 万（3 个月日均，车内无驾驶员） | 未披露；德州登记 2,295 辆为上限参考 | ≤0.2% | 约 400 倍以上 |
 | Optimus 交付 | 100 万台 | 未见外部交付 | 约 0 | 外部交付指引 2027 年底 |
-| 调整后 EBITDA | $500 亿 → $4,000 亿（后者要三次） | 近四季约 $150 亿（自算近似） | 首档约 30%，顶档约 4% | 约 27 倍 |
+| 调整后 EBITDA | $500 亿 → $4,000 亿（后者要三次） | 近四季 $150.0 亿（四季披露值相加） | 首档约 30%，顶档约 4% | 约 27 倍 |
 
 **定义有水分**：「订阅」含一次性买断；交付含公司自己投放的无人车；FSD 的定义不要求车内无人。
 
@@ -106,9 +111,9 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 
 阈值是示例，由持有人定。
 
-**未核 / 不知道**：在营车辆数、付费单量、退订率、月付与买断比例；大摩数字未见原报告；调整后 EBITDA 是净利 $32 亿 + 折旧 $67 亿 + 股权激励 $43 亿再估税息，非公司披露值。
+**未核 / 不知道**：在营车辆数、付费单量、退订率、月付与买断比例；大摩数字未见原报告。
 
-来源：[2026 委托书](https://ir.tesla.com/_flysystem/s3/sec/000110465926116700/tm267596-1_def14a-gen.pdf) · [2025 初步委托书](https://ir.tesla.com/_flysystem/s3/sec/000110465925087598/tm252289-4_pre14a-gen.pdf) · [12/07 8-K](https://www.sec.gov/Archives/edgar/data/0001318605/000162828026077532/tsla-20261207.htm) · [Tesla North：德州登记](https://teslanorth.com/2026/12/13/tesla-robotaxi-wait-times-cybercab-fleet-expansion/) · [Robotaxi Tracker](https://thechargeport.com/robotaxi-tracker) · [Electrek：174 万的口径](https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/) · [Cardano Capital：大摩路径转述](https://cardanocapital.substack.com/p/tesla-robotaxi-miles-could-reach) · [Motley Fool：$0.30 目标](https://www.fool.com/investing/2026/10/31/teslas-cybercab-reaches-dallas-in-november-and-nev/) · [InsideEVs：2025 承诺落空](https://insideevs.com/news/783157/musk-promises-2025-eoy-robotaxis/) · [安全口径对比](https://theterminal.space/hardware/tesla-robotaxi-zero-injuries-0-64-per-million-miles-waymo-rules) · [CleanTechnica：累计销量](https://cleantechnica.com/2026/04/07/teslas-cumulative-vehicle-sales-surpass-9-million-and-it-becomes-1-bev-seller-again/) · [Electrek：中国部分获批](https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/) · [通用订阅数](https://www.subscriptioninsider.com/blog/gm-and-tesla-report-growing-demand-for-connected-car-subscription) · [中国前三季度装机榜](https://www.sina.cn/news/article/nkeaxai3051470.html) · [12/24 收盘](https://en.cryptonomist.ch/2026/12/24/tesla-stock-closes-39352-bullish-ema/)
+来源：[Waymo 2026 年度回顾（官方，12/22）](https://waymo.com/blog/2026/12/2026-year-in-review/) · [Q3 电话会记录](https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/) · [TNW：Cybercab 首辆私人交付](https://thenextweb.com/news/tesla-cybercab-first-customer-delivery-austin-mkbhd-bet) · [2026 委托书](https://ir.tesla.com/_flysystem/s3/sec/000110465926116700/tm267596-1_def14a-gen.pdf) · [2025 初步委托书](https://ir.tesla.com/_flysystem/s3/sec/000110465925087598/tm252289-4_pre14a-gen.pdf) · [12/07 8-K](https://www.sec.gov/Archives/edgar/data/0001318605/000162828026077532/tsla-20261207.htm) · [Tesla North：德州登记](https://teslanorth.com/2026/12/13/tesla-robotaxi-wait-times-cybercab-fleet-expansion/) · [Robotaxi Tracker](https://thechargeport.com/robotaxi-tracker) · [Electrek：174 万的口径](https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/) · [Cardano Capital：大摩路径转述](https://cardanocapital.substack.com/p/tesla-robotaxi-miles-could-reach) · [Motley Fool：$0.30 目标](https://www.fool.com/investing/2026/10/31/teslas-cybercab-reaches-dallas-in-november-and-nev/) · [InsideEVs：2025 承诺落空](https://insideevs.com/news/783157/musk-promises-2025-eoy-robotaxis/) · [安全口径对比](https://theterminal.space/hardware/tesla-robotaxi-zero-injuries-0-64-per-million-miles-waymo-rules) · [CleanTechnica：累计销量](https://cleantechnica.com/2026/04/07/teslas-cumulative-vehicle-sales-surpass-9-million-and-it-becomes-1-bev-seller-again/) · [Electrek：中国部分获批](https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/) · [通用订阅数](https://www.subscriptioninsider.com/blog/gm-and-tesla-report-growing-demand-for-connected-car-subscription) · [中国前三季度装机榜](https://www.sina.cn/news/article/nkeaxai3051470.html) · [12/24 收盘](https://en.cryptonomist.ch/2026/12/24/tesla-stock-closes-39352-bullish-ema/)
 
 ## 关键事实（基准 2026-11-30 收盘）
 
@@ -339,7 +344,7 @@ data_source: 2026-07-22 Q2'26 财报 + 2026-07-26 robotaxi 现状(WebSearch)。�
 ### 论点变化（相对 07-26 ⭐ 段）
 
 - Robotaxi：无监督里程 38 万 → ~200 万（3 个月 5×），6 城，Austin 到午夜。07-26 写的「3,800 万英里 = 期权兑现」标尺走到 **5%**。车队「10×」没给基数，仍是玩具级到小规模之间。`[INFERRED, MED]`
-- **新的硬数据是 FSD 订阅**：174 万 × ~$99/月 ≈ **年化 $21 亿**软件收入，+67%，附着率 >75%。这是当期财报里唯一在兑现的「软件/车队利润」，也是服务毛利 $7.3 亿创纪录的来源。`[COMPUTED, MED]`
+- **⚠️ 12-25 更正：下面的 $21 亿算错，约 $10 亿，见 12-25 更正第 6 条。** **新的硬数据是 FSD 订阅**：174 万 × ~$99/月 ≈ **年化 $21 亿**软件收入，+67%，附着率 >75%。这是当期财报里唯一在兑现的「软件/车队利润」，也是服务毛利 $7.3 亿创纪录的来源。`[COMPUTED, MED]`
 - Optimus 2027 收入 ≈ 0（外部交付年底才开始）；Musk 自己降温，按 `[Musk 口径校准]` D 类（3 年+新业务）÷5–30。
 - 汽车本业：交付 −2% 但毛利率回到 18.1%、积分归零仍能赚 → 单车成本在降；储能被关税扰动。本业不塌，但也不是估值来源。
 
