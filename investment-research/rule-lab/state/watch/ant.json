@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "level": "off",
   "headline": "没有需要知道的变化",
   "verdict": "不懂，过（value-investor，停第 1 关）。未持仓，不给目标价和买卖建议",
@@ -64,6 +64,12 @@
   "news": [
     {
       "date": "12-24",
+      "text": "据报 Jefferies 年末重申 ANT 为首选标的，股价当日涨约 10.9%，收 $152.89",
+      "url": "https://journalarta.com/en/2026/12/24/anthropic-jumps-10-9-after-jefferies-renews-top-pick-call/",
+      "grade": "单一来源，LOW-MED"
+    },
+    {
+      "date": "12-24",
       "text": "据报 ANT 收 $157.05 创收盘新高、涨 2.71%；此前两日跌 11.1%，12-23 反弹",
       "url": "https://kalkine.ca/news/artificial-intelligence/anthropic-nasdaqant-advances-as-year-end-tech-rebound-carries-ai-shares-higher",
       "grade": "二手，MED"
@@ -103,12 +109,6 @@
       "text": "据报 ANT 正洽谈约 $170 亿债务融资用于购买英伟达芯片",
       "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64308854/anthropic-stock-hits-record-high-as-17b-chip-financing-talks-boost-optimism",
       "grade": "单一来源，LOW-MED"
-    },
-    {
-      "date": "12-19",
-      "text": "首份财报日期仍未公布；Investing.com 列 2027-02-24 为估计，公司未确认",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-earnings-date-ant-reports-000000120.html",
-      "grade": "二手，LOW-MED"
     }
   ],
   "note": "价格到 $60–65 只触发重跑一次概率分析，不是买点；判决不因价格改变。利益冲突：做这页检查的是 Anthropic 的模型。来历见投研笔记 2026-11-15-ai-frontends-valuation-anthropic-s1.md。"
